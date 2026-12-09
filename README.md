@@ -7,6 +7,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 
 [![pipeline status](https://gitlab.com/WoofiOwO/ml-visualizer/badges/main/pipeline.svg)](https://gitlab.com/WoofiOwO/ml-visualizer/-/commits/main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+![Views](https://hits.sh/github.com/Wolfi-OwO/ml-visualizer.svg?label=views&color=2f6f9f)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-ff4b4b?logo=streamlit&logoColor=white)
