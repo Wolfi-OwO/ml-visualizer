@@ -209,7 +209,7 @@ class TestPerceptron:
         import ast
 
         source_path = os.path.join(
-            os.path.dirname(os.path.dirname(__file__)), "pages", "perceptron.py"
+            os.path.dirname(os.path.dirname(__file__)), "views", "perceptron.py"
         )
         with open(source_path, encoding="utf-8") as handle:
             tree = ast.parse(handle.read())

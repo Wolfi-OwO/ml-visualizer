@@ -3,7 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from utils import get_config, get_version
+from utils import get_config, get_version, viewport
 
 SRC_DIR = Path(__file__).resolve().parent
 
@@ -27,7 +27,9 @@ st.markdown(f"<style>{load_stylesheet(styles_dir / 'index.css')}</style>", unsaf
 APP_VERSION = get_version()
 ENVIRONMENT = get_config("ENVIRONMENT_NAME", "development")
 
-pages_dir = SRC_DIR / "pages"
+pages_dir = SRC_DIR / "views"
+# Not "pages": Streamlit serves that folder by itself on a direct link after a restart,
+# which skips app.py and with it the styles, the navigation and the footer.
 
 # Define pages
 pages = [
@@ -43,6 +45,7 @@ pages = [
 # On top, not in a sidebar: the settings sit next to their chart, and on phones
 # Streamlit turns this into a menu that starts closed.
 pg = st.navigation(pages, position="top")
+viewport.watch()
 pg.run()
 
 

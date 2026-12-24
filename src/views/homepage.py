@@ -28,7 +28,7 @@ AXIS = '<path class="axis" d="M8 88H232"/>'
 
 MODULES = [
     (
-        "pages/gradient-descent.py",
+        "views/gradient-descent.py",
         "Gradient Descent",
         "Eine Kugel rollt in ein Minimum. Über die Lernrate entscheidest du, wie schnell sie "
         "dort ankommt.",
@@ -40,7 +40,7 @@ MODULES = [
         ),
     ),
     (
-        "pages/perceptron.py",
+        "views/perceptron.py",
         "Perceptron",
         "Ein Neuron lernt die Trenngerade für die AND-Verknüpfung, ein Trainingsschritt nach "
         "dem anderen.",
@@ -52,7 +52,7 @@ MODULES = [
         + dot(178, 28, ORANGE, 3, 7),
     ),
     (
-        "pages/knn-visualize.py",
+        "views/knn-visualize.py",
         "K-Nearest Neighbors",
         "Neue Punkte bekommen die Klasse ihrer nächsten Nachbarn. Wie viele zählen, bestimmst du.",
         path("M120 48L92 36M120 48L140 70M120 48L152 34", GREY)
@@ -65,7 +65,7 @@ MODULES = [
         + dot(196, 58, TEAL, 6),
     ),
     (
-        "pages/neuronal-net.py",
+        "views/neuronal-net.py",
         "Neural Network",
         "Dieselbe AND-Funktion noch einmal, diesmal mit Hidden Layer und Backpropagation.",
         path("M40 26L120 20L200 48L120 76L40 70L120 20M40 26L120 76", GREY)

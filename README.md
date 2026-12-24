@@ -55,7 +55,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 
 ## Why it is built this way
 
-- Every algorithm lives on its own `st.Page` (`src/pages/*.py`) registered in `src/app.py` — no shared page router to keep in sync, and a page can be added or removed without touching the others.
+- Every algorithm lives on its own `st.Page` (`src/views/*.py`) registered in `src/app.py` — no shared page router to keep in sync, and a page can be added or removed without touching the others.
 - Random seeds (perceptron init, the KNN starting cloud, the neural net's weight init) are fixed by default rather than reseeded per run, so a demo is reproducible instead of a different plot on every reload.
 - The app runs on a Contabo VPS behind the shared Caddy reverse proxy, as two blue/green container slots, so a deploy only switches traffic once the new container reports healthy. Everything the VPS needs is versioned in `infrastructure/vps/`.
 
@@ -100,7 +100,7 @@ pytest src/tests/ -v --cov=src
 .
 ├── src/                          # Application source
 │   ├── app.py                    # Entry point — registers the pages, renders the footer
-│   ├── pages/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
+│   ├── views/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
 │   ├── utils/                    # Config, versioning, theme colors, neural-network math
 │   ├── styles/                   # Page CSS
 │   └── tests/                    # pytest suite (pages, algorithms, utils, integration)

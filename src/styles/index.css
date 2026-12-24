@@ -110,14 +110,35 @@ h3 {
 
 @media (min-width: 2500px) and (min-height: 1300px) {
   html {
-    font-size: 131.25%;
+    font-size: 143.75%;
   }
 }
 
 @media (min-width: 3500px) and (min-height: 1900px) {
   html {
-    font-size: 162.5%;
+    font-size: 200%;
   }
+}
+
+/* A chart, a tab or an explanation arrives once, when it is first put on the page.
+   Playback updates the same element, so nothing replays while it runs. */
+.stPlotlyChart,
+.stVegaLiteChart,
+[data-testid="stTabPanel"],
+[data-testid="stExpanderDetails"] {
+  animation: appear 260ms var(--ease-out) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The watcher draws nothing and must not leave a gap. */
+.st-key-viewport_watch {
+  display: none;
 }
 
 /* Landscape phones have no height to spare for air above the title. */
@@ -215,6 +236,13 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   .module-figure .draw,
   .module-figure .dot {
+    animation: none;
+  }
+
+  .stPlotlyChart,
+  .stVegaLiteChart,
+  [data-testid="stTabPanel"],
+  [data-testid="stExpanderDetails"] {
     animation: none;
   }
 

@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from utils import playback
+from utils import playback, viewport
 from utils.theme import palette
 
 DEFAULT_CONFIG = {
@@ -121,7 +121,7 @@ def make_chart(step):
     )
     trail = (
         alt.Chart(vis)
-        .mark_circle(size=70, color=COLORS.CONTRAST, opacity=0.85)
+        .mark_circle(size=70 * viewport.scale() ** 2, color=COLORS.CONTRAST, opacity=0.85)
         .encode(
             x=x,
             y=y,
@@ -135,7 +135,7 @@ def make_chart(step):
     )
     point = (
         alt.Chart(history_df.iloc[[step]])
-        .mark_circle(size=260, color=COLORS.SIGNAL, opacity=1)
+        .mark_circle(size=260 * viewport.scale() ** 2, color=COLORS.SIGNAL, opacity=1)
         .encode(x=x, y=y)
     )
 
@@ -156,7 +156,7 @@ def view():
             st.rerun()
 
     step = st.session_state.step
-    st.altair_chart(make_chart(step), width="stretch")
+    st.altair_chart(viewport.altair(make_chart(step), 360), width="stretch")
 
     with st.container(horizontal=True):
         if st.button("Start", icon=":material/play_arrow:", type="primary"):

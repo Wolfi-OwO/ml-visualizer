@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from utils import playback
+from utils import playback, viewport
 from utils.theme import palette
 
 COLORS = palette()
@@ -131,6 +131,7 @@ def build_knn_chart(
                 }
             ]
         ).iloc[0:0]
+    plot_df["size"] *= viewport.scale() ** 2  # size is an area
 
     return (
         alt.Chart(plot_df)
@@ -315,7 +316,7 @@ def view():
         chart = build_knn_chart(
             st.session_state.knn_points, st.session_state.knn_unclassified_points
         )
-    st.altair_chart(chart, width="stretch")
+    st.altair_chart(viewport.altair(chart, 380), width="stretch")
     st.caption(
         "Orange = Klasse A, Türkis = Klasse B, Grau = offen, "
         f"{COLORS.HIGHLIGHT_NAME} = aktuelle Nachbarn"

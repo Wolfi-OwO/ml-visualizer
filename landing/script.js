@@ -1,5 +1,5 @@
 // Hero figure: the same gradient-descent recurrence the app computes
-// (src/pages/gradient-descent.py, f(x) = 0.5 x², x0 = 8), as a small
+// (src/views/gradient-descent.py, f(x) = 0.5 x², x0 = 8), as a small
 // instrument. The learning rate goes past 1 here so overshooting can be seen;
 // the app stops at 0.95.
 (function () {

@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import playback
+from utils import playback, viewport
 from utils.theme import palette
 
 COLORS = palette()
@@ -291,7 +291,7 @@ def view():
 
     st.subheader("Das Neuron", anchor=False)
     st.plotly_chart(
-        build_perceptron_figure(weights, bias, inputs, sim_step),
+        viewport.plotly(build_perceptron_figure(weights, bias, inputs, sim_step)),
         width="stretch",
         config={"displayModeBar": False},
     )
@@ -323,7 +323,7 @@ def view():
     curve_tab, table_tab = st.tabs(["Trainingsverlauf", "Wahrheitstabelle"])
     with curve_tab:
         st.plotly_chart(
-            build_training_figure(history, current),
+            viewport.plotly(build_training_figure(history, current)),
             width="stretch",
             config={"displayModeBar": False},
         )

@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from utils import viewport
 from utils.neural_network import (
     create_network_params,
     evaluate_and_truth_table,
@@ -444,7 +445,9 @@ current_snapshot_label = (
 
 with view_col:
     st.subheader("Das Netz", anchor=False)
-    st.plotly_chart(build_network_figure(), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(
+        viewport.plotly(build_network_figure()), width="stretch", config={"displayModeBar": False}
+    )
     st.info(step_texts[sim_step])
     st.caption(
         "Türkise Kanten sind positive Gewichte, rote negative, und je dicker die Kante, "
@@ -483,7 +486,7 @@ with view_col:
     with curve_tab:
         if len(history) > 1:
             st.plotly_chart(
-                build_training_figure(history),
+                viewport.plotly(build_training_figure(history)),
                 width="stretch",
                 config={"displayModeBar": False},
             )
