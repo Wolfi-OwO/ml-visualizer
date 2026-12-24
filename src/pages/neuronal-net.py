@@ -474,8 +474,9 @@ with view_col:
 
         st.write("**Output Layer**")
         st.latex(
-            rf"z_{{out}} = {params.weights_output[0]:.2f}\cdot {hidden_activation[0]:.3f} + "
-            rf"{params.weights_output[1]:.2f}\cdot {hidden_activation[1]:.3f} + {params.bias_output:.2f}"
+            rf"\begin{{aligned}} z_{{out}} = {params.weights_output[0]:.2f} &\cdot {hidden_activation[0]:.3f} \\ "
+            rf"{params.weights_output[1]:+.2f} &\cdot {hidden_activation[1]:.3f} \\ "
+            rf"{params.bias_output:+.2f} & \end{{aligned}}"
         )
         st.latex(rf"\sigma(z_{{out}}) = {output_activation:.4f}")
         st.write(f"AND({input1}, {input2}) = {expected_output} | Modell = {predicted_output}")
@@ -489,12 +490,21 @@ with view_col:
         else:
             st.caption("Noch kein Verlauf. Trainiere das Netz, um Loss und Accuracy zu sehen.")
 
+# Short headings so all five columns fit a 320px phone.
+TRUTH_HEADINGS = {
+    "Input 1": "x₁",
+    "Input 2": "x₂",
+    "Probability": "p",
+    "Prediction": "Netz",
+    "Expected": "Soll",
+}
+
 st.divider()
 st.subheader("Wahrheitstabelle", anchor=False)
 truth_col, expected_col = st.columns(2, gap="large")
 with truth_col:
     st.write("**Was das Netz ausgibt**")
-    st.table(pd.DataFrame(truth_table["rows"]))
+    st.table(pd.DataFrame(truth_table["rows"]).rename(columns=TRUTH_HEADINGS))
 with expected_col:
     st.write("**Was herauskommen sollte**")
     expected_rows = [
@@ -503,7 +513,7 @@ with expected_col:
         {"Input 1": 1, "Input 2": 0, "Expected": 0},
         {"Input 1": 1, "Input 2": 1, "Expected": 1},
     ]
-    st.table(pd.DataFrame(expected_rows))
+    st.table(pd.DataFrame(expected_rows).rename(columns=TRUTH_HEADINGS))
 
 with st.expander("Wie das Training funktioniert", expanded=False):
     st.markdown(

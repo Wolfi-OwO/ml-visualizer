@@ -618,6 +618,11 @@ html:not(.has-figure) .controls {
   transform-origin: 22% 88%;
 }
 
+/* The neuron sits near the top of its screenshot, not near the bottom. */
+.index-shot[href="/perceptron/"] img {
+  transform-origin: 22% 8%;
+}
+
 /* One screenshot per theme; the hidden lazy one is never downloaded. */
 .shot-dark {
   display: none !important;
