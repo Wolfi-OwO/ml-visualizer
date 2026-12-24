@@ -232,7 +232,7 @@ def build_network_figure() -> go.Figure:
                 y=start_y + (end_y - start_y) * 0.3,
                 text=f"{contribution:.2f}" if highlighted else f"{weight:.2f}",
                 showarrow=False,
-                font={"size": 11},
+                font={"size": 12},
                 bgcolor=with_alpha(PANEL, 0.9),
                 bordercolor=with_alpha(MUTED, 0.7),
                 borderwidth=1,
@@ -260,7 +260,7 @@ def build_network_figure() -> go.Figure:
             y=(start_y + output_y[0]) / 2,
             text=f"{contribution:.2f}" if highlighted else f"{weight:.2f}",
             showarrow=False,
-            font={"size": 11},
+            font={"size": 12},
             bgcolor=with_alpha(PANEL, 0.9),
             bordercolor=with_alpha(MUTED, 0.7),
             borderwidth=1,
@@ -303,7 +303,7 @@ def build_network_figure() -> go.Figure:
                 },
                 text=[f"H{node_index + 1}<br>{node_value:.2f}"],
                 textposition="middle center",
-                textfont={"color": CANVAS, "size": 11},
+                textfont={"color": CANVAS, "size": 12},
                 hoverinfo="skip",
                 showlegend=False,
             )
@@ -321,7 +321,7 @@ def build_network_figure() -> go.Figure:
             },
             text=[f"Out<br>{output_activation:.2f}"],
             textposition="middle center",
-            textfont={"color": CANVAS, "size": 11},
+            textfont={"color": CANVAS, "size": 12},
             hoverinfo="skip",
             showlegend=False,
         )
@@ -335,14 +335,14 @@ def build_network_figure() -> go.Figure:
         y=-0.06,
         text=f"Bias H: {params.bias_hidden[0]:.2f}, {params.bias_hidden[1]:.2f}",
         showarrow=False,
-        font={"size": 11},
+        font={"size": 12},
     )
     fig.add_annotation(
         x=2.0,
         y=-0.06,
         text=f"Bias Out: {params.bias_output:.2f}",
         showarrow=False,
-        font={"size": 11},
+        font={"size": 12},
     )
 
     fig.update_layout(

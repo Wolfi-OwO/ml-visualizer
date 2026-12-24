@@ -841,6 +841,49 @@ footer .links a {
   font-size: inherit;
 }
 
+/* ---------- Touch ---------- */
+
+/* Anchor targets must not land under the sticky header. */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+a,
+button,
+input {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .theme-switch button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .topbar .brand,
+  .topbar nav a.text-link,
+  .btn,
+  .crumbs a,
+  .links a,
+  .index h3 a,
+  footer a,
+  .hero .cta-row .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  .controls input {
+    height: 2.75rem;
+  }
+}
+
+/* TVs are read from across the room. */
+@media (min-width: 1900px) and (min-height: 1000px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
 /* ---------- Motion ---------- */
 
 /* The hero arrives once, in reading order. Nothing else animates on arrival. */

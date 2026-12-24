@@ -316,7 +316,10 @@ def view():
             st.session_state.knn_points, st.session_state.knn_unclassified_points
         )
     st.altair_chart(chart, width="stretch")
-    st.caption("Orange = Klasse A, Türkis = Klasse B, Grau = offen, Gelb = aktuelle Nachbarn")
+    st.caption(
+        "Orange = Klasse A, Türkis = Klasse B, Grau = offen, "
+        f"{COLORS.HIGHLIGHT_NAME} = aktuelle Nachbarn"
+    )
 
     open_count = len(st.session_state.knn_unclassified_points) + (
         len(queue) if playback.is_running("knn") else 0

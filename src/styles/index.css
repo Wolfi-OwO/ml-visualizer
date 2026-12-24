@@ -61,6 +61,25 @@ h3 {
   }
 }
 
+/* Running text stays readable on wide screens; charts keep the full width. */
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+  max-width: 75ch;
+}
+
+@media (pointer: coarse) {
+  [data-testid="stTopNavLink"] {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 1000px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
 /* ---------- Start page: one figure per module, drawn once on arrival ---------- */
 
 .module-figure {
