@@ -68,9 +68,17 @@ h3 {
 }
 
 @media (pointer: coarse) {
-  [data-testid="stTopNavLink"] {
+  /* Phones get the page links behind the expand button. */
+  [data-testid="stTopNavLink"],
+  [data-testid="stSidebarNavLink"],
+  [data-testid="stExpandSidebarButton"] {
     min-height: 2.75rem;
     min-width: 2.75rem;
+  }
+
+  /* The copy-link icon next to a heading only makes sense with a mouse. */
+  [data-testid="stHeaderActionElements"] {
+    display: none;
   }
 }
 
