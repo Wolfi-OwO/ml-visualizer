@@ -218,7 +218,7 @@ step_texts = {
     2: "Schwellwert: ŷ = 1 falls z ≥ 0",
 }
 
-with control_col, st.container(border=True):
+with control_col, st.container(border=True, key="controls"):
     st.subheader("Inputs", anchor=False)
     input1 = st.slider("Input 1", 0, 1, 0, step=1)
     input2 = st.slider("Input 2", 0, 1, 0, step=1)

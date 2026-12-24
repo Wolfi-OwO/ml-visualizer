@@ -190,7 +190,7 @@ ensure_state()
 # The chart column comes first so phones show it above the settings.
 view_col, control_col = st.columns([3, 1], gap="large")
 
-with control_col, st.container(border=True):
+with control_col, st.container(border=True, key="controls"):
     st.subheader("Einstellungen", anchor=False)
     with st.form("knn_controls", border=False):
         k = st.slider("Anzahl der Nachbarn k", 1, 15, int(st.session_state.knn_settings["k"]))

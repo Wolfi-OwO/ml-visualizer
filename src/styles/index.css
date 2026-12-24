@@ -44,6 +44,23 @@ h3 {
   transform: scale(0.97);
 }
 
+/* On narrower windows a quarter-width settings column broke words apart, so
+   the settings go under the chart, as on a phone. */
+.st-key-controls h3 {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 1100px) {
+  [data-testid="stHorizontalBlock"]:has(.st-key-controls) {
+    flex-wrap: wrap;
+  }
+
+  [data-testid="stHorizontalBlock"]:has(.st-key-controls) > [data-testid="stColumn"] {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+}
+
 /* ---------- Start page: one figure per module, drawn once on arrival ---------- */
 
 .module-figure {

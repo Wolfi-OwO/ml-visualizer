@@ -258,7 +258,13 @@ h3 {
   gap: 1.6rem;
 }
 
+/* Four module names, the switch and the button only fit without the sublabel. */
+.topbar:has([aria-current]) .brand-parent {
+  display: none;
+}
+
 .topbar nav a.text-link {
+  white-space: nowrap;
   font-size: 1rem;
   color: var(--muted);
   text-decoration: none;
@@ -269,9 +275,35 @@ h3 {
   color: var(--ink);
 }
 
-@media (max-width: 860px) {
+/* Below this width the links move to a second row. They used to be hidden,
+   which left phones without any way between the module pages. */
+@media (max-width: 1000px) {
+  .topbar .wrap {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 0;
+    padding-bottom: 0.25rem;
+  }
+  .topbar nav {
+    display: contents;
+  }
+  .topbar .theme-switch {
+    order: 1;
+    margin-left: auto;
+  }
+  .topbar nav .btn {
+    order: 2;
+  }
+  .topbar .wrap::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+  }
   .topbar nav a.text-link {
-    display: none;
+    order: 4;
+    display: inline-block;
+    padding-block: 0.6rem;
+    margin-right: 0.4rem;
   }
 }
 
@@ -279,10 +311,13 @@ h3 {
   .brand-parent {
     display: none;
   }
+  /* A two-row bar would eat a fifth of a phone screen if it stayed pinned. */
+  .topbar {
+    position: static;
+  }
 }
 
-/* Brand, theme switch and the button do not fit on a phone. The page already
-   carries its own "App öffnen" action right under the headline. */
+/* The page already carries its own "App öffnen" action under the headline. */
 @media (max-width: 480px) {
   .topbar nav .btn {
     display: none;
@@ -363,6 +398,7 @@ h3 {
 }
 
 .btn-ghost {
+  background: transparent;
   border-color: var(--rule);
   color: var(--ink);
   padding-block: 0.5rem;
@@ -424,11 +460,70 @@ h3 {
 
 .plate canvas {
   width: 100%;
-  height: auto;
+  aspect-ratio: 460 / 300;
   background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Canvas and controls read as one instrument. */
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.6rem 1.2rem;
+  padding: 0.8rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
   box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+html:not(.has-figure) .controls {
+  display: none;
+}
+
+.controls .btn {
+  min-width: 6.8rem;
+  min-height: 2.75rem;
+  justify-content: center;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.controls output {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-left: 0.3rem;
+}
+
+.controls input {
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--signal);
+  cursor: pointer;
+}
+
+.controls input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .controls .btn {
+    grid-column: 1 / -1;
+  }
 }
 
 .plate figcaption {
@@ -499,6 +594,31 @@ h3 {
 .index-shot:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow);
+}
+
+/* At thumbnail size a whole app window is unreadable, so frame the diagram. */
+.index-shot img {
+  transform: scale(1.55);
+  transform-origin: 22% 88%;
+}
+
+/* One screenshot per theme; the hidden lazy one is never downloaded. */
+.shot-dark {
+  display: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shot-dark {
+    display: block !important;
+  }
+  :root:not([data-theme="light"]) .shot-light {
+    display: none !important;
+  }
+}
+:root[data-theme="dark"] .shot-dark {
+  display: block !important;
+}
+:root[data-theme="dark"] .shot-light {
+  display: none !important;
 }
 
 .feature-shot img,
@@ -648,6 +768,8 @@ code {
 }
 
 .code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
   background: var(--panel);
   border: 1px solid var(--rule);
@@ -697,6 +819,14 @@ footer a {
   text-underline-offset: 3px;
 }
 
+@media (max-width: 640px) {
+  footer a,
+  .links a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+}
+
 footer a:hover {
   color: var(--ink);
 }
@@ -709,6 +839,37 @@ footer .links a {
   color: inherit;
   font-weight: 400;
   font-size: inherit;
+}
+
+/* ---------- Motion ---------- */
+
+/* The hero arrives once, in reading order. Nothing else animates on arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-page morph from a module thumbnail into the article screenshot. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .hero-text > *,
+  .hero .plate {
+    animation: arrive 620ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 130ms;
+  }
+  .hero .plate {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -731,13 +892,6 @@ footer .links a {
   text-underline-offset: 8px;
 }
 
-/* Four module links plus the button do not fit next to the brand below
-   ~1000px, so the text links give way earlier than on the landing page. */
-@media (max-width: 1000px) {
-  .topbar nav a.text-link {
-    display: none;
-  }
-}
 
 .article {
   padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 6vw, 4.5rem);
@@ -857,6 +1011,7 @@ footer .links a {
   border-radius: var(--radius);
   padding: 1rem 1.2rem;
   overflow-x: auto;
+  white-space: pre-wrap;
   font-family: var(--font-mono);
   font-size: 0.95rem;
   line-height: 1.75;

@@ -68,7 +68,7 @@ if "nn_training_config" not in st.session_state:
 # The network column comes first so phones show it above the settings.
 view_col, control_col = st.columns([3, 1], gap="large")
 
-with control_col, st.container(border=True):
+with control_col, st.container(border=True, key="controls"):
     st.subheader("Eingaben", anchor=False)
     st.caption("Gelernt wird AND: Der Ausgang ist nur dann 1, wenn beide Eingänge 1 sind.")
     input1 = st.slider("Input 1", 0, 1, 0, step=1)

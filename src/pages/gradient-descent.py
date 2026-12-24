@@ -65,7 +65,7 @@ if "step" not in st.session_state:
 view_col, control_col = st.columns([3, 1], gap="large")
 
 # SETTINGS -- deliberately NOT a form, so changes take effect at once
-with control_col, st.container(border=True):
+with control_col, st.container(border=True, key="controls"):
     st.subheader("Einstellungen", anchor=False)
     x0 = st.slider("Startwert x₀", -15.0, 15.0, st.session_state.config["x0"], 0.5, key="slider_x0")
     lr = st.slider("Lernrate η", 0.01, 0.95, st.session_state.config["lr"], 0.01, key="slider_lr")
