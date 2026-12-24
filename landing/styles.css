@@ -277,7 +277,7 @@ h3 {
 
 /* Below this width the links move to a second row. They used to be hidden,
    which left phones without any way between the module pages. */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .topbar .wrap {
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -314,6 +314,30 @@ h3 {
   /* A two-row bar would eat a fifth of a phone screen if it stayed pinned. */
   .topbar {
     position: static;
+  }
+}
+
+.topbar .btn {
+  white-space: nowrap;
+}
+
+@media (max-height: 500px) {
+  .topbar {
+    position: static;
+  }
+}
+
+/* Smallest phones: keep the brand and the theme switch on one row. */
+@media (max-width: 360px) {
+  .topbar .brand {
+    font-size: 1rem;
+  }
+  .topbar .theme-switch button {
+    width: 2.25rem;
+  }
+  .topbar .wrap {
+    column-gap: 0.5rem;
+    padding-inline: 1rem;
   }
 }
 
@@ -879,8 +903,20 @@ input {
 
 /* TVs are read from across the room. */
 @media (min-width: 1900px) and (min-height: 1000px) {
-  html {
-    font-size: 112.5%;
+  body {
+    zoom: 1.125;
+  }
+}
+
+@media (min-width: 2500px) and (min-height: 1300px) {
+  body {
+    zoom: 1.35;
+  }
+}
+
+@media (min-width: 3500px) and (min-height: 1900px) {
+  body {
+    zoom: 1.8;
   }
 }
 
