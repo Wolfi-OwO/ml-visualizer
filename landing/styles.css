@@ -267,17 +267,17 @@ h3 {
   color: var(--ink);
 }
 
-/* Below this width the links move to a second row. They used to be hidden,
-   which left phones without any way between the module pages. */
+/* The home page has two links, so one row holds everything down to 700px. */
 @media (max-width: 1100px) {
-  .topbar .wrap {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    row-gap: 0;
-    padding-bottom: 0.25rem;
+  .topbar .brand-parent {
+    display: none;
   }
   .topbar nav {
     display: contents;
+  }
+  .topbar .wrap {
+    justify-content: flex-start;
+    column-gap: 1.25rem;
   }
   .topbar .theme-switch {
     order: 1;
@@ -286,16 +286,55 @@ h3 {
   .topbar nav .btn {
     order: 2;
   }
+
+  /* Four article links never fit beside the brand: they get their own row,
+     set off by a rule so it reads as a second level and not as overflow. */
+  .topbar:has([aria-current]) .wrap {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 0.25rem;
+  }
+  .topbar:has([aria-current]) .wrap::after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+  .topbar:has([aria-current]) nav a.text-link {
+    order: 4;
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .topbar .wrap {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 0.25rem;
+  }
   .topbar .wrap::after {
     content: "";
     order: 3;
     flex-basis: 100%;
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--rule);
   }
   .topbar nav a.text-link {
     order: 4;
     display: inline-block;
     padding-block: 0.6rem;
-    margin-right: 0.4rem;
+  }
+  .topbar:not(:has([aria-current])) nav a.text-link {
+    margin-right: 0.5rem;
+  }
+}
+
+/* Two aligned columns instead of a ragged wrap. */
+@media (max-width: 560px) {
+  .topbar:has([aria-current]) nav a.text-link {
+    flex: 0 0 calc(50% - 0.625rem);
   }
 }
 
@@ -309,8 +348,17 @@ h3 {
   }
 }
 
+/* Same outer height as the theme switch beside it. */
 .topbar .btn {
   white-space: nowrap;
+  height: calc(1.9rem + 6px);
+  padding-block: 0;
+}
+
+@media (pointer: coarse) {
+  .topbar .btn {
+    height: calc(2.75rem + 6px);
+  }
 }
 
 @media (max-height: 500px) {
@@ -331,10 +379,13 @@ h3 {
     column-gap: 0.5rem;
     padding-inline: 1rem;
   }
+  .topbar:has([aria-current]) nav a.text-link {
+    font-size: 0.875rem;
+  }
 }
 
 /* The page already carries its own "App öffnen" action under the headline. */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .topbar nav .btn {
     display: none;
   }
