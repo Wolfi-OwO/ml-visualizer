@@ -1,22 +1,15 @@
-import time
-
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils.theme import (
-    CANVAS,
-    CONTRAST,
-    HIGHLIGHT,
-    INK,
-    MUTED,
-    NEGATIVE,
-    PANEL,
-    POSITIVE,
-    RULE,
-    SIGNAL,
-)
+from utils import playback
+from utils.theme import palette
+
+COLORS = palette()
+CANVAS, CONTRAST, HIGHLIGHT = COLORS.CANVAS, COLORS.CONTRAST, COLORS.HIGHLIGHT
+INK, MUTED, NEGATIVE = COLORS.INK, COLORS.MUTED, COLORS.NEGATIVE
+PANEL, POSITIVE, RULE, SIGNAL = COLORS.PANEL, COLORS.POSITIVE, COLORS.RULE, COLORS.SIGNAL
 
 DEFAULT_CONFIG = {
     "lr": 0.3,
@@ -153,8 +146,9 @@ def build_perceptron_figure(
     )
 
     fig.add_annotation(
-        x=1.8,
-        y=0.18,
+        x=2.3,
+        xanchor="right",
+        y=0.12,
         text=f"z = w·x + b = {z:+.3f}<br>b = {bias:+.3f}",
         showarrow=False,
         font={"size": 12, "color": INK},
@@ -170,13 +164,14 @@ def build_perceptron_figure(
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         font={"color": INK},
-        xaxis={"visible": False, "range": [-0.4, 2.3]},
-        yaxis={"visible": False, "range": [0.0, 1.0]},
+        dragmode=False,  # dragging zoomed the chart instead of scrolling the page
+        xaxis={"visible": False, "range": [-0.4, 2.3], "fixedrange": True},
+        yaxis={"visible": False, "range": [0.0, 1.0], "fixedrange": True},
     )
     return fig
 
 
-def build_training_figure(history: list[dict[str, object]]) -> go.Figure:
+def build_training_figure(history: list[dict[str, object]], current: int) -> go.Figure:
     df = pd.DataFrame(
         {
             "step": [row["step"] for row in history],
@@ -193,14 +188,16 @@ def build_training_figure(history: list[dict[str, object]]) -> go.Figure:
             line={"color": CONTRAST, "width": 3},
         )
     )
+    fig.add_vline(x=current, line_dash="dash", line_color=MUTED)
     fig.update_layout(
+        dragmode=False,
         height=260,
         margin={"l": 20, "r": 20, "t": 20, "b": 20},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font={"color": INK},
-        yaxis={"title": "Accuracy", "range": [0, 1], "gridcolor": RULE},
-        xaxis={"title": "Step", "gridcolor": RULE},
+        yaxis={"title": "Accuracy", "range": [0, 1.05], "gridcolor": RULE, "fixedrange": True},
+        xaxis={"title": "Schritt", "gridcolor": RULE, "fixedrange": True},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0.0},
     )
     return fig
@@ -210,37 +207,43 @@ if "perceptron_config" not in st.session_state:
     st.session_state.perceptron_config = DEFAULT_CONFIG.copy()
 if "perceptron_current_step" not in st.session_state:
     st.session_state.perceptron_current_step = 0
-if "perceptron_is_animating" not in st.session_state:
-    st.session_state.perceptron_is_animating = False
-if "perceptron_start_requested" not in st.session_state:
-    st.session_state.perceptron_start_requested = False
 if "perceptron_step_widget" not in st.session_state:
     st.session_state.perceptron_step_widget = 0
 
-st.sidebar.header("Inputs")
-input1 = st.sidebar.slider("Input 1", 0, 1, 0, step=1)
-input2 = st.sidebar.slider("Input 2", 0, 1, 0, step=1)
+view_col, control_col = st.columns([3, 1], gap="large")
 
-st.sidebar.subheader("Training")
-with st.sidebar.form("perceptron_controls"):
-    lr_input = st.slider(
-        "Lernrate η", 0.01, 1.0, float(st.session_state.perceptron_config["lr"]), 0.01
-    )
-    epochs_input = st.slider("Epochen", 1, 20, int(st.session_state.perceptron_config["epochs"]))
-    seed_input = st.number_input(
-        "Seed",
-        min_value=0,
-        max_value=9999,
-        value=int(st.session_state.perceptron_config["seed"]),
-        step=1,
-    )
-    animate_input = st.checkbox(
-        "Training animieren",
-        value=bool(st.session_state.perceptron_config["animate"]),
-    )
-    start = st.form_submit_button("Training starten", type="primary")
+step_texts = {
+    0: "Inputs setzen",
+    1: "Gewichte anwenden: z = w·x + b",
+    2: "Schwellwert: ŷ = 1 falls z ≥ 0",
+}
 
-stop_animation = st.sidebar.button("Animation stoppen")
+with control_col, st.container(border=True):
+    st.subheader("Inputs", anchor=False)
+    input1 = st.slider("Input 1", 0, 1, 0, step=1)
+    input2 = st.slider("Input 2", 0, 1, 0, step=1)
+    sim_step = st.slider("Signalfluss", 0, 2, 0)
+
+    st.subheader("Training", anchor=False)
+    with st.form("perceptron_controls", border=False):
+        lr_input = st.slider(
+            "Lernrate η", 0.01, 1.0, float(st.session_state.perceptron_config["lr"]), 0.01
+        )
+        epochs_input = st.slider(
+            "Epochen", 1, 20, int(st.session_state.perceptron_config["epochs"])
+        )
+        seed_input = st.number_input(
+            "Seed",
+            min_value=0,
+            max_value=9999,
+            value=int(st.session_state.perceptron_config["seed"]),
+            step=1,
+        )
+        animate_input = st.checkbox(
+            "Training animieren",
+            value=bool(st.session_state.perceptron_config["animate"]),
+        )
+        start = st.form_submit_button("Training starten", type="primary", width="stretch")
 
 if start:
     st.session_state.perceptron_config = {
@@ -249,87 +252,96 @@ if start:
         "seed": int(seed_input),
         "animate": bool(animate_input),
     }
-    st.session_state.perceptron_start_requested = True
 
 config = st.session_state.perceptron_config
 history = build_history(config["lr"], config["epochs"], config["seed"])
 max_step = len(history) - 1
 
-if st.session_state.perceptron_start_requested:
+if start:
+    st.session_state.perceptron_current_step = 0 if config["animate"] else max_step
     if config["animate"]:
-        st.session_state.perceptron_current_step = 0
-        st.session_state.perceptron_is_animating = True
+        playback.start("perceptron")
     else:
-        st.session_state.perceptron_current_step = max_step
-        st.session_state.perceptron_is_animating = False
-    st.session_state.perceptron_step_widget = st.session_state.perceptron_current_step
-    st.session_state.perceptron_start_requested = False
-
-if stop_animation:
-    st.session_state.perceptron_is_animating = False
+        playback.stop("perceptron")
 
 st.session_state.perceptron_current_step = min(
     int(st.session_state.perceptron_current_step), max_step
 )
-if st.session_state.perceptron_is_animating:
-    st.session_state.perceptron_step_widget = st.session_state.perceptron_current_step
-step_value = st.sidebar.slider(
-    "Trainingsschritt",
-    0,
-    max_step,
-    key="perceptron_step_widget",
-)
-st.session_state.perceptron_current_step = int(step_value)
 
-snapshot = history[st.session_state.perceptron_current_step]
-weights = np.asarray(snapshot["weights"], dtype=float)
-bias = float(snapshot["bias"])
 
-inputs = np.array([input1, input2], dtype=float)
-z = float(np.dot(inputs, weights) + bias)
-predicted_output = int(z >= 0)
-expected_output = int(input1 & input2)
+def on_scrub():
+    st.session_state.perceptron_current_step = st.session_state.perceptron_step_widget
+    playback.stop("perceptron")
 
-step_texts = {
-    0: "Inputs setzen",
-    1: "Gewichte anwenden: z = w·x + b",
-    2: "Schwellwert: ŷ = 1 falls z ≥ 0",
-}
-sim_step = st.sidebar.slider("Signalfluss", 0, 2, 0)
 
-visual_col, side_col = st.columns([2, 1], gap="large")
+def view():
+    if playback.due("perceptron"):
+        st.session_state.perceptron_current_step += 1
+        if st.session_state.perceptron_current_step >= max_step:
+            st.session_state.perceptron_current_step = max_step
+            playback.stop("perceptron")
+            st.rerun()
 
-with visual_col:
-    st.subheader("Das Neuron")
-    st.plotly_chart(build_perceptron_figure(weights, bias, inputs, sim_step), width="stretch")
+    current = st.session_state.perceptron_current_step
+    snapshot = history[current]
+    weights = np.asarray(snapshot["weights"], dtype=float)
+    bias = float(snapshot["bias"])
+    inputs = np.array([input1, input2], dtype=float)
+    z = float(np.dot(inputs, weights) + bias)
+
+    st.subheader("Das Neuron", anchor=False)
+    st.plotly_chart(
+        build_perceptron_figure(weights, bias, inputs, sim_step),
+        width="stretch",
+        config={"displayModeBar": False},
+    )
     st.info(step_texts[sim_step])
-    st.subheader("Trainingsverlauf")
-    st.plotly_chart(build_training_figure(history), width="stretch")
 
-with side_col:
-    st.subheader("Aktueller Schritt")
-    st.metric("Schritt", int(snapshot["step"]))
-    st.metric("Epoche", int(snapshot["epoch"]))
-    st.metric("w₁", f"{weights[0]:+.3f}")
-    st.metric("w₂", f"{weights[1]:+.3f}")
-    st.metric("Bias", f"{bias:+.3f}")
-    st.metric("Accuracy", f"{float(snapshot['accuracy']) * 100:.0f}%")
-    st.divider()
-    st.metric("Erwartet (AND)", expected_output)
-    st.metric("Vorhergesagt", predicted_output)
+    # A slider cannot run alongside the playback: it keeps sending its old value
+    # back, so a progress bar takes its place until the run ends.
+    if playback.is_running("perceptron"):
+        st.progress(current / max_step, text=f"Trainingsschritt {current} / {max_step}")
+    else:
+        st.session_state.perceptron_step_widget = current
+        st.slider("Trainingsschritt", 0, max_step, key="perceptron_step_widget", on_change=on_scrub)
+    if playback.is_running("perceptron") and st.button("Animation stoppen", icon=":material/stop:"):
+        playback.stop("perceptron")
+        st.rerun()
+
+    with st.container(horizontal=True, key="metrics"):
+        st.metric("Schritt", int(snapshot["step"]), border=True)
+        st.metric("Epoche", int(snapshot["epoch"]), border=True)
+        st.metric("w₁", f"{weights[0]:+.3f}", border=True)
+        st.metric("w₂", f"{weights[1]:+.3f}", border=True)
+        st.metric("Bias", f"{bias:+.3f}", border=True)
+        st.metric("Accuracy", f"{float(snapshot['accuracy']) * 100:.0f}%", border=True)
+        st.metric("Erwartet (AND)", int(input1 & input2), border=True)
+        st.metric("Vorhergesagt", int(z >= 0), border=True)
     st.write(f"`z = {z:+.3f}`")
 
-st.divider()
-st.subheader("Wahrheitstabelle")
-truth_table = pd.DataFrame(
-    {
-        "Input 1": X[:, 0].astype(int),
-        "Input 2": X[:, 1].astype(int),
-        "Expected": y,
-        "Predicted": np.asarray(snapshot["predictions"], dtype=int),
-    }
-)
-st.table(truth_table)
+    # Tabs keep the page short enough that the settings stay reachable on phones.
+    curve_tab, table_tab = st.tabs(["Trainingsverlauf", "Wahrheitstabelle"])
+    with curve_tab:
+        st.plotly_chart(
+            build_training_figure(history, current),
+            width="stretch",
+            config={"displayModeBar": False},
+        )
+    with table_tab:
+        st.table(
+            pd.DataFrame(
+                {
+                    "Input 1": X[:, 0].astype(int),
+                    "Input 2": X[:, 1].astype(int),
+                    "Expected": y,
+                    "Predicted": np.asarray(snapshot["predictions"], dtype=int),
+                }
+            )
+        )
+
+
+with view_col:
+    playback.render(view, "perceptron", 0.25)
 
 with st.expander("Erklärung", expanded=False):
     st.markdown(
@@ -357,11 +369,3 @@ trennt, deshalb funktioniert das hier. Bei XOR gäbe es keine solche Gerade, und
 das Perceptron würde ewig weiterruckeln, ohne je fertig zu werden.
         """
     )
-
-if st.session_state.perceptron_is_animating:
-    if st.session_state.perceptron_current_step < max_step:
-        time.sleep(0.18)
-        st.session_state.perceptron_current_step += 1
-        st.rerun()
-    else:
-        st.session_state.perceptron_is_animating = False

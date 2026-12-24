@@ -1,17 +1,18 @@
-import time
-
 import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-from utils.theme import CONTRAST, MUTED, SIGNAL
+from utils import playback
+from utils.theme import palette
 
 DEFAULT_CONFIG = {
     "x0": 8.0,
     "lr": 0.1,
     "iterations": 20,
 }
+
+COLORS = palette()
 
 st.title("Gradient Descent Visualizer")
 
@@ -60,135 +61,131 @@ if "config" not in st.session_state:
 if "step" not in st.session_state:
     st.session_state.step = 0
 
-if "animating" not in st.session_state:
-    st.session_state.animating = False
+# The chart column comes first so phones show it above the settings.
+view_col, control_col = st.columns([3, 1], gap="large")
 
-
-# SIDEBAR -- settings. Deliberately NOT a form, so changes take effect at once
-st.sidebar.subheader("Einstellungen")
-
-x0 = st.sidebar.slider(
-    "Startwert x₀",
-    -15.0,
-    15.0,
-    st.session_state.config["x0"],
-    0.5,
-    key="slider_x0",
-)
-lr = st.sidebar.slider(
-    "Lernrate η",
-    0.01,
-    0.95,
-    st.session_state.config["lr"],
-    0.01,
-    key="slider_lr",
-)
-iters = st.sidebar.slider(
-    "Iterationen",
-    1,
-    50,
-    st.session_state.config["iterations"],
-    1,
-    key="slider_iters",
-)
+# SETTINGS -- deliberately NOT a form, so changes take effect at once
+with control_col, st.container(border=True):
+    st.subheader("Einstellungen", anchor=False)
+    x0 = st.slider("Startwert x₀", -15.0, 15.0, st.session_state.config["x0"], 0.5, key="slider_x0")
+    lr = st.slider("Lernrate η", 0.01, 0.95, st.session_state.config["lr"], 0.01, key="slider_lr")
+    iters = st.slider(
+        "Iterationen", 1, 50, st.session_state.config["iterations"], 1, key="slider_iters"
+    )
 
 # Detect whether a parameter changed, and reset the state if so
 new_config = {"x0": x0, "lr": lr, "iterations": iters}
 if new_config != st.session_state.config:
     st.session_state.config = new_config
     st.session_state.step = 0
-    st.session_state.animating = False
+    playback.stop("gd")
 
 # DATEN berechnen (mit aktuellen Parametern)
-curve_df, history_df = build_history(
-    st.session_state.config["x0"],
-    st.session_state.config["lr"],
-    st.session_state.config["iterations"],
-)
-
+curve_df, history_df = build_history(x0, lr, iters)
 max_step = len(history_df) - 1
-
-# Schritt innerhalb Grenzen halten
 st.session_state.step = min(st.session_state.step, max_step)
-
-# ANIMATIONSSTEUERUNG
-col1, col2 = st.sidebar.columns(2)
-with col1:
-    if st.button("▶ Start", use_container_width=True):
-        st.session_state.animating = True
-        if st.session_state.step >= max_step:
-            st.session_state.step = 0
-with col2:
-    if st.button("■ Stop", use_container_width=True):
-        st.session_state.animating = False
-
-# SCHRITT-SLIDER (manuell)
-# Only shown while not animating, to avoid the two fighting over the frame
-if not st.session_state.animating:
-    manual_step = st.sidebar.slider(
-        "Schritt",
-        0,
-        max_step,
-        st.session_state.step,
-        key="manual_step_slider",
-    )
-    st.session_state.step = manual_step
-else:
-    st.sidebar.write(f"Schritt: {st.session_state.step} / {max_step}")
-
-step = st.session_state.step
 
 
 # CHART
 def make_chart(step):
-    vis = history_df.iloc[: step + 1].copy()
+    vis = history_df.iloc[: step + 1]
+    current = history_df.iloc[step]
+    top = float(curve_df["y"].max()) * 1.05
+    x = alt.X(
+        "x:Q", title="x", scale=alt.Scale(domain=[curve_df.x.min(), curve_df.x.max()], nice=False)
+    )
+    y = alt.Y("y:Q", title="f(x)", scale=alt.Scale(domain=[0, top], nice=False))
 
-    base = (
-        alt.Chart(curve_df)
-        .mark_line(color=MUTED, strokeWidth=2)
-        .encode(x=alt.X("x", title="x"), y=alt.Y("y", title="f(x)"))
+    curve = alt.Chart(curve_df).mark_line(color=COLORS.MUTED, strokeWidth=2).encode(x=x, y=y)
+
+    # The tangent is the gradient the next step follows.
+    reach = (curve_df.x.max() - curve_df.x.min()) * 0.09
+    tangent_x = np.array([current["x"] - reach, current["x"] + reach])
+    tangent = (
+        alt.Chart(
+            pd.DataFrame(
+                {
+                    "x": tangent_x,
+                    "y": current["y"] + current["gradient"] * (tangent_x - current["x"]),
+                }
+            )
+        )
+        .mark_line(color=COLORS.SIGNAL, strokeWidth=1.5, strokeDash=[5, 4], clip=True)
+        .encode(x=x, y=y)
     )
 
+    steps_taken = (
+        alt.Chart(vis)
+        .mark_line(color=COLORS.CONTRAST, strokeWidth=1.5, opacity=0.6)
+        .encode(x=x, y=y, order="step:Q")
+    )
     trail = (
         alt.Chart(vis)
-        .mark_circle(size=80, color=CONTRAST, opacity=0.8)
+        .mark_circle(size=70, color=COLORS.CONTRAST, opacity=0.85)
         .encode(
-            x="x",
-            y="y",
+            x=x,
+            y=y,
             tooltip=[
-                alt.Tooltip("step", title="Schritt"),
-                alt.Tooltip("x", format=".4f"),
-                alt.Tooltip("y", title="f(x)", format=".4f"),
-                alt.Tooltip("gradient", title="f'(x)", format=".4f"),
+                alt.Tooltip("step:Q", title="Schritt"),
+                alt.Tooltip("x:Q", format=".4f"),
+                alt.Tooltip("y:Q", title="f(x)", format=".4f"),
+                alt.Tooltip("gradient:Q", title="f'(x)", format=".4f"),
             ],
         )
     )
+    point = (
+        alt.Chart(history_df.iloc[[step]])
+        .mark_circle(size=260, color=COLORS.SIGNAL, opacity=1)
+        .encode(x=x, y=y)
+    )
 
-    current_pt = vis.tail(1)
-    current = alt.Chart(current_pt).mark_circle(size=250, color=SIGNAL).encode(x="x", y="y")
-
-    return (base + trail + current).properties(height=420).interactive()
-
-
-st.altair_chart(make_chart(step), use_container_width=True)
-
-# INFO
-current = history_df.iloc[step]
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Schritt", f"{step} / {max_step}")
-c2.metric("x", f"{current['x']:.4f}")
-c3.metric("f(x)", f"{current['y']:.4f}")
-c4.metric("f'(x)", f"{current['gradient']:.4f}")
+    # Not interactive(): wheel and touch zoom hijacked page scrolling.
+    return (curve + steps_taken + tangent + trail + point).properties(height=360)
 
 
-# ANIMATION LOGIC -- runs after the chart
-if st.session_state.animating:
-    if st.session_state.step < max_step:
-        time.sleep(0.25)
+def on_scrub():
+    st.session_state.step = st.session_state.step_widget
+
+
+def view():
+    if playback.due("gd"):
         st.session_state.step += 1
-        st.rerun()
+        if st.session_state.step >= max_step:
+            st.session_state.step = max_step
+            playback.stop("gd")
+            st.rerun()
+
+    step = st.session_state.step
+    st.altair_chart(make_chart(step), width="stretch")
+
+    with st.container(horizontal=True):
+        if st.button("Start", icon=":material/play_arrow:", type="primary"):
+            if step >= max_step:
+                st.session_state.step = 0
+            playback.start("gd")
+            st.rerun()
+        if st.button("Stop", icon=":material/stop:", disabled=not playback.is_running("gd")):
+            playback.stop("gd")
+            st.rerun()
+
+    # A slider cannot run alongside the playback: it keeps sending its old value
+    # back, so a progress bar takes its place until the run ends.
+    if playback.is_running("gd"):
+        st.progress(step / max_step, text=f"Schritt {step} / {max_step}")
     else:
-        st.session_state.animating = False
+        st.session_state.step_widget = step
+        st.slider("Schritt", 0, max_step, key="step_widget", on_change=on_scrub)
+
+    current = history_df.iloc[step]
+    with st.container(horizontal=True, key="metrics"):
+        st.metric("Schritt", f"{step} / {max_step}", border=True)
+        st.metric("x", f"{current['x']:.4f}", border=True)
+        st.metric("f(x)", f"{current['y']:.4f}", border=True)
+        st.metric("f'(x)", f"{current['gradient']:.4f}", border=True)
+
+
+with view_col:
+    playback.render(view, "gd", 0.25)
 
 
 with st.expander("Verlauf der Schritte"):
@@ -214,6 +211,7 @@ divergieren, also mit jedem Schritt weiter wegfliegen, erst ab $\eta > 2$.
 
 Im Diagramm ist die graue Kurve die Funktion selbst, die türkisen Punkte sind die
 Schritte, die schon gelaufen sind, und der orange Punkt ist der aktuelle Stand.
+Die gestrichelte Linie ist die Tangente, also die Steigung, der der nächste Schritt folgt.
 Das Minimum liegt bei $x = 0$.
 """
     )

@@ -17,15 +17,10 @@ st.set_page_config(
     page_title="ML Visualizer - Interactive Machine Learning Diagrams",
     page_icon=str(SRC_DIR / "assets" / "favicon.png"),
     layout="wide",
-    initial_sidebar_state="expanded",
 )
 
 styles_dir = SRC_DIR / "styles"
-for stylesheet in ("sidebar.css", "index.css"):
-    st.markdown(
-        f"<style>{load_stylesheet(styles_dir / stylesheet)}</style>",
-        unsafe_allow_html=True,
-    )
+st.markdown(f"<style>{load_stylesheet(styles_dir / 'index.css')}</style>", unsafe_allow_html=True)
 
 
 # Get application version
@@ -45,7 +40,9 @@ pages = [
 
 
 # Navigation (homepage first)
-pg = st.navigation(pages)
+# On top, not in a sidebar: the settings sit next to their chart, and on phones
+# Streamlit turns this into a menu that starts closed.
+pg = st.navigation(pages, position="top")
 pg.run()
 
 

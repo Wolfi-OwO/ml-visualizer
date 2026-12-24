@@ -1,178 +1,135 @@
-/* Application styles -- matched to the landing page's design tokens
-   (dunkler Canvas, Serif-Display, Signal-Orange + Teal). */
+/* Colours and fonts come from .streamlit/config.toml, which follows light and
+   dark. This file only does what the theme options cannot, so it uses no fixed
+   surface colours. */
 
 :root {
-  --canvas: #0f1420;
-  --panel: #161c2c;
-  --panel-raised: #1b2236;
-  --rule: #262e44;
-  --ink: #edeff5;
-  --muted: #8e96ac;
-  --signal: #ff8a3d;
-  --contrast: #46c9c0;
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", ui-serif, serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
-  /* App is dark-only (see .streamlit/config.toml theme.base) -- tell the UA so
-     native controls (scrollbars, number-input spinners) render dark instead
-     of the OS default light chrome fighting the rest of the page. */
-  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --hairline: rgba(127, 134, 150, 0.28);
 }
 
-/* Ensure the main content can shrink next to the sidebar (prevents right-side clipping). */
-section[data-testid="stMain"] {
-  min-width: 0;
+div[data-testid="stMainBlockContainer"] {
+  max-width: 80rem;
+  padding-inline: 2rem;
+  padding-top: 4.5rem;
 }
-
-/*
-  Streamlit "wide" layout still caps the main container width on large screens.
-  Increase it so the right side of the viewport is actually used.
-*/
-section[data-testid="stMain"] > div[data-testid="stMainBlockContainer"],
-div[data-testid="stMainBlockContainer"],
-div.block-container {
-  max-width: min(100%, 1800px);
-  padding-left: 2rem;
-  padding-right: 2rem;
-}
-
-@media (max-width: 768px) {
-  section[data-testid="stMain"] > div[data-testid="stMainBlockContainer"],
-  div[data-testid="stMainBlockContainer"],
-  div.block-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-/* ---------- Typography: serif headings, as on the landing page ---------- */
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 400 !important;
-  letter-spacing: 0.01em;
-  /* Matches the landing page's heading rule (landing/styles.css) so long
-     German titles wrap evenly on both surfaces instead of leaving a widow. */
   text-wrap: balance;
+  letter-spacing: -0.012em;
 }
 
-h1 {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 0.5rem;
-}
-
-/* The leading st.caption under a title reads as an "eyebrow" */
-h1 + div [data-testid="stCaptionContainer"],
-[data-testid="stCaptionContainer"] {
-  color: var(--muted);
-}
-
-/* ---------- Metriken als dezente Karten ---------- */
-
-[data-testid="stMetric"] {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-}
-
-[data-testid="stMetricValue"] {
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-[data-testid="stMetricLabel"] p {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* ---------- Trennlinien / Expander / Tabellen ---------- */
-
-hr {
-  border-color: var(--rule);
-}
-
-[data-testid="stExpander"] details {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--panel) 45%, transparent);
-}
-
-[data-testid="stTable"] table,
-[data-testid="stDataFrame"] {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tables sat as bare unstyled elements next to the panel-and-rule treatment
-   every other surface (metrics, expanders) already gets -- give them the
-   same card so truth tables and step histories read as one system. */
-[data-testid="stTable"] {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
+[data-testid="stMetricValue"],
 [data-testid="stTable"] table {
-  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-[data-testid="stTable"] thead th {
-  background: var(--panel);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--rule);
+[data-testid="stTable"] {
+  overflow-x: auto;
 }
 
-[data-testid="stTable"] tbody td {
-  border-bottom: 1px solid var(--rule);
-  transition: background-color 0.15s ease;
+/* Result cards share rows evenly instead of leaving one stretched orphan. */
+.st-key-metrics > [data-testid="stElementContainer"] {
+  flex: 1 1 8rem;
 }
 
-[data-testid="stTable"] tbody tr:last-child td {
-  border-bottom: none;
+/* Press feedback only: these are used all day, so nothing else moves. */
+[data-testid^="stBaseButton"] {
+  transition: transform 140ms var(--ease-out), border-color 140ms ease,
+    background-color 140ms ease;
 }
 
-/* --panel-raised was defined for cross-surface parity with the landing page
-   (landing/styles.css uses it on .card:hover) but sat unused here -- put it
-   to work as the row-hover state so truth tables read as interactive data. */
-[data-testid="stTable"] tbody tr:hover td {
-  background: var(--panel-raised);
+[data-testid^="stBaseButton"]:active {
+  transform: scale(0.97);
 }
 
-/* ---------- Buttons an das Signal-Orange angleichen ---------- */
+/* ---------- Start page: one figure per module, drawn once on arrival ---------- */
 
-.stButton > button[kind="primary"],
-.stFormSubmitButton > button[kind="primary"] {
-  border: none;
+.module-figure {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.module-figure .axis {
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+
+.module-figure .draw {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-out) 120ms backwards;
+}
+
+.module-figure .dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrive 300ms var(--ease-out) backwards;
+  animation-delay: calc(500ms + var(--i, 0) * 60ms);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
   text-align: center;
-  font-size: 0.82rem;
-  padding: 10px 20px;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-}
-
-.footer * {
-  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  opacity: 0.75;
 }
 
 .footer a {
-  color: var(--muted);
-  text-decoration: underline;
+  color: inherit;
+  display: inline-block;
+  padding-block: 0.4rem;
   text-underline-offset: 3px;
 }
 
-.footer a:hover {
-  color: var(--ink);
+@media (max-width: 640px) {
+  div[data-testid="stMainBlockContainer"] {
+    padding-inline: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  /* Touch targets. */
+  [data-testid^="stBaseButton"],
+  [data-testid="stPageLink"] a {
+    min-height: 2.75rem;
+  }
+
+  /* Compact values: two cards to a row, so the settings stay within reach. */
+  .st-key-metrics [data-testid="stMetricValue"] {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-figure .draw,
+  .module-figure .dot {
+    animation: none;
+  }
+
+  [data-testid^="stBaseButton"] {
+    transition: none;
+  }
 }
