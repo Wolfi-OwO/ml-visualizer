@@ -143,7 +143,7 @@ def build_knn_chart(
             size=alt.Size("size:Q", scale=None, legend=None),
             tooltip=["tooltip:N", "x:Q", "y:Q"],
         )
-        .properties(height=380)
+        .properties(height=380, padding={"left": 5, "right": 18, "top": 5, "bottom": 5})
     )
 
 

@@ -131,6 +131,14 @@ h3 {
   }
 }
 
+/* The accent stays on lines and fills. As small text it misses 4.5:1, mostly on
+   the dark background, so these labels take the text colour. */
+[data-testid="stSliderThumbValue"],
+[data-testid="stTab"][aria-selected="true"],
+[data-testid="stTab"][aria-selected="true"] * {
+  color: inherit !important;
+}
+
 /* ---------- Start page: one figure per module, drawn once on arrival ---------- */
 
 .module-figure {

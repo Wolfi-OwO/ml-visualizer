@@ -197,14 +197,6 @@ h3 {
   padding-inline: 1.5rem;
 }
 
-/* The article pages open with a short plain kicker, not a label system. */
-.eyebrow {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--link);
-  margin: 0;
-}
-
 /* ---------- Topbar ---------- */
 
 .topbar {
@@ -978,6 +970,7 @@ input {
 
 .crumbs {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   font-size: 0.95rem;
   color: var(--muted);
@@ -1029,7 +1022,7 @@ input {
 }
 
 .prose {
-  max-width: 41rem;
+  max-width: 46rem;
   font-size: 1.1rem;
   line-height: 1.7;
 }
