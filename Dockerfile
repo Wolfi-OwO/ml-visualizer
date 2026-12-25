@@ -4,7 +4,7 @@
 # ============================================================================
 # Stage 1: Builder - Install dependencies
 # ============================================================================
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 ARG APP_VERSION=1.0.0
 
 # Set working directory
@@ -28,7 +28,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # ============================================================================
 # Stage 2: Runtime - Minimal production image
 # ============================================================================
-FROM python:3.12-slim
+FROM python:3.13-slim
 ARG APP_VERSION=1.0.0
 
 # Set environment variables
@@ -66,14 +66,15 @@ COPY --from=builder --chown=appuser:appuser /opt/venv /opt/venv
 RUN echo "${APP_VERSION}" > /app/VERSION && chown appuser:appuser /app/VERSION
 
 # Copy application files
-COPY --chown=appuser:appuser src/pages ./src/pages
+COPY --chown=appuser:appuser src/views ./src/views
 COPY --chown=appuser:appuser src/tests ./src/tests
 COPY --chown=appuser:appuser src/styles ./src/styles
 COPY --chown=appuser:appuser src/utils ./src/utils
+COPY --chown=appuser:appuser src/assets ./src/assets
 COPY --chown=appuser:appuser src/app.py ./src/app.py
 
-# Create .streamlit config directory
-RUN mkdir -p /app/.streamlit && chown -R appuser:appuser /app/.streamlit
+# Theme and toolbar settings; without it production falls back to Streamlit's defaults
+COPY --chown=appuser:appuser .streamlit/config.toml ./.streamlit/config.toml
 
 # Switch to non-root user
 USER appuser

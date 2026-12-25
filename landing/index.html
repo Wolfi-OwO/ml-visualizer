@@ -22,8 +22,8 @@
 
 <link rel="preload" href="/assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/theme.js?v=73bc3684"></script>
-<link rel="stylesheet" href="/styles.css?v=73bc3684">
+<script src="/theme.js?v=fa9301e7"></script>
+<link rel="stylesheet" href="/styles.css?v=fa9301e7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,10 +93,17 @@
         </div>
       </div>
       <figure class="plate">
-        <canvas id="hero-canvas" width="460" height="300" role="img" aria-label="Gradient Descent auf der Funktion f(x) = 0,5 x²: Die Iterationen nähern sich schrittweise dem Minimum bei x = 0."></canvas>
+        <canvas id="hero-canvas" role="img" aria-label="Gradient Descent auf der Funktion f(x) = 0,5 x²: Die Iterationen nähern sich schrittweise dem Minimum bei x = 0."></canvas>
+        <div class="controls">
+          <button type="button" id="hero-play" class="btn btn-ghost" aria-pressed="false"><span>Abspielen</span></button>
+          <label class="control-step"><span>Schritt</span>
+            <input type="range" id="hero-step" min="0" max="20" step="1" value="0"></label>
+          <label class="control-rate"><span>Lernrate η <output id="hero-rate-value">0,10</output></span>
+            <input type="range" id="hero-rate" min="0.05" max="1.9" step="0.05" value="0.1"></label>
+        </div>
         <figcaption>
-          <span class="plate-title">Gradient Descent auf f(x) = 0,5 x², Startwert 8, Lernrate 0,1</span>
-          <span class="plate-readout"><span id="hero-caption-x">x = 8.000</span> <span id="hero-caption-step">Schritt 0/20</span></span>
+          <span class="plate-title">f(x) = 0,5 x², Startwert 8. Ab einer Lernrate über 1 schießt der Punkt über das Minimum hinaus.</span>
+          <span class="plate-readout"><span id="hero-caption-x">x = 8,000</span> <span id="hero-caption-step">Schritt 0/20</span></span>
         </figcaption>
       </figure>
     </div>
@@ -108,8 +115,9 @@
       <p class="section-lede">Jedes rechnet live. Was im Diagramm steht, kommt aus den Parametern, die du gerade eingestellt hast, vorberechnet ist nichts.</p>
 
       <article class="feature">
-        <a class="feature-shot" href="/gradient-descent/" tabindex="-1" aria-hidden="true">
-          <img src="/assets/gradient-descent.webp" width="1440" height="900" loading="lazy" alt="">
+        <a class="feature-shot" href="/gradient-descent/" style="view-transition-name: shot-gradient-descent" tabindex="-1" aria-hidden="true">
+          <img src="/assets/gradient-descent.webp" class="shot-light" width="1440" height="900" loading="lazy" alt="">
+        <img src="/assets/gradient-descent-dark.webp" class="shot-dark" width="1440" height="900" loading="lazy" alt="">
         </a>
         <div class="feature-text">
           <h3><a href="/gradient-descent/">Gradient Descent</a></h3>
@@ -120,15 +128,17 @@
 
       <ul class="index">
         <li>
-          <a class="index-shot" href="/perceptron/" tabindex="-1" aria-hidden="true"><img src="/assets/perceptron.webp" width="1440" height="900" loading="lazy" alt=""></a>
+          <a class="index-shot" href="/perceptron/" style="view-transition-name: shot-perceptron" tabindex="-1" aria-hidden="true"><img src="/assets/thumb-perceptron.webp" class="shot-light" width="640" height="400" loading="lazy" alt="">
+        <img src="/assets/thumb-perceptron-dark.webp" class="shot-dark" width="640" height="400" loading="lazy" alt=""></a>
           <div>
             <h3><a href="/perceptron/">Perceptron</a></h3>
-            <p>Ein Neuron, zwei Eingänge, trainiert auf die AND-Wahrheitstabelle. Die Lernregel korrigiert Gewichte und Bias immer dann, wenn das Neuron danebenliegt, die Trenngerade wird nach jedem Update neu gezeichnet.</p>
+            <p>Ein Neuron, zwei Eingänge, trainiert auf die AND-Wahrheitstabelle. Die Lernregel korrigiert Gewichte und Bias immer dann, wenn das Neuron danebenliegt, das Schaubild des Neurons zeigt nach jedem Update die neuen Gewichte.</p>
           </div>
           <p class="links"><a href="/perceptron/">Erklärung</a><a href="https://app.ml-visualizer.at/perceptron" rel="noopener">App</a></p>
         </li>
         <li>
-          <a class="index-shot" href="/k-nearest-neighbors/" tabindex="-1" aria-hidden="true"><img src="/assets/k-nearest-neighbors.webp" width="1440" height="900" loading="lazy" alt=""></a>
+          <a class="index-shot" href="/k-nearest-neighbors/" style="view-transition-name: shot-k-nearest-neighbors" tabindex="-1" aria-hidden="true"><img src="/assets/thumb-k-nearest-neighbors.webp" class="shot-light" width="640" height="400" loading="lazy" alt="">
+        <img src="/assets/thumb-k-nearest-neighbors-dark.webp" class="shot-dark" width="640" height="400" loading="lazy" alt=""></a>
           <div>
             <h3><a href="/k-nearest-neighbors/">k-Nearest-Neighbors</a></h3>
             <p>Klassifikation über die k nächsten Nachbarn im euklidischen Abstand. Die Punkte beider Klassen setzt du selbst, ebenso die, die eingeordnet werden sollen. In der Animation tauchen die Nachbarn einzeln auf.</p>
@@ -136,10 +146,11 @@
           <p class="links"><a href="/k-nearest-neighbors/">Erklärung</a><a href="https://app.ml-visualizer.at/knn-visualize" rel="noopener">App</a></p>
         </li>
         <li>
-          <a class="index-shot" href="/neuronales-netz/" tabindex="-1" aria-hidden="true"><img src="/assets/neuronales-netz.webp" width="1440" height="900" loading="lazy" alt=""></a>
+          <a class="index-shot" href="/neuronales-netz/" style="view-transition-name: shot-neuronales-netz" tabindex="-1" aria-hidden="true"><img src="/assets/thumb-neuronales-netz.webp" class="shot-light" width="640" height="400" loading="lazy" alt="">
+        <img src="/assets/thumb-neuronales-netz-dark.webp" class="shot-dark" width="640" height="400" loading="lazy" alt=""></a>
           <div>
             <h3><a href="/neuronales-netz/">Feedforward-Netz (2-2-1)</a></h3>
-            <p>Ein Netz mit einer verborgenen Schicht lernt AND per Backpropagation. Gewichte lassen sich von Hand setzen, jeder Trainingsstand liegt als Snapshot vor, Fehlerkurve und Wahrheitstabelle stehen nebeneinander.</p>
+            <p>Ein Netz mit einer verborgenen Schicht lernt AND per Backpropagation. Gewichte lassen sich von Hand setzen, jeder Trainingsstand liegt als Snapshot vor, Fehlerkurve und Wahrheitstabelle gehören dazu.</p>
           </div>
           <p class="links"><a href="/neuronales-netz/">Erklärung</a><a href="https://app.ml-visualizer.at/neuronal-net" rel="noopener">App</a></p>
         </li>
@@ -171,7 +182,7 @@
         <pre><code>error = y[sample_index] - prediction
 weights = weights + learning_rate * error * features
 bias = float(bias + learning_rate * error)</code></pre>
-        <figcaption>Die komplette Lernregel des Perceptrons, aus <code>src/pages/perceptron.py</code>.</figcaption>
+        <figcaption>Die komplette Lernregel des Perceptrons, aus <code>src/views/perceptron.py</code>.</figcaption>
       </figure>
     </div>
   </section>
@@ -179,11 +190,7 @@ bias = float(bias + learning_rate * error)</code></pre>
 
 <footer>
   <div class="wrap">
-    <span>
-      Ein Projekt von <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>
-      &middot; Phillip Kofler
-      &middot; <a href="mailto:koflerphillip@gmail.com">koflerphillip@gmail.com</a>
-    </span>
+    <span>Ein Projekt von <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>.<br>Phillip Kofler, <a href="mailto:koflerphillip@outlook.com">koflerphillip@outlook.com</a></span>
     <span class="links">
       <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments.at</a>
       <a href="https://gitlab.com/WoofiOwO/ml-visualizer" rel="noopener">Repository</a>
@@ -192,6 +199,6 @@ bias = float(bias + learning_rate * error)</code></pre>
   </div>
 </footer>
 
-<script src="/script.js?v=73bc3684"></script>
+<script src="/script.js?v=fa9301e7"></script>
 </body>
 </html>

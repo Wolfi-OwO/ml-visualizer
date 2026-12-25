@@ -62,9 +62,9 @@ def test_is_debug_enabled_and_max_users(monkeypatch):
 
 
 def test_health_status_and_is_healthy(monkeypatch, tmp_path):
-    # Create a minimal project layout: VERSION file and pages directory
+    # Create a minimal project layout: VERSION file and views directory
     (tmp_path / "VERSION").write_text("0.0.1")
-    (tmp_path / "pages").mkdir()
+    (tmp_path / "views").mkdir()
     monkeypatch.chdir(tmp_path)
 
     status = get_health_status()
@@ -76,6 +76,6 @@ def test_health_status_and_is_healthy(monkeypatch, tmp_path):
 
 
 def test_is_healthy_false_when_checks_fail(monkeypatch, tmp_path):
-    # Empty temp dir => no VERSION and no pages
+    # Empty temp dir => no VERSION and no views
     monkeypatch.chdir(tmp_path)
     assert is_healthy() is False

@@ -23,7 +23,7 @@ def get_health_status() -> dict[str, Any]:
         "python_version": sys.version,
         "checks": {
             "version_file": os.path.exists("VERSION"),
-            "pages_directory": os.path.exists("pages") or os.path.exists("src/pages"),
+            "pages_directory": os.path.exists("views") or os.path.exists("src/views"),
         },
     }
 

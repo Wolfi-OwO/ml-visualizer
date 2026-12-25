@@ -18,7 +18,7 @@ class TestPages:
 
     def load_page_module(self, page_name):
         """Helper function to load a page module."""
-        pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "pages")
+        pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "views")
         page_path = os.path.join(pages_dir, page_name)
 
         assert os.path.exists(page_path), f"Page {page_name} should exist"
@@ -71,7 +71,7 @@ class TestPages:
         ]
 
         for page_name in pages:
-            pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "pages")
+            pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "views")
             page_path = os.path.join(pages_dir, page_name)
 
             with open(page_path) as f:
@@ -89,7 +89,7 @@ class TestPages:
         ]
 
         for page_name in pages:
-            pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "pages")
+            pages_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "views")
             page_path = os.path.join(pages_dir, page_name)
 
             with open(page_path) as f:

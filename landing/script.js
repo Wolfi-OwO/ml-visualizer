@@ -1,6 +1,7 @@
-// Hero figure: animates the same gradient-descent recurrence used in the
-// actual app (src/pages/gradient-descent.py DEFAULT_CONFIG: x0=8.0, lr=0.1)
-// so the landing page shows the real algorithm, not a decorative stand-in.
+// Hero figure: the same gradient-descent recurrence the app computes
+// (src/views/gradient-descent.py, f(x) = 0.5 x², x0 = 8), as a small
+// instrument. The learning rate goes past 1 here so overshooting can be seen;
+// the app stops at 0.95.
 (function () {
   "use strict";
 
@@ -8,141 +9,202 @@
   if (!canvas || !canvas.getContext) return;
 
   var ctx = canvas.getContext("2d");
-  var dpr = window.devicePixelRatio || 1;
-  var cssWidth = 460;
-  var cssHeight = 300;
+  var playButton = document.getElementById("hero-play");
+  var stepInput = document.getElementById("hero-step");
+  var rateInput = document.getElementById("hero-rate");
 
-  canvas.width = cssWidth * dpr;
-  canvas.height = cssHeight * dpr;
-  canvas.style.width = "100%";
-  canvas.style.height = "auto";
-  ctx.scale(dpr, dpr);
+  var X0 = 8;
+  var STEPS = 20;
+  var STEP_MS = 190;
+  var DOMAIN = 9;
+  var PAD = { top: 16, right: 16, bottom: 30, left: 16 };
 
-  var X0 = 8.0;
-  var LR = 0.1;
-  var ITERATIONS = 20;
+  var rate = Number(rateInput.value);
+  var position = 0; // fractional step while playing
+  var playing = false;
+  var startStamp = null;
+  var frameId = 0;
+  var width = 0;
+  var height = 0;
+  var colors = {};
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function f(x) {
     return 0.5 * x * x;
   }
-
-  var domainMin = -9,
-    domainMax = 9;
-  var padding = { top: 18, right: 18, bottom: 30, left: 18 };
-  var plotW = cssWidth - padding.left - padding.right;
-  var plotH = cssHeight - padding.top - padding.bottom;
-  var fMax = f(domainMax);
-
-  function toCanvasX(x) {
-    return padding.left + ((x - domainMin) / (domainMax - domainMin)) * plotW;
+  function xAt(step) {
+    return X0 * Math.pow(1 - rate, step);
   }
-  function toCanvasY(y) {
-    return padding.top + plotH - (y / fMax) * plotH;
+  function px(x) {
+    return PAD.left + ((x + DOMAIN) / (2 * DOMAIN)) * (width - PAD.left - PAD.right);
+  }
+  function py(y) {
+    var plot = height - PAD.top - PAD.bottom;
+    return PAD.top + plot - (y / f(DOMAIN)) * plot;
+  }
+  function number(value, digits) {
+    return value.toFixed(digits).replace("-", "\u2212").replace(".", ",");
   }
 
-  var ruleColor, mutedColor, signalColor;
-
-  // Read from the CSS tokens so the canvas follows the theme; called again
-  // whenever the theme switch changes them.
   function readColors() {
-    var cs = getComputedStyle(document.documentElement);
-    ruleColor = cs.getPropertyValue("--rule").trim();
-    mutedColor = cs.getPropertyValue("--muted").trim();
-    signalColor = cs.getPropertyValue("--signal").trim();
+    var style = getComputedStyle(document.documentElement);
+    ["rule", "muted", "signal", "contrast", "panel"].forEach(function (name) {
+      colors[name] = style.getPropertyValue("--" + name).trim();
+    });
   }
-  readColors();
 
-  function drawStatic() {
-    ctx.clearRect(0, 0, cssWidth, cssHeight);
+  function resize() {
+    var box = canvas.getBoundingClientRect();
+    if (!box.width) return;
+    var ratio = window.devicePixelRatio || 1;
+    width = box.width;
+    height = box.height;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw();
+  }
 
-    // faint horizontal reference lines
-    ctx.strokeStyle = ruleColor;
-    ctx.lineWidth = 1;
-    for (var i = 0; i <= 3; i++) {
-      var gy = padding.top + (plotH / 3) * i;
-      ctx.beginPath();
-      ctx.moveTo(padding.left, gy);
-      ctx.lineTo(cssWidth - padding.right, gy);
-      ctx.stroke();
-    }
-
-    // the parabola f(x) = 0.5x^2
+  function line(x1, y1, x2, y2) {
     ctx.beginPath();
-    ctx.strokeStyle = mutedColor;
-    ctx.lineWidth = 1.5;
-    for (var px = 0; px <= plotW; px++) {
-      var x = domainMin + (px / plotW) * (domainMax - domainMin);
-      var cx = padding.left + px;
-      var cy = toCanvasY(f(x));
-      if (px === 0) ctx.moveTo(cx, cy);
-      else ctx.lineTo(cx, cy);
-    }
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
     ctx.stroke();
   }
 
-  var lastX = X0;
-  var lastStep = 0;
+  function circle(x, y, radius, fill) {
+    ctx.beginPath();
+    ctx.fillStyle = fill;
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
-  function drawBall(x, step) {
-    lastX = x;
-    lastStep = step;
-    var cx = toCanvasX(x);
-    var cy = toCanvasY(f(x));
+  function draw() {
+    if (!width) return;
+    ctx.clearRect(0, 0, width, height);
+
+    // axis, ticks and the minimum
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = colors.rule;
+    ctx.setLineDash([]);
+    line(PAD.left, py(0), width - PAD.right, py(0));
+    ctx.fillStyle = colors.muted;
+    ctx.font = '12px "Source Code Pro", ui-monospace, monospace';
+    ctx.textAlign = "center";
+    [-8, -4, 0, 4, 8].forEach(function (tick) {
+      line(px(tick), py(0), px(tick), py(0) + 4);
+      ctx.fillText(number(tick, 0), px(tick), py(0) + 18);
+    });
+    ctx.setLineDash([3, 5]);
+    line(px(0), PAD.top, px(0), py(0));
+    ctx.setLineDash([]);
 
     ctx.beginPath();
-    ctx.fillStyle = signalColor;
-    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.strokeStyle = colors.muted;
+    ctx.lineWidth = 1.5;
+    for (var i = 0; i <= 120; i++) {
+      var cx = -DOMAIN + (i / 120) * 2 * DOMAIN;
+      if (i === 0) ctx.moveTo(px(cx), py(f(cx)));
+      else ctx.lineTo(px(cx), py(f(cx)));
+    }
+    ctx.stroke();
 
-    var caption = document.getElementById("hero-caption-x");
-    var captionStep = document.getElementById("hero-caption-step");
-    if (caption) caption.textContent = "x = " + x.toFixed(3);
-    if (captionStep) captionStep.textContent = "Schritt " + step + "/" + ITERATIONS;
+    // steps already taken
+    var done = Math.floor(position);
+    ctx.strokeStyle = colors.contrast;
+    ctx.lineWidth = 1.25;
+    ctx.globalAlpha = 0.55;
+    for (var s = 1; s <= done; s++) {
+      line(px(xAt(s - 1)), py(f(xAt(s - 1))), px(xAt(s)), py(f(xAt(s))));
+    }
+    ctx.globalAlpha = 1;
+    for (var d = 0; d <= done; d++) {
+      circle(px(xAt(d)), py(f(xAt(d))), 3, colors.contrast);
+    }
+
+    // between two steps the point travels along the curve, easing in and out
+    var t = position - done;
+    var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    var x = done >= STEPS ? xAt(STEPS) : xAt(done) + (xAt(done + 1) - xAt(done)) * eased;
+
+    // tangent: the slope the next step follows
+    var slopeX = 56 / (px(1) - px(0));
+    ctx.strokeStyle = colors.signal;
+    ctx.setLineDash([5, 4]);
+    line(px(x - slopeX), py(f(x) - x * slopeX), px(x + slopeX), py(f(x) + x * slopeX));
+    ctx.setLineDash([]);
+
+    circle(px(x), py(f(x)), 9, colors.panel);
+    circle(px(x), py(f(x)), 6.5, colors.signal);
   }
+
+  function readout() {
+    var step = Math.floor(position);
+    document.getElementById("hero-caption-x").textContent = "x = " + number(xAt(step), 3);
+    document.getElementById("hero-caption-step").textContent = "Schritt " + step + "/" + STEPS;
+    document.getElementById("hero-rate-value").textContent = number(rate, 2);
+    stepInput.value = String(step);
+    stepInput.setAttribute("aria-valuetext", "Schritt " + step + " von " + STEPS);
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    startStamp = null;
+    cancelAnimationFrame(frameId);
+    playButton.setAttribute("aria-pressed", on ? "true" : "false");
+    playButton.querySelector("span").textContent = on ? "Anhalten" : "Abspielen";
+    if (on) frameId = requestAnimationFrame(frame);
+  }
+
+  function frame(stamp) {
+    if (startStamp === null) startStamp = stamp - position * STEP_MS;
+    position = Math.min((stamp - startStamp) / STEP_MS, STEPS);
+    // Reduced motion: the point jumps from step to step instead of gliding.
+    if (reduceMotion.matches) position = Math.floor(position);
+    draw();
+    readout();
+    if (position < STEPS) frameId = requestAnimationFrame(frame);
+    else setPlaying(false);
+  }
+
+  playButton.addEventListener("click", function () {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (position >= STEPS) position = 0;
+    setPlaying(true);
+  });
+
+  stepInput.addEventListener("input", function () {
+    setPlaying(false);
+    position = Number(stepInput.value);
+    draw();
+    readout();
+  });
+
+  rateInput.addEventListener("input", function () {
+    rate = Number(rateInput.value);
+    draw();
+    readout();
+  });
 
   document.addEventListener("themechange", function () {
     readColors();
-    drawStatic();
-    drawBall(lastX, lastStep);
+    draw();
   });
 
-  var reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  function finalX() {
-    return X0 * Math.pow(1 - LR, ITERATIONS);
+  document.documentElement.classList.add("has-figure");
+  readColors();
+  if (reduceMotion.matches) position = STEPS;
+  readout();
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize);
+  resize();
+  if (!reduceMotion.matches) {
+    setTimeout(function () {
+      if (position === 0 && !playing) setPlaying(true);
+    }, 600);
   }
-
-  if (reduceMotion) {
-    drawStatic();
-    drawBall(finalX(), ITERATIONS);
-    return;
-  }
-
-  var durationMs = 2200;
-  var startTime = null;
-
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function frame(timestamp) {
-    if (startTime === null) startTime = timestamp;
-    var elapsed = timestamp - startTime;
-    var t = Math.min(elapsed / durationMs, 1);
-    var eased = easeOutCubic(t);
-
-    var x = X0 * Math.pow(1 - LR, eased * ITERATIONS);
-    var step = Math.round(eased * ITERATIONS);
-
-    drawStatic();
-    drawBall(x, step);
-
-    if (t < 1) {
-      requestAnimationFrame(frame);
-    }
-  }
-
-  requestAnimationFrame(frame);
 })();

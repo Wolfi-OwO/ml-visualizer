@@ -19,8 +19,8 @@
 <meta property="og:locale" content="de_AT">
 <meta name="twitter:card" content="summary_large_image">
 
-<script src="/theme.js?v=73bc3684"></script>
-<link rel="stylesheet" href="/styles.css?v=73bc3684">
+<script src="/theme.js?v=fa9301e7"></script>
+<link rel="stylesheet" href="/styles.css?v=fa9301e7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,7 +101,6 @@
         <a href="/">ML Visualizer</a><span aria-hidden="true">/</span><span aria-current="page">k-Nearest-Neighbors</span>
       </nav>
       <header class="article-head">
-        <p class="eyebrow">Erklärt</p>
         <h1>k-Nearest-Neighbors: die Nachbarn entscheiden</h1>
         <p class="lede">Dieses Verfahren trainiert nichts. Es merkt sich einfach alle Beispiele und fragt bei einem neuen Punkt, wer in seiner Nähe wohnt. Genau deshalb eignet es sich gut, um zu sehen, wie sehr eine einzige Zahl, das k, das Ergebnis bestimmt.</p>
         <div class="cta-row">
@@ -109,9 +108,10 @@
         </div>
       </header>
 
-      <figure class="shot">
-        <img src="/assets/k-nearest-neighbors.webp" width="1440" height="900" alt="Screenshot des k-Nearest-Neighbors-Moduls: Zwei Punktwolken in zwei Klassen und die k nächsten Nachbarn eines noch nicht eingeordneten Punkts." fetchpriority="high">
-        <figcaption class="caption">Das Modul in der App, mit den Voreinstellungen.</figcaption>
+      <figure class="shot" style="view-transition-name: shot-k-nearest-neighbors">
+        <img src="/assets/k-nearest-neighbors.webp" class="shot-light" width="1440" height="900" alt="Screenshot des k-Nearest-Neighbors-Moduls: Zwei Punktwolken in zwei Klassen und ein noch offener Punkt, daneben die Wahl von k und das Formular für neue Punkte." loading="lazy">
+        <img src="/assets/k-nearest-neighbors-dark.webp" class="shot-dark" loading="lazy" width="1440" height="900" alt="Screenshot des k-Nearest-Neighbors-Moduls: Zwei Punktwolken in zwei Klassen und ein noch offener Punkt, daneben die Wahl von k und das Formular für neue Punkte.">
+        <figcaption class="caption">Das Modul in der App.</figcaption>
       </figure>
 
       <div class="prose">
@@ -182,11 +182,7 @@
 
 <footer>
   <div class="wrap">
-    <span>
-      Ein Projekt von <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>
-      &middot; Phillip Kofler
-      &middot; <a href="mailto:koflerphillip@gmail.com">koflerphillip@gmail.com</a>
-    </span>
+    <span>Ein Projekt von <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>.<br>Phillip Kofler, <a href="mailto:koflerphillip@outlook.com">koflerphillip@outlook.com</a></span>
     <span class="links">
       <a href="/">Startseite</a>
       <a href="https://app.ml-visualizer.at" rel="noopener">App öffnen</a>
