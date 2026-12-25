@@ -1,178 +1,265 @@
-/* Application styles -- matched to the landing page's design tokens
-   (dunkler Canvas, Serif-Display, Signal-Orange + Teal). */
+/* Colours and fonts come from .streamlit/config.toml, which follows light and
+   dark. This file only does what the theme options cannot, so it uses no fixed
+   surface colours. */
 
 :root {
-  --canvas: #0f1420;
-  --panel: #161c2c;
-  --panel-raised: #1b2236;
-  --rule: #262e44;
-  --ink: #edeff5;
-  --muted: #8e96ac;
-  --signal: #ff8a3d;
-  --contrast: #46c9c0;
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", ui-serif, serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
-  /* App is dark-only (see .streamlit/config.toml theme.base) -- tell the UA so
-     native controls (scrollbars, number-input spinners) render dark instead
-     of the OS default light chrome fighting the rest of the page. */
-  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --hairline: rgba(127, 134, 150, 0.28);
 }
 
-/* Ensure the main content can shrink next to the sidebar (prevents right-side clipping). */
-section[data-testid="stMain"] {
-  min-width: 0;
+div[data-testid="stMainBlockContainer"] {
+  max-width: 80rem;
+  padding-inline: 2rem;
+  padding-top: 4.5rem;
 }
-
-/*
-  Streamlit "wide" layout still caps the main container width on large screens.
-  Increase it so the right side of the viewport is actually used.
-*/
-section[data-testid="stMain"] > div[data-testid="stMainBlockContainer"],
-div[data-testid="stMainBlockContainer"],
-div.block-container {
-  max-width: min(100%, 1800px);
-  padding-left: 2rem;
-  padding-right: 2rem;
-}
-
-@media (max-width: 768px) {
-  section[data-testid="stMain"] > div[data-testid="stMainBlockContainer"],
-  div[data-testid="stMainBlockContainer"],
-  div.block-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-/* ---------- Typography: serif headings, as on the landing page ---------- */
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 400 !important;
-  letter-spacing: 0.01em;
-  /* Matches the landing page's heading rule (landing/styles.css) so long
-     German titles wrap evenly on both surfaces instead of leaving a widow. */
   text-wrap: balance;
+  letter-spacing: -0.012em;
 }
 
-h1 {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 0.5rem;
-}
-
-/* The leading st.caption under a title reads as an "eyebrow" */
-h1 + div [data-testid="stCaptionContainer"],
-[data-testid="stCaptionContainer"] {
-  color: var(--muted);
-}
-
-/* ---------- Metriken als dezente Karten ---------- */
-
-[data-testid="stMetric"] {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-}
-
-[data-testid="stMetricValue"] {
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-[data-testid="stMetricLabel"] p {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* ---------- Trennlinien / Expander / Tabellen ---------- */
-
-hr {
-  border-color: var(--rule);
-}
-
-[data-testid="stExpander"] details {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--panel) 45%, transparent);
-}
-
-[data-testid="stTable"] table,
-[data-testid="stDataFrame"] {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tables sat as bare unstyled elements next to the panel-and-rule treatment
-   every other surface (metrics, expanders) already gets -- give them the
-   same card so truth tables and step histories read as one system. */
-[data-testid="stTable"] {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
+[data-testid="stMetricValue"],
 [data-testid="stTable"] table {
-  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-[data-testid="stTable"] thead th {
-  background: var(--panel);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--rule);
+[data-testid="stTable"] {
+  overflow-x: auto;
 }
 
-[data-testid="stTable"] tbody td {
-  border-bottom: 1px solid var(--rule);
-  transition: background-color 0.15s ease;
+/* Result cards share rows evenly instead of leaving one stretched orphan. */
+.st-key-metrics > [data-testid="stElementContainer"] {
+  flex: 1 1 9.5rem;
 }
 
-[data-testid="stTable"] tbody tr:last-child td {
-  border-bottom: none;
+/* Press feedback only: these are used all day, so nothing else moves. */
+[data-testid^="stBaseButton"] {
+  transition: transform 140ms var(--ease-out), border-color 140ms ease,
+    background-color 140ms ease;
 }
 
-/* --panel-raised was defined for cross-surface parity with the landing page
-   (landing/styles.css uses it on .card:hover) but sat unused here -- put it
-   to work as the row-hover state so truth tables read as interactive data. */
-[data-testid="stTable"] tbody tr:hover td {
-  background: var(--panel-raised);
+[data-testid^="stBaseButton"]:active {
+  transform: scale(0.97);
 }
 
-/* ---------- Buttons an das Signal-Orange angleichen ---------- */
+/* On narrower windows a quarter-width settings column broke words apart, so
+   the settings go under the chart, as on a phone. */
+.st-key-controls h3 {
+  font-size: 1.3rem;
+}
 
-.stButton > button[kind="primary"],
-.stFormSubmitButton > button[kind="primary"] {
-  border: none;
+@media (max-width: 1100px) {
+  [data-testid="stHorizontalBlock"]:has(.st-key-controls) {
+    flex-wrap: wrap;
+  }
+
+  [data-testid="stHorizontalBlock"]:has(.st-key-controls) > [data-testid="stColumn"] {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+}
+
+/* Running text stays readable on wide screens; charts keep the full width. */
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {
+  max-width: 75ch;
+}
+
+@media (pointer: coarse) {
+  /* Phones get the page links behind the expand button. */
+  [data-testid="stTopNavLink"],
+  [data-testid="stSidebarNavLink"],
+  [data-testid="stExpandSidebarButton"] {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  /* Tablets and landscape phones are touch screens too, so this follows the
+     pointer and not the width. */
+  [data-testid^="stBaseButton"],
+  [data-testid="stPageLink"] a {
+    min-height: 2.75rem;
+  }
+
+  [data-testid="stElementToolbar"] button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  [data-testid="stSlider"] div:has(> div > div > input[type="range"]) {
+    min-height: 2.75rem;
+  }
+
+  div.footer a {
+    padding-block: 0.75rem;
+  }
+
+  /* The copy-link icon next to a heading only makes sense with a mouse. */
+  [data-testid="stHeaderActionElements"] {
+    display: none;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 1000px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2500px) and (min-height: 1300px) {
+  html {
+    font-size: 143.75%;
+  }
+}
+
+@media (min-width: 3500px) and (min-height: 1900px) {
+  html {
+    font-size: 200%;
+  }
+}
+
+/* 8K panels. */
+@media (min-width: 6000px) and (min-height: 3200px) {
+  html {
+    font-size: 400%;
+  }
+}
+
+/* A chart, a tab or an explanation arrives once, when it is first put on the page.
+   Playback updates the same element, so nothing replays while it runs. */
+.stPlotlyChart,
+.stVegaLiteChart,
+[data-testid="stTabPanel"],
+[data-testid="stExpanderDetails"] {
+  animation: appear 260ms var(--ease-out) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The watcher draws nothing and must not leave a gap. */
+.st-key-viewport_watch {
+  display: none;
+}
+
+/* Landscape phones have no height to spare for air above the title. */
+@media (max-height: 500px) {
+  div[data-testid="stMainBlockContainer"] {
+    padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 1.6rem !important;
+  }
+}
+
+/* The accent stays on lines and fills. As small text it misses 4.5:1, mostly on
+   the dark background, so these labels take the text colour. */
+[data-testid="stSliderThumbValue"],
+[data-testid="stTab"][aria-selected="true"],
+[data-testid="stTab"][aria-selected="true"] * {
+  color: inherit !important;
+}
+
+/* ---------- Start page: one figure per module, drawn once on arrival ---------- */
+
+.module-figure {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.module-figure .axis {
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+}
+
+.module-figure .draw {
+  stroke-dasharray: 1;
+  animation: draw 900ms var(--ease-out) 120ms backwards;
+}
+
+.module-figure .dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrive 300ms var(--ease-out) backwards;
+  animation-delay: calc(500ms + var(--i, 0) * 60ms);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
   text-align: center;
-  font-size: 0.82rem;
-  padding: 10px 20px;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-}
-
-.footer * {
-  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  opacity: 0.75;
 }
 
 .footer a {
-  color: var(--muted);
-  text-decoration: underline;
+  color: inherit;
+  display: inline-block;
+  padding-block: 0.4rem;
   text-underline-offset: 3px;
 }
 
-.footer a:hover {
-  color: var(--ink);
+@media (max-width: 640px) {
+  div[data-testid="stMainBlockContainer"] {
+    padding-inline: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  /* Compact values: two cards to a row, so the settings stay within reach. */
+  .st-key-metrics [data-testid="stMetricValue"] {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-figure .draw,
+  .module-figure .dot {
+    animation: none;
+  }
+
+  .stPlotlyChart,
+  .stVegaLiteChart,
+  [data-testid="stTabPanel"],
+  [data-testid="stExpanderDetails"] {
+    animation: none;
+  }
+
+  [data-testid^="stBaseButton"] {
+    transition: none;
+  }
+}
+
+/* Streamlit fades captions to 4.4:1 on the light background, just short of AA. */
+[data-testid="stCaptionContainer"] {
+  color: inherit !important;
+  opacity: 0.72;
 }

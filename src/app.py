@@ -3,7 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from utils import get_config, get_version
+from utils import get_config, get_version, viewport
 
 SRC_DIR = Path(__file__).resolve().parent
 
@@ -17,22 +17,19 @@ st.set_page_config(
     page_title="ML Visualizer - Interactive Machine Learning Diagrams",
     page_icon=str(SRC_DIR / "assets" / "favicon.png"),
     layout="wide",
-    initial_sidebar_state="expanded",
 )
 
 styles_dir = SRC_DIR / "styles"
-for stylesheet in ("sidebar.css", "index.css"):
-    st.markdown(
-        f"<style>{load_stylesheet(styles_dir / stylesheet)}</style>",
-        unsafe_allow_html=True,
-    )
+st.markdown(f"<style>{load_stylesheet(styles_dir / 'index.css')}</style>", unsafe_allow_html=True)
 
 
 # Get application version
 APP_VERSION = get_version()
 ENVIRONMENT = get_config("ENVIRONMENT_NAME", "development")
 
-pages_dir = SRC_DIR / "pages"
+pages_dir = SRC_DIR / "views"
+# Not "pages": Streamlit serves that folder by itself on a direct link after a restart,
+# which skips app.py and with it the styles, the navigation and the footer.
 
 # Define pages
 pages = [
@@ -45,7 +42,10 @@ pages = [
 
 
 # Navigation (homepage first)
-pg = st.navigation(pages)
+# On top, not in a sidebar: the settings sit next to their chart, and on phones
+# Streamlit turns this into a menu that starts closed.
+pg = st.navigation(pages, position="top")
+viewport.watch()
 pg.run()
 
 
@@ -55,7 +55,7 @@ st.markdown("---")
 # Footer
 footer_text = (
     f"<span>Copyright © {datetime.now().year} "
-    f'<a href="mailto:koflerphillip@gmail.com">Kofler Phillip</a>, '
+    f'<a href="mailto:koflerphillip@outlook.com">Kofler Phillip</a>, '
     f"HTL Villach - Informatik ({APP_VERSION})"
 )
 if ENVIRONMENT != "production":
