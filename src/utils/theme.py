@@ -1,50 +1,59 @@
 """Zentrale Farbpalette für alle Visualisierungen.
 
 Spiegelt die Design-Tokens der Landing Page (landing/styles.css) wider, damit
-App und Website als ein Produkt wirken. Alle Seiten beziehen ihre Farben aus
-diesem Modul – keine Seite definiert mehr ihre eigene Palette.
+App und Website als ein Produkt wirken. Die App folgt Hell/Dunkel des Systems,
+deshalb liefert `palette()` die Werte passend zum aktiven Theme.
 """
 
-# --- Surfaces ---
-CANVAS = "#0f1420"  # tiefster Hintergrund / Plot-Hintergrund
-PANEL = "#161c2c"  # erhöhte Fläche
-RULE = "#262e44"  # Trennlinien / Gitternetz
-INK = "#edeff5"  # Primärtext
-MUTED = "#8e96ac"  # Sekundärtext / neutrale Marker
+from types import SimpleNamespace
 
-# --- Signal colours: one consistent two-class convention ---
-SIGNAL = "#ff8a3d"  # Orange: erste Serie, Klasse A, aktueller Punkt
-CONTRAST = "#46c9c0"  # Teal: zweite Serie, Klasse B, Accuracy
-HIGHLIGHT = "#ffd166"  # Warmes Gelb: aktives Element (Nachbarn, Signalfluss)
+import streamlit as st
 
-# --- Semantische Gewichte ---
-POSITIVE = "#46c9c0"  # positives Gewicht (Teal)
-NEGATIVE = "#e5646e"  # negatives Gewicht (gedämpftes Rot)
+LIGHT = SimpleNamespace(
+    dark=False,
+    HIGHLIGHT_NAME="Blau",
+    CANVAS="#f4f5f7",
+    PANEL="#ffffff",
+    RULE="#d6dae1",
+    INK="#161b24",
+    MUTED="#586172",
+    SIGNAL="#c8440c",  # Orange: erste Serie, Klasse A, aktueller Punkt
+    CONTRAST="#13817a",  # Teal: zweite Serie, Klasse B, Accuracy
+    HIGHLIGHT="#2f5bd0",  # aktives Element; Gelb wäre auf Weiss unlesbar
+    POSITIVE="#13817a",
+    NEGATIVE="#b8323f",
+)
 
-# --- Plotly-Layout-Bausteine (dunkles, transparentes Diagramm auf App-Canvas) ---
-PLOTLY_LAYOUT = {
-    "paper_bgcolor": "rgba(0,0,0,0)",
-    "plot_bgcolor": "rgba(0,0,0,0)",
-    "font": {"color": INK},
-    "colorway": [SIGNAL, CONTRAST, HIGHLIGHT, MUTED],
-}
+DARK = SimpleNamespace(
+    dark=True,
+    HIGHLIGHT_NAME="Gelb",
+    CANVAS="#12161d",
+    PANEL="#1a1f29",
+    RULE="#2b3240",
+    INK="#e9ecf2",
+    MUTED="#9aa3b5",
+    SIGNAL="#ff8f4d",
+    CONTRAST="#46c9c0",
+    HIGHLIGHT="#ffd166",
+    POSITIVE="#46c9c0",
+    NEGATIVE="#e5646e",
+)
 
 
-def sequential(value: float) -> str:
-    """Ordnet einer Aktivierung (0..1) eine Farbe aus der Palette zu."""
-    if value < 0.3:
-        return MUTED
-    if value < 0.7:
-        return CONTRAST
-    return SIGNAL
+def palette() -> SimpleNamespace:
+    """Palette for the theme the browser is showing; light while unknown."""
+    try:
+        theme_type = st.context.theme.type
+    except Exception:  # no script context, e.g. imported by a test
+        theme_type = None
+    return DARK if theme_type == "dark" else LIGHT
 
 
 def with_alpha(hex_color: str, alpha: float) -> str:
     """Convert a `#rrggbb` token to `rgba(...)` at the given alpha.
 
     Lets Plotly annotation backgrounds (which need CSS-style rgba, not hex)
-    stay tied to the palette instead of hardcoding a separate literal that
-    silently drifts from PANEL/CANVAS when the palette changes.
+    stay tied to the palette instead of hardcoding a separate literal.
     """
     hex_color = hex_color.lstrip("#")
     r, g, b = (int(hex_color[i : i + 2], 16) for i in (0, 2, 4))

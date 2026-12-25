@@ -9,7 +9,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 ![Visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Wolfi-OwO/Wolfi-OwO/main/traffic/badges/ml-visualizer.json)
 
-![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-ff4b4b?logo=streamlit&logoColor=white)
 
 </div>
@@ -55,7 +55,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 
 ## Why it is built this way
 
-- Every algorithm lives on its own `st.Page` (`src/pages/*.py`) registered in `src/app.py` — no shared page router to keep in sync, and a page can be added or removed without touching the others.
+- Every algorithm lives on its own `st.Page` (`src/views/*.py`) registered in `src/app.py` — no shared page router to keep in sync, and a page can be added or removed without touching the others.
 - Random seeds (perceptron init, the KNN starting cloud, the neural net's weight init) are fixed by default rather than reseeded per run, so a demo is reproducible instead of a different plot on every reload.
 - The app runs on a Contabo VPS behind the shared Caddy reverse proxy, as two blue/green container slots, so a deploy only switches traffic once the new container reports healthy. Everything the VPS needs is versioned in `infrastructure/vps/`.
 
@@ -63,7 +63,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 
 | Layer         | Tech                                                     |
 | ------------- | --------------------------------------------------------- |
-| Application   | Python 3.12, Streamlit, NumPy, Pandas, Altair, Plotly     |
+| Application   | Python 3.13, Streamlit, NumPy, Pandas, Altair, Plotly     |
 | Testing       | pytest, pytest-cov                                        |
 | Code quality  | Ruff, Black, pre-commit                                   |
 | Container     | Docker (multi-stage build), Docker Compose                |
@@ -100,9 +100,9 @@ pytest src/tests/ -v --cov=src
 .
 ├── src/                          # Application source
 │   ├── app.py                    # Entry point — registers the pages, renders the footer
-│   ├── pages/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
+│   ├── views/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
 │   ├── utils/                    # Config, versioning, theme colors, neural-network math
-│   ├── styles/                   # Sidebar and page CSS
+│   ├── styles/                   # Page CSS
 │   └── tests/                    # pytest suite (pages, algorithms, utils, integration)
 ├── docker/                       # Per-environment Compose files and the dev Dockerfile
 ├── infrastructure/vps/            # VPS side of the deploy: compose file, deploy.sh, Caddy block, preview config

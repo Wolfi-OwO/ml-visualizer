@@ -2,12 +2,33 @@
 headless = true
 port = 8501
 
-# Farbpalette identisch zur Landing Page (landing/styles.css),
-# damit App und Website als ein Produkt wirken.
+[client]
+# Hides the developer "Deploy" button; the settings menu (theme choice) stays.
+toolbarMode = "minimal"
+
+# No `base`: the app follows the system setting, like the landing page.
+# Colours and fonts mirror the tokens in landing/styles.css.
 [theme]
-base = "dark"
-primaryColor = "#ff8a3d"
-backgroundColor = "#0f1420"
-secondaryBackgroundColor = "#161c2c"
-textColor = "#edeff5"
-font = "sans serif"
+font = "sans-serif"
+headingFont = "serif"
+codeFont = "monospace"
+headingFontWeights = 600
+baseRadius = "6px"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#c8440c"
+linkColor = "#a63a08"
+backgroundColor = "#f4f5f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#161b24"
+borderColor = "#d6dae1"
+
+[theme.dark]
+# Darker than the landing page's dark signal so white button text stays readable.
+primaryColor = "#cb4a11"
+linkColor = "#ff9a5c"
+backgroundColor = "#12161d"
+secondaryBackgroundColor = "#1a1f29"
+textColor = "#e9ecf2"
+borderColor = "#2b3240"
