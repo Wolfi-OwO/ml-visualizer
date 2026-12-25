@@ -325,6 +325,9 @@ deploy-review:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       when: manual
+      # The preview is optional. Without this the merge request can never merge
+      # unless someone deploys one, because the pipeline stays blocked.
+      allow_failure: true
   environment:
     name: review/$CI_MERGE_REQUEST_IID
     url: https://pr-$CI_MERGE_REQUEST_IID.dsai.preview.woofi-developments.at
