@@ -71,6 +71,53 @@
   };
   var LABELS = { system: "System", light: "Hell", dark: "Dunkel" };
 
+  // Where the links do not fit beside the brand they fold behind one button, so
+  // the bar stays a single row. Without script they simply wrap, still usable.
+  function addMenu(nav) {
+    var bar = document.querySelector(".topbar");
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "menu-toggle";
+    toggle.setAttribute("aria-label", "Menü");
+    toggle.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
+    function setOpen(open) {
+      // The bar keeps its closed height while open, so the panel lies over the
+      // page instead of pushing it down.
+      var closed = !bar.classList.contains("is-open");
+      if (open && closed) bar.style.height = bar.offsetHeight + "px";
+      if (!open) bar.style.height = "";
+      bar.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    setOpen(false);
+    toggle.addEventListener("click", function () {
+      setOpen(!bar.classList.contains("is-open"));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && bar.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!bar.contains(e.target)) setOpen(false);
+    });
+    var width = window.innerWidth;
+    window.addEventListener("resize", function () {
+      // Phones also resize when the address bar slides; only width matters.
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      setOpen(false);
+    });
+    nav.parentNode.insertBefore(toggle, nav);
+    bar.classList.add("has-menu");
+  }
+
   function build() {
     var nav = document.querySelector(".topbar nav");
     if (!nav) return;
@@ -89,7 +136,8 @@
       b.setAttribute("aria-label", LABELS[mode]);
       b.title = LABELS[mode];
       b.innerHTML =
-        '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[mode] + "</svg>";
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[mode] + "</svg>" +
+        "<span>" + LABELS[mode] + "</span>";
       b.addEventListener("click", function () {
         current = mode === "system" ? null : mode;
         persist(current);
@@ -109,6 +157,7 @@
 
     mark();
     nav.insertBefore(group, nav.querySelector(".btn"));
+    addMenu(nav);
 
     // In "system" mode an OS switch changes the colours without any click here,
     // and the canvas has to hear about it too.

@@ -267,7 +267,41 @@ h3 {
   color: var(--ink);
 }
 
-/* The home page has two links, so one row holds everything down to 700px. */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.is-open .menu-toggle {
+  background: var(--panel-raised);
+}
+
+.topbar.is-open .wrap {
+  position: relative;
+  z-index: 20;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+}
+
+/* One row at every width: brand, theme, action, menu. */
 @media (max-width: 1100px) {
   .topbar .brand-parent {
     display: none;
@@ -276,8 +310,10 @@ h3 {
     display: contents;
   }
   .topbar .wrap {
+    flex-wrap: wrap;
     justify-content: flex-start;
-    column-gap: 1.25rem;
+    column-gap: 0.75rem;
+    row-gap: 0;
   }
   .topbar .theme-switch {
     order: 1;
@@ -286,55 +322,127 @@ h3 {
   .topbar nav .btn {
     order: 2;
   }
-
-  /* Four article links never fit beside the brand: they get their own row,
-     set off by a rule so it reads as a second level and not as overflow. */
-  .topbar:has([aria-current]) .wrap {
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-bottom: 0.25rem;
-  }
-  .topbar:has([aria-current]) .wrap::after {
-    content: "";
+  .menu-toggle {
     order: 3;
+  }
+
+  .topbar.has-menu:has([aria-current]) .menu-toggle {
+    display: grid;
+  }
+  .topbar.has-menu:has([aria-current]) nav a.text-link {
+    display: none;
+  }
+  /* A rule under the bar, then one full-width row per page. */
+  .topbar.has-menu:has([aria-current]).is-open .wrap {
+    padding-bottom: 1.25rem;
+  }
+  .topbar.has-menu:has([aria-current]).is-open .wrap::after {
+    content: "";
+    order: 4;
     flex-basis: 100%;
-    margin-top: 0.7rem;
+    margin-top: 0.8rem;
     border-top: 1px solid var(--rule);
   }
-  .topbar:has([aria-current]) nav a.text-link {
-    order: 4;
-    display: inline-block;
-    padding-block: 0.6rem;
+  .topbar.has-menu:has([aria-current]).is-open nav a.text-link {
+    display: flex;
+    align-items: center;
+    order: 5;
+    flex: 1 0 100%;
+    min-height: 3.25rem;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+  .topbar.has-menu:has([aria-current]).is-open nav a.text-link[aria-current="page"] {
+    color: var(--link);
+    font-weight: 600;
   }
 }
 
+/* The home page has two short links, which fit down to 700px. */
 @media (max-width: 699px) {
-  .topbar .wrap {
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-bottom: 0.25rem;
+  .topbar.has-menu .menu-toggle {
+    display: grid;
   }
-  .topbar .wrap::after {
+  .topbar.has-menu nav a.text-link {
+    display: none;
+  }
+  /* A rule under the bar, then one full-width row per page. */
+  .topbar.has-menu.is-open .wrap {
+    padding-bottom: 1.25rem;
+  }
+  .topbar.has-menu.is-open .wrap::after {
     content: "";
-    order: 3;
+    order: 4;
     flex-basis: 100%;
-    margin-top: 0.7rem;
+    margin-top: 0.8rem;
     border-top: 1px solid var(--rule);
   }
-  .topbar nav a.text-link {
-    order: 4;
-    display: inline-block;
-    padding-block: 0.6rem;
+  .topbar.has-menu.is-open nav a.text-link {
+    display: flex;
+    align-items: center;
+    order: 5;
+    flex: 1 0 100%;
+    min-height: 3.25rem;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: 1.125rem;
+    text-decoration: none;
   }
-  .topbar:not(:has([aria-current])) nav a.text-link {
-    margin-right: 0.5rem;
+  .topbar.has-menu.is-open nav a.text-link[aria-current="page"] {
+    color: var(--link);
+    font-weight: 600;
   }
 }
 
-/* Two aligned columns instead of a ragged wrap. */
-@media (max-width: 560px) {
-  .topbar:has([aria-current]) nav a.text-link {
-    flex: 0 0 calc(50% - 0.625rem);
+@media (max-width: 619px) {
+  .topbar.has-menu nav .btn {
+    display: none;
+  }
+  .topbar.has-menu.is-open nav .btn {
+    display: inline-flex;
+    justify-content: center;
+    order: 7;
+    flex: 1 0 100%;
+    height: 3.25rem;
+    margin-top: 0.75rem;
+    border-color: transparent;
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+}
+
+@media (max-width: 419px) {
+  .topbar.has-menu .theme-switch {
+    display: none;
+  }
+  .topbar.has-menu .menu-toggle {
+    margin-left: auto;
+  }
+  .topbar.has-menu.is-open .theme-switch {
+    display: flex;
+    order: 6;
+    flex: 1 0 100%;
+    margin: 1.25rem 0 0;
+  }
+  .topbar.has-menu.is-open .theme-switch button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: auto;
+    height: 2.75rem;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+  .topbar.has-menu.is-open .theme-switch span {
+    display: inline;
   }
 }
 
@@ -367,30 +475,6 @@ h3 {
   }
 }
 
-/* Smallest phones: keep the brand and the theme switch on one row. */
-@media (max-width: 360px) {
-  .topbar .brand {
-    font-size: 1rem;
-  }
-  .topbar .theme-switch button {
-    width: 2.25rem;
-  }
-  .topbar .wrap {
-    column-gap: 0.5rem;
-    padding-inline: 1rem;
-  }
-  .topbar:has([aria-current]) nav a.text-link {
-    font-size: 0.875rem;
-  }
-}
-
-/* The page already carries its own "App öffnen" action under the headline. */
-@media (max-width: 520px) {
-  .topbar nav .btn {
-    display: none;
-  }
-}
-
 /* ---------- Theme switch ---------- */
 
 .theme-switch {
@@ -413,6 +497,10 @@ h3 {
   color: var(--muted);
   cursor: pointer;
   transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.theme-switch span {
+  display: none;
 }
 
 .theme-switch button:hover {
@@ -954,6 +1042,13 @@ input {
 @media (min-width: 3500px) and (min-height: 1900px) {
   body {
     zoom: 1.8;
+  }
+}
+
+/* 8K panels. */
+@media (min-width: 6000px) and (min-height: 3200px) {
+  body {
+    zoom: 3.6;
   }
 }
 

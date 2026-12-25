@@ -120,6 +120,13 @@ h3 {
   }
 }
 
+/* 8K panels. */
+@media (min-width: 6000px) and (min-height: 3200px) {
+  html {
+    font-size: 400%;
+  }
+}
+
 /* A chart, a tab or an explanation arrives once, when it is first put on the page.
    Playback updates the same element, so nothing replays while it runs. */
 .stPlotlyChart,

@@ -55,7 +55,7 @@ st.markdown("---")
 # Footer
 footer_text = (
     f"<span>Copyright © {datetime.now().year} "
-    f'<a href="mailto:koflerphillip@gmail.com">Kofler Phillip</a>, '
+    f'<a href="mailto:koflerphillip@outlook.com">Kofler Phillip</a>, '
     f"HTL Villach - Informatik ({APP_VERSION})"
 )
 if ENVIRONMENT != "production":
