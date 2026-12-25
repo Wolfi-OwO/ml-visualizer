@@ -257,3 +257,9 @@ h3 {
     transition: none;
   }
 }
+
+/* Streamlit fades captions to 4.4:1 on the light background, just short of AA. */
+[data-testid="stCaptionContainer"] {
+  color: inherit !important;
+  opacity: 0.72;
+}
