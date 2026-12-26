@@ -72,6 +72,7 @@ COPY --chown=appuser:appuser src/styles ./src/styles
 COPY --chown=appuser:appuser src/utils ./src/utils
 COPY --chown=appuser:appuser src/assets ./src/assets
 COPY --chown=appuser:appuser src/app.py ./src/app.py
+COPY --chown=appuser:appuser src/server.py ./src/server.py
 
 # Theme and toolbar settings; without it production falls back to Streamlit's defaults
 COPY --chown=appuser:appuser .streamlit/config.toml ./.streamlit/config.toml
@@ -90,7 +91,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 STOPSIGNAL SIGTERM
 
 # Run the application
-ENTRYPOINT ["streamlit", "run", "./src/app.py", \
+ENTRYPOINT ["streamlit", "run", "./src/server.py", \
      "--server.port=8080", \
      "--server.address=0.0.0.0", \
      "--server.enableXsrfProtection=true", \

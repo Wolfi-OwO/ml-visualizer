@@ -4,6 +4,10 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.1 - 2026-12-26
+
+- Let the app open /de, /en, /fr, /es and /it addresses in that language, also with a page name
+
 ## v4.4.0 - 2026-12-26
 
 - Offered the landing site in English, German, French, Spanish and Italian with one address per language
