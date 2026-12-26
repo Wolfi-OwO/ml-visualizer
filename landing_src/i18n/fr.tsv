@@ -63,7 +63,7 @@ e3bcec2b	saute d'un côté à l'autre du minimum, avec des écarts qui diminuent
 f51415b7	oscille sans fin entre +x et −x
 d37dc48d	inférieur à −1
 afba9bfc	les écarts grandissent, la méthode diverge
-5ba7ede5	La limite de 2 vaut précisément pour cette parabole. Pour d'autres fonctions elle dépend de la courbure, mais le schéma reste : un taux trop petit coûte du temps, un taux trop grand détruit la convergence.
+5ba7ede5	La limite de 2 vaut précisément pour cette parabole. Pour d'autres fonctions, elle dépend de la courbure, mais le schéma reste : un taux trop petit coûte du temps, un taux trop grand détruit la convergence.
 e440b560	Essayer dans l'appli
 67dc9d5c	Gardez le taux à 0,1 et déplacez à la main le curseur des étapes. Chaque pas est plus court que le précédent, car la pente s'aplatit près du minimum.
 c4c5e358	Mettez le taux à 1, puis à 1,5. La première valeur touche aussitôt, la seconde dépasse le minimum à chaque pas.
@@ -120,7 +120,7 @@ c5d8f7c1	L'appli démarre avec deux nuages, autour de (0,3 | 0,3) et de (0,7 | 0
 0923c532	On cherche la classe du point (0,55 | 0,50). Voici ses plus proches voisins parmi les points de départ de l'appli (coordonnées arrondies, distances <code>d</code> calculées avec les valeurs exactes) :
 73b58567	Point
 f495100d	Classe
-813c4ce2	Avec <code>k = 1</code> le point est de classe A, avec <code>k = 3</code> c'est deux contre un pour B. Les données sont les mêmes, seul <code>k</code> change.
+813c4ce2	Avec <code>k = 1</code>, le point est de classe A, avec <code>k = 3</code>, c'est deux contre un pour B. Les données sont les mêmes, seul <code>k</code> change.
 fa157ad7	Pourquoi k compte autant
 abbf8896	Effet
 7dd20281	très petit (1)
@@ -133,7 +133,7 @@ d34fe8d5	moyen
 ebf42f62	Placez un point ouvert exactement entre les nuages et regardez la décision changer avec <code>k</code>.
 d09e4e68	Lancez l'animation : les voisins apparaissent un à un et vous voyez quelles voix font pencher la balance.
 36a726b1	<strong>Égalité.</strong> Avec un <code>k</code> pair, les deux classes peuvent obtenir autant de voix. Cette implémentation tranche alors pour la classe A : une bonne raison de choisir un <code>k</code> impair.
-ab4e873d	<strong>Mise à l'échelle.</strong> La distance traite tous les axes de la même façon. Si une variable a une plage bien plus grande, elle domine le voisinage ; en pratique on normalise donc les données.
+ab4e873d	<strong>Mise à l'échelle.</strong> La distance traite tous les axes de la même façon. Si une variable a une plage bien plus grande, elle domine le voisinage ; en pratique, on normalise donc les données.
 977bfdcf	<strong>Coût.</strong> Chaque requête compare avec tous les points enregistrés. Les gros volumes demandent des structures comme les arbres k-d.
 c536f41f	Ouvrir les k plus proches voisins
 328e01c4	Réseau de neurones expliqué : propagation avant et rétropropagation (2-2-1) | ML Visualizer

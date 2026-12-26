@@ -6,7 +6,7 @@ occurs most often among them.
 So everything depends on k. A k of 1 simply copies the closest neighbor, which turns every
 single outlier into law. A very large k averages so far across the point cloud that the
 larger class wins in the end, wherever the new point lies. With an even k ties are possible,
-and this implementation bluntly resolves them in favour of class A, one reason to choose an
+and this implementation bluntly resolves them in favor of class A, one reason to choose an
 odd k.
 
 The price for having no training: every single prediction has to compute all distances

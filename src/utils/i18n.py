@@ -395,7 +395,7 @@ STRINGS = {
         "Punto ({x:.2f}, {y:.2f}) -> classe {label}",
     ),
     "knn_legend": (
-        "Orange = class A, teal = class B, grey = open, {highlight} = current neighbors",
+        "Orange = class A, teal = class B, gray = open, {highlight} = current neighbors",
         "Orange = Klasse A, Türkis = Klasse B, Grau = offen, {highlight} = aktuelle Nachbarn",
         "Orange = classe A, turquoise = classe B, gris = ouvert, {highlight} = voisins actuels",
         "Naranja = clase A, turquesa = clase B, gris = abierto, {highlight} = vecinos actuales",
@@ -467,7 +467,7 @@ STRINGS = {
         "Addestra la rete",
     ),
     "reinitialise": (
-        "Reinitialise",
+        "Reinitialize",
         "Neu initialisieren",
         "Réinitialiser",
         "Reinicializar",
@@ -550,7 +550,7 @@ STRINGS = {
     "the_network": ("The network", "Das Netz", "Le réseau", "La red", "La rete"),
     "network_legend": (
         "Teal edges are positive weights, red ones negative, and the thicker the edge, the "
-        "larger the value. The colour of a node shows how strongly it fires.",
+        "larger the value. The color of a node shows how strongly it fires.",
         "Türkise Kanten sind positive Gewichte, rote negative, und je dicker die Kante, desto "
         "größer der Betrag. Die Farbe eines Knotens zeigt, wie stark er feuert.",
         "Les arêtes turquoise sont des poids positifs, les rouges négatifs, et plus l'arête "

@@ -149,6 +149,10 @@ def make_chart(step):
 
 
 def on_scrub():
+    # The slider about to be replaced by the progress bar can still send its old
+    # value when a frame takes longer than the timer; that is not the user dragging.
+    if playback.is_running("gd"):
+        return
     st.session_state.step = st.session_state.step_widget
 
 

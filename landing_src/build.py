@@ -19,6 +19,15 @@ from units import key, ld_blocks, spans, walk_ld
 
 SRC = Path(__file__).resolve().parent
 STATIC = SRC.parent / "landing"
+
+CHARSET = '<meta charset="utf-8">\n'
+# GitLab Pages cannot send our own response headers, so the policy travels inside the page.
+SECURITY = (
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
+    "style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'\">\n"
+    '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+)
 SITE = "https://ml-visualizer.at"
 APP = "https://app.ml-visualizer.at"
 DEFAULT = "en"
@@ -119,6 +128,8 @@ def localise(html, lang, path, version):
     )
     alternates += f'<link rel="alternate" hreflang="x-default" href="{url(DEFAULT, path)}">\n'
     html = html.replace("</head>", alternates + "</head>", 1)
+    assert CHARSET in html, f"no charset tag on {path}"
+    html = html.replace(CHARSET, CHARSET + SECURITY, 1)
     html, found = re.subn(
         r'(?=<a class="btn btn-ghost")', lambda _: switcher(lang, path), html, count=1
     )

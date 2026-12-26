@@ -269,6 +269,10 @@ st.session_state.perceptron_current_step = min(
 
 
 def on_scrub():
+    # The slider about to be replaced by the progress bar can still send its old
+    # value when a frame takes longer than the timer; that is not the user dragging.
+    if playback.is_running("perceptron"):
+        return
     st.session_state.perceptron_current_step = st.session_state.perceptron_step_widget
     playback.stop("perceptron")
 

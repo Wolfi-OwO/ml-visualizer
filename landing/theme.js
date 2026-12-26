@@ -72,7 +72,7 @@
   // system, light, dark, menu, colour scheme
   var WORDS = {
     de: ["System", "Hell", "Dunkel", "Menü", "Farbschema"],
-    en: ["System", "Light", "Dark", "Menu", "Colour scheme"],
+    en: ["System", "Light", "Dark", "Menu", "Color scheme"],
     fr: ["Système", "Clair", "Sombre", "Menu", "Thème"],
     es: ["Sistema", "Claro", "Oscuro", "Menú", "Tema"],
     it: ["Sistema", "Chiaro", "Scuro", "Menu", "Tema"],
