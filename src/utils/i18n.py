@@ -131,7 +131,7 @@ STRINGS = {
         "Passo {step} / {total}",
     ),
     "start": ("Start", "Start", "Lancer", "Iniciar", "Avvia"),
-    "stop": ("Stop", "Stop", "Arrêter", "Parar", "Ferma"),
+    "stop": ("Stopp", "Stop", "Arrêter", "Parar", "Ferma"),
     "step_history": (
         "History of the steps",
         "Verlauf der Schritte",
@@ -147,7 +147,7 @@ STRINGS = {
         "Sulla discesa del gradiente",
     ),
     "explanation": ("Explanation", "Erklärung", "Explication", "Explicación", "Spiegazione"),
-    "explain_knn": ("About kNN", "Erklärung zum KNN", "À propos de kNN", "Sobre kNN", "Su kNN"),
+    "explain_knn": ("About kNN", "Erklärung zum kNN", "À propos de kNN", "Sobre kNN", "Su kNN"),
     "explain_training": (
         "How the training works",
         "Wie das Training funktioniert",
@@ -382,7 +382,7 @@ STRINGS = {
     ),
     "too_few_points": (
         "Not enough classified points for kNN (needed: {k}, available: {count}).",
-        "Nicht genügend klassifizierte Punkte für KNN (benötigt: {k}, vorhanden: {count}).",
+        "Nicht genügend klassifizierte Punkte für kNN (benötigt: {k}, vorhanden: {count}).",
         "Pas assez de points classés pour kNN (nécessaires : {k}, disponibles : {count}).",
         "No hay suficientes puntos clasificados para kNN (necesarios: {k}, disponibles: {count}).",
         "Punti classificati insufficienti per kNN (necessari: {k}, disponibili: {count}).",

@@ -4,6 +4,10 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.3 - 2026-12-26
+
+- Fixed a garbled French sentence about the perceptron and two German spellings
+
 ## v4.4.2 - 2026-12-26
 
 - Brought the repository's copy of the app proxy block in line with the live security headers
