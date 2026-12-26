@@ -43,8 +43,17 @@
     var plot = height - PAD.top - PAD.bottom;
     return PAD.top + plot - (y / f(DOMAIN)) * plot;
   }
+  var lang = document.documentElement.lang;
+  var WORDS = {
+    de: ["Schritt", "von", "Abspielen", "Anhalten"],
+    en: ["Step", "of", "Play", "Pause"],
+    fr: ["Étape", "sur", "Lecture", "Pause"],
+    es: ["Paso", "de", "Reproducir", "Pausar"],
+    it: ["Passo", "di", "Avvia", "Pausa"],
+  }[lang];
+
   function number(value, digits) {
-    return value.toFixed(digits).replace("-", "\u2212").replace(".", ",");
+    return value.toFixed(digits).replace("-", "\u2212").replace(".", lang === "en" ? "." : ",");
   }
 
   function readColors() {
@@ -142,10 +151,10 @@
   function readout() {
     var step = Math.floor(position);
     document.getElementById("hero-caption-x").textContent = "x = " + number(xAt(step), 3);
-    document.getElementById("hero-caption-step").textContent = "Schritt " + step + "/" + STEPS;
+    document.getElementById("hero-caption-step").textContent = WORDS[0] + " " + step + "/" + STEPS;
     document.getElementById("hero-rate-value").textContent = number(rate, 2);
     stepInput.value = String(step);
-    stepInput.setAttribute("aria-valuetext", "Schritt " + step + " von " + STEPS);
+    stepInput.setAttribute("aria-valuetext", WORDS[0] + " " + step + " " + WORDS[1] + " " + STEPS);
   }
 
   function setPlaying(on) {
@@ -153,7 +162,7 @@
     startStamp = null;
     cancelAnimationFrame(frameId);
     playButton.setAttribute("aria-pressed", on ? "true" : "false");
-    playButton.querySelector("span").textContent = on ? "Anhalten" : "Abspielen";
+    playButton.querySelector("span").textContent = on ? WORDS[3] : WORDS[2];
     if (on) frameId = requestAnimationFrame(frame);
   }
 

@@ -11,7 +11,7 @@ import streamlit as st
 
 LIGHT = SimpleNamespace(
     dark=False,
-    HIGHLIGHT_NAME="Blau",
+    HIGHLIGHT_NAME="blue",
     CANVAS="#f4f5f7",
     PANEL="#ffffff",
     RULE="#d6dae1",
@@ -26,7 +26,7 @@ LIGHT = SimpleNamespace(
 
 DARK = SimpleNamespace(
     dark=True,
-    HIGHLIGHT_NAME="Gelb",
+    HIGHLIGHT_NAME="yellow",
     CANVAS="#12161d",
     PANEL="#1a1f29",
     RULE="#2b3240",

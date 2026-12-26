@@ -263,3 +263,19 @@ h3 {
   color: inherit !important;
   opacity: 0.72;
 }
+
+/* The language menu sits in the top bar so it takes no room in the page. */
+.st-key-lang_switch {
+  position: fixed;
+  top: 0.5rem;
+  right: 3.75rem;
+  z-index: 999991;
+  width: auto;
+}
+
+/* On phones the open menu has its close button where the language menu sits. */
+@media (max-width: 767px) {
+  body:has([data-testid="stSidebar"][aria-expanded="true"]) .st-key-lang_switch {
+    display: none;
+  }
+}

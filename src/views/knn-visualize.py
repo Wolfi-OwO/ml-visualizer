@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from utils import playback, viewport
+from utils.i18n import explanation, t
 from utils.theme import palette
 
 COLORS = palette()
@@ -15,11 +16,8 @@ DEFAULT_KNN_SETTINGS = {
     "animate": False,
 }
 
-st.title("K-Nearest Neighbors")
-st.caption(
-    "Punkte hinzufügen, k wählen, klassifizieren lassen. Die offenen Punkte bekommen die "
-    "Klasse, die unter ihren k nächsten Nachbarn in der Mehrheit ist."
-)
+st.title(t("knn_title"))
+st.caption(t("knn_intro"))
 
 
 def seeded_points() -> tuple[list[tuple[float, float, str]], list[tuple[float, float]]]:
@@ -73,7 +71,7 @@ def build_knn_chart(
                 "color": SIGNAL if label == "A" else CONTRAST,
                 "shape": "circle",
                 "size": 140,
-                "tooltip": f"Klasse {label}",
+                "tooltip": t("class_x", label=label),
             }
         )
 
@@ -86,7 +84,7 @@ def build_knn_chart(
                 "color": MUTED,
                 "shape": "triangle-up",
                 "size": 180,
-                "tooltip": "Unklassifiziert",
+                "tooltip": t("unclassified"),
             }
         )
 
@@ -99,7 +97,7 @@ def build_knn_chart(
                 "color": HIGHLIGHT,
                 "shape": "diamond",
                 "size": 230,
-                "tooltip": f"Nachbar {label}",
+                "tooltip": t("neighbor_x", label=label),
             }
         )
 
@@ -112,7 +110,7 @@ def build_knn_chart(
                 "color": INK,
                 "shape": "triangle-up",
                 "size": 260,
-                "tooltip": "Aktueller Punkt",
+                "tooltip": t("current_point"),
             }
         )
 
@@ -192,36 +190,36 @@ ensure_state()
 view_col, control_col = st.columns([3, 1], gap="large")
 
 with control_col, st.container(border=True, key="controls"):
-    st.subheader("Einstellungen", anchor=False)
+    st.subheader(t("settings"), anchor=False)
     with st.form("knn_controls", border=False):
-        k = st.slider("Anzahl der Nachbarn k", 1, 15, int(st.session_state.knn_settings["k"]))
+        k = st.slider(t("k_neighbors"), 1, 15, int(st.session_state.knn_settings["k"]))
         animate = st.checkbox(
-            "Klassifikation animieren",
+            t("animate_classification"),
             value=bool(st.session_state.knn_settings["animate"]),
         )
         classify_button = st.form_submit_button(
-            "Klassifikation starten", type="primary", width="stretch"
+            t("start_classification"), type="primary", width="stretch"
         )
-    reset_button = st.button("Alle Punkte zurücksetzen", width="stretch")
+    reset_button = st.button(t("reset_points"), width="stretch")
     stop_animation = playback.is_running("knn") and st.button(
-        "Animation stoppen", icon=":material/stop:", width="stretch"
+        t("stop_animation"), icon=":material/stop:", width="stretch"
     )
 
-    st.subheader("Punkt hinzufügen", anchor=False)
+    st.subheader(t("add_point"), anchor=False)
     with st.form("add_point_form", border=False):
         x_input = st.number_input(
-            "X-Koordinate", min_value=0.0, max_value=1.0, value=0.5, step=0.01
+            t("x_coordinate"), min_value=0.0, max_value=1.0, value=0.5, step=0.01
         )
         y_input = st.number_input(
-            "Y-Koordinate", min_value=0.0, max_value=1.0, value=0.5, step=0.01
+            t("y_coordinate"), min_value=0.0, max_value=1.0, value=0.5, step=0.01
         )
         class_input = st.selectbox(
-            "Klasse",
+            t("class"),
             options=["Unclassified", "A", "B"],
             index=0,
-            format_func=lambda option: "Offen" if option == "Unclassified" else option,
+            format_func=lambda option: t("open_point") if option == "Unclassified" else option,
         )
-        add_point_button = st.form_submit_button("Punkt hinzufügen", width="stretch")
+        add_point_button = st.form_submit_button(t("add_point"), width="stretch")
     messages = st.container()
 
 if reset_button:
@@ -247,15 +245,13 @@ if add_point_button and not playback.is_running("knn"):
     )
 
     if point_exists or unclassified_exists:
-        messages.warning("Dieser Punkt existiert bereits.")
+        messages.warning(t("point_exists"))
     elif class_input == "Unclassified":
         st.session_state.knn_unclassified_points.append((x_value, y_value))
-        messages.info(f"Punkt ({x_value:.2f}, {y_value:.2f}) wartet auf Klassifikation.")
+        messages.info(t("point_pending", x=x_value, y=y_value))
     else:
         st.session_state.knn_points.append((x_value, y_value, class_input))
-        messages.success(
-            f"Punkt ({x_value:.2f}, {y_value:.2f}) wurde als Klasse {class_input} gespeichert."
-        )
+        messages.success(t("point_saved", x=x_value, y=y_value, label=class_input))
 
 if classify_button and not playback.is_running("knn"):
     st.session_state.knn_settings = {
@@ -263,19 +259,16 @@ if classify_button and not playback.is_running("knn"):
         "animate": bool(animate),
     }
     if not st.session_state.knn_unclassified_points:
-        messages.info("Keine neuen Punkte zum Klassifizieren vorhanden.")
+        messages.info(t("no_new_points"))
     elif len(st.session_state.knn_points) < k:
-        messages.warning(
-            "Nicht genügend klassifizierte Punkte für KNN "
-            f"(benötigt: {k}, vorhanden: {len(st.session_state.knn_points)})."
-        )
+        messages.warning(t("too_few_points", k=k, count=len(st.session_state.knn_points)))
     elif animate:
         start_animation(k)
         st.rerun()
     else:
         resolved_points = classify_points(k)
         for x_value, y_value, label in resolved_points:
-            messages.success(f"Punkt ({x_value:.2f}, {y_value:.2f}) -> Klasse {label}")
+            messages.success(t("point_result", x=x_value, y=y_value, label=label))
 
 
 def advance():
@@ -317,40 +310,35 @@ def view():
             st.session_state.knn_points, st.session_state.knn_unclassified_points
         )
     st.altair_chart(viewport.altair(chart, 380), width="stretch")
-    st.caption(
-        "Orange = Klasse A, Türkis = Klasse B, Grau = offen, "
-        f"{COLORS.HIGHLIGHT_NAME} = aktuelle Nachbarn"
-    )
+    st.caption(t("knn_legend", highlight=t(COLORS.HIGHLIGHT_NAME)))
 
     open_count = len(st.session_state.knn_unclassified_points) + (
         len(queue) if playback.is_running("knn") else 0
     )
     with st.container(horizontal=True, key="metrics"):
         st.metric(
-            "Klasse A",
+            t("class_a"),
             sum(label == "A" for _, _, label in st.session_state.knn_points),
             border=True,
         )
         st.metric(
-            "Klasse B",
+            t("class_b"),
             sum(label == "B" for _, _, label in st.session_state.knn_points),
             border=True,
         )
-        st.metric("Offene Punkte", open_count, border=True)
+        st.metric(t("open_points"), open_count, border=True)
 
     if playback.is_running("knn"):
-        st.info("Animation läuft. Die nächsten Nachbarn erscheinen einzeln, Schritt für Schritt.")
+        st.info(t("knn_running"))
     elif st.session_state.knn_unclassified_points:
-        st.info(
-            f"{len(st.session_state.knn_unclassified_points)} Punkt(e) warten auf Klassifikation."
-        )
+        st.info(t("points_waiting", count=len(st.session_state.knn_unclassified_points)))
 
     if st.session_state.knn_last_results:
-        st.subheader("Letzte Klassifikationen", anchor=False)
+        st.subheader(t("last_results"), anchor=False)
         st.table(
             pd.DataFrame(
                 [
-                    {"x": round(x_value, 3), "y": round(y_value, 3), "Klasse": label}
+                    {"x": round(x_value, 3), "y": round(y_value, 3), t("class"): label}
                     for x_value, y_value, label in st.session_state.knn_last_results
                 ]
             )
@@ -360,21 +348,5 @@ def view():
 with view_col:
     playback.render(view, "knn", 0.25)
 
-with st.expander("Erklärung zum KNN"):
-    st.markdown(
-        """
-K-Nearest Neighbors trainiert nicht. Es gibt keine Gewichte, kein Modell, nichts, was
-zwischen Daten und Vorhersage stünde: Die Trainingspunkte *sind* das Modell. Kommt ein
-neuer Punkt dazu, misst das Verfahren die Distanz zu allen bekannten Punkten, nimmt die
-k nächsten und übernimmt die Klasse, die unter ihnen am häufigsten vorkommt.
-
-Damit hängt alles an k. Ein k von 1 kopiert einfach den nächstgelegenen Nachbarn, was
-jeden einzelnen Ausreißer zum Gesetz erhebt. Ein sehr großes k mittelt so weit über die
-Punktwolke hinweg, dass am Ende immer die größere Klasse gewinnt, egal wo der neue Punkt
-liegt. Bei geraden k sind Gleichstände möglich, und die löst diese Implementierung stumpf
-zugunsten von Klasse A auf – ein Grund, k ungerade zu wählen.
-
-Der Preis für das fehlende Training: Jede einzelne Vorhersage muss alle Distanzen neu
-ausrechnen. Bei zehn Punkten fällt das nicht auf, bei zehn Millionen schon.
-        """
-    )
+with st.expander(t("explain_knn")):
+    st.markdown(explanation("knn"))

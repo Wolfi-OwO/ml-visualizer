@@ -4,6 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 from utils import get_config, get_version, viewport
+from utils.i18n import switcher, t
 
 SRC_DIR = Path(__file__).resolve().parent
 
@@ -31,13 +32,16 @@ pages_dir = SRC_DIR / "views"
 # Not "pages": Streamlit serves that folder by itself on a direct link after a restart,
 # which skips app.py and with it the styles, the navigation and the footer.
 
+# Picked before the pages are defined, their titles are translated.
+switcher()
+
 # Define pages
 pages = [
-    st.Page(str(pages_dir / "homepage.py"), title="Startseite"),
-    st.Page(str(pages_dir / "gradient-descent.py"), title="Gradient Descent"),
-    st.Page(str(pages_dir / "perceptron.py"), title="Perceptron"),
-    st.Page(str(pages_dir / "knn-visualize.py"), title="KNN Visualizer"),
-    st.Page(str(pages_dir / "neuronal-net.py"), title="Neural Network"),
+    st.Page(str(pages_dir / "homepage.py"), title=t("nav_home")),
+    st.Page(str(pages_dir / "gradient-descent.py"), title=t("nav_gradient")),
+    st.Page(str(pages_dir / "perceptron.py"), title=t("nav_perceptron")),
+    st.Page(str(pages_dir / "knn-visualize.py"), title=t("nav_knn")),
+    st.Page(str(pages_dir / "neuronal-net.py"), title=t("nav_network")),
 ]
 
 
