@@ -1,7 +1,8 @@
-"""Entrypoint: makes the landing page's /de/... style addresses work in the app.
+"""Entrypoint: what has to happen before Streamlit answers a page request.
 
-This has to happen before Streamlit answers. It reads "/de" as an unknown page, and on
-"/de/gradient-descent" its own files are not found, so the script never runs.
+It makes the landing page's /de/... style addresses work, because Streamlit reads "/de" as
+an unknown page and on "/de/gradient-descent" does not find its own files. It also adds
+each page's title and meta tags to the HTML.
 """
 
 import re
@@ -11,6 +12,7 @@ from starlette.middleware import Middleware
 from starlette.responses import RedirectResponse
 
 from utils.i18n import LANGS
+from utils.seo import PAGES, add_meta
 
 # The landing page names some pages differently than the app does.
 SLUGS = {
@@ -46,4 +48,40 @@ class LanguagePaths:
         await self.app(scope, receive, send)
 
 
-app = st.App("app.py", middleware=[Middleware(LanguagePaths)])
+class PageMeta:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "GET" or scope["path"] not in PAGES:
+            await self.app(scope, receive, send)
+            return
+        # A compressed or "not modified" answer could not be rewritten.
+        dropped = {b"accept-encoding", b"if-none-match", b"if-modified-since"}
+        scope = {**scope, "headers": [h for h in scope["headers"] if h[0] not in dropped]}
+        start, body = {}, bytearray()
+
+        async def rewrite(message):
+            if message["type"] == "http.response.start":
+                start.update(message)
+                return
+            body.extend(message.get("body", b""))
+            if message.get("more_body"):
+                return
+            headers = dict(start["headers"])
+            content = bytes(body)
+            if start["status"] == 200 and headers.get(b"content-type", b"").startswith(
+                b"text/html"
+            ):
+                query = scope["query_string"].decode("latin-1")
+                content = add_meta(content.decode(), scope["path"], query).encode()
+                headers.pop(b"etag", None)
+                headers.pop(b"last-modified", None)
+                headers[b"content-length"] = str(len(content)).encode()
+            await send({**start, "headers": list(headers.items())})
+            await send({"type": "http.response.body", "body": content})
+
+        await self.app(scope, receive, rewrite)
+
+
+app = st.App("app.py", middleware=[Middleware(LanguagePaths), Middleware(PageMeta)])

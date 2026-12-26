@@ -4,6 +4,10 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.4 - 2026-12-26
+
+- Gave every app page its own title, description and canonical link in all five languages
+
 - Removed the noindex header from the repository's copy of the app proxy block
 
 ## v4.4.3 - 2026-12-26
