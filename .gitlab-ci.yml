@@ -147,6 +147,7 @@ syntax-check:
     - |
       echo "✓ Running Python syntax checks..."
       python -m py_compile ./src/app.py
+      python -m py_compile ./src/server.py
       for file in ./src/views/*.py; do
         python -m py_compile "$file"
       done

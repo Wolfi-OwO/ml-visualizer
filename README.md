@@ -76,7 +76,7 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 uv venv --python 3.13 --seed .venv   # same Python as the Docker image
 source .venv/bin/activate
 pip install -r requirements.txt
-streamlit run src/app.py
+streamlit run src/server.py
 ```
 
 Visit <http://localhost:8501>.
@@ -100,6 +100,7 @@ pytest src/tests/ -v --cov=src
 .
 ├── src/                          # Application source
 │   ├── app.py                    # Entry point — registers the pages, renders the footer
+│   ├── server.py                 # Start file — sends /de/... addresses to the right page and language
 │   ├── views/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
 │   ├── utils/                    # Config, versioning, theme colors, neural-network math
 │   ├── styles/                   # Page CSS
