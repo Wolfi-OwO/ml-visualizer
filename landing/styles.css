@@ -251,7 +251,7 @@ h3 {
 }
 
 /* Four module names, the switch and the button only fit without the sublabel. */
-.topbar:has([aria-current]) .brand-parent {
+.topbar:has([aria-current="page"]) .brand-parent {
   display: none;
 }
 
@@ -326,24 +326,24 @@ h3 {
     order: 3;
   }
 
-  .topbar.has-menu:has([aria-current]) .menu-toggle {
+  .topbar.has-menu:has([aria-current="page"]) .menu-toggle {
     display: grid;
   }
-  .topbar.has-menu:has([aria-current]) nav a.text-link {
+  .topbar.has-menu:has([aria-current="page"]) nav a.text-link {
     display: none;
   }
   /* A rule under the bar, then one full-width row per page. */
-  .topbar.has-menu:has([aria-current]).is-open .wrap {
+  .topbar.has-menu:has([aria-current="page"]).is-open .wrap {
     padding-bottom: 1.25rem;
   }
-  .topbar.has-menu:has([aria-current]).is-open .wrap::after {
+  .topbar.has-menu:has([aria-current="page"]).is-open .wrap::after {
     content: "";
     order: 4;
     flex-basis: 100%;
     margin-top: 0.8rem;
     border-top: 1px solid var(--rule);
   }
-  .topbar.has-menu:has([aria-current]).is-open nav a.text-link {
+  .topbar.has-menu:has([aria-current="page"]).is-open nav a.text-link {
     display: flex;
     align-items: center;
     order: 5;
@@ -356,7 +356,7 @@ h3 {
     font-size: 1.125rem;
     text-decoration: none;
   }
-  .topbar.has-menu:has([aria-current]).is-open nav a.text-link[aria-current="page"] {
+  .topbar.has-menu:has([aria-current="page"]).is-open nav a.text-link[aria-current="page"] {
     color: var(--link);
     font-weight: 600;
   }
@@ -1315,4 +1315,33 @@ input {
   .related-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Language menu: a native disclosure, so it works without scripting. */
+.lang { position: relative; flex: none; }
+.lang summary { display: grid; place-items: center; min-width: 2.75rem; height: calc(1.9rem + 6px); padding: 0 0.5rem; border: 1px solid var(--rule); border-radius: var(--radius); color: var(--muted); font-size: 0.95rem; cursor: pointer; list-style: none; transition: color 0.15s var(--ease), background-color 0.15s var(--ease); }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary:hover, .lang[open] summary { color: var(--ink); background: var(--panel-raised); }
+.lang div { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 9rem; padding: 4px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
+.lang a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.lang a:hover { background: var(--panel-raised); }
+.lang a[aria-current] { color: var(--link); font-weight: 600; }
+@media (pointer: coarse) { .lang summary { height: calc(2.75rem + 6px); } }
+@media (max-width: 1100px) {
+  .topbar .lang { order: 2; }
+  .topbar.has-menu .lang { margin-left: auto; }
+  .topbar.has-menu .menu-toggle { margin-left: 0; }
+}
+@media (max-width: 359px) {
+  .topbar .wrap { padding-inline: 1rem; column-gap: 0.5rem; }
+  .article h1 { hyphens: auto; }
+}
+@media (max-width: 419px) {
+  .prose .params { font-size: 0.875rem; hyphens: auto; }
+  .prose .params th, .prose .params td { padding-inline: 0.35rem; }
+}
+/* French and Spanish article headers only fit beside the parent brand from here up. */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .topbar .brand-parent { display: none; }
+  .topbar nav { gap: 0.75rem; font-size: 0.9375rem; }
 }

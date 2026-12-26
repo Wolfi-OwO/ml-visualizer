@@ -4,6 +4,13 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.0 - 2026-12-26
+
+- Offered the landing site in English, German, French, Spanish and Italian with one address per language
+- Offered the app in the same five languages with a language menu
+- Showed English screenshots on the non-German pages
+- Stopped the app from accepting connections from other websites
+- Set up the local environment with the same Python as production
 - Added the German terms and worked examples that people search for
 
 ## v4.3.0 - 2026-12-25

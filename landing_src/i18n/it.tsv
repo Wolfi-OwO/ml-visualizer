@@ -1,0 +1,160 @@
+0e46d330	ML Visualizer: percettrone, discesa del gradiente e kNN interattivi
+36928bef	Discesa del gradiente, percettrone, k-nearest neighbors e una rete 2-2-1 nel browser: imposta gli iperparametri e segui l'addestramento passo dopo passo.
+631c7f98	Vai al contenuto
+1970d9e8	Navigazione principale
+b8ff0289	Moduli
+3ffabf40	Come funziona
+50686cf5	Apri l'app
+72673208	Che cosa fa davvero un modello mentre impara.
+4ed7afe6	Quattro metodi classici da seguire nel browser: imposti gli iperparametri e vedi ogni passo dell'addestramento, non solo il numero finale.
+2ce21519	Codice sorgente su GitLab
+970f3c2a	Discesa del gradiente sulla funzione f(x) = 0,5 x²: le iterazioni si avvicinano passo dopo passo al minimo in x = 0.
+b2eaf9fd	Avvia
+cc71ba9d	Passo
+dc3061e1	Tasso di apprendimento η
+dd9e31d4	<span class="plate-title">f(x) = 0,5 x², valore iniziale 8. Con un tasso di apprendimento sopra 1 il punto scavalca il minimo.</span> <span class="plate-readout"><span id="hero-caption-x">x = 8,000</span> <span id="hero-caption-step">Passo 0/20</span></span>
+b0035faa	I quattro moduli
+fd20c751	Ognuno calcola dal vivo. Il grafico mostra il risultato dei parametri che hai appena impostato, nulla è precalcolato.
+c3ecefe1	<a href="/gradient-descent/">Discesa del gradiente</a>
+060bbb8d	Minimizza f(x) = 0,5 x² seguendo il gradiente. Valore iniziale, tasso di apprendimento e iterazioni sono regolabili. Con un tasso piccolo il punto striscia verso il minimo e in 20 passi non ci arriva, con uno grande ci è subito.
+33708e1d	<a href="/gradient-descent/">Leggi la spiegazione</a><a href="https://app.ml-visualizer.at/gradient-descent" rel="noopener">Prova nell'app</a>
+d6d2f438	<a href="/perceptron/">Percettrone</a>
+0826efd9	Un neurone, due ingressi, addestrato sulla tavola di verità dell'AND. La regola di apprendimento corregge pesi e bias ogni volta che il neurone sbaglia, e il diagramma mostra i nuovi pesi dopo ogni aggiornamento.
+b4efeb50	<a href="/perceptron/">Spiegazione</a><a href="https://app.ml-visualizer.at/perceptron" rel="noopener">App</a>
+9e515cf6	<a href="/k-nearest-neighbors/">k-nearest neighbors (kNN)</a>
+f68d21fc	Classificazione in base ai k vicini più prossimi con distanza euclidea. Sei tu a posizionare i punti delle due classi e quelli da classificare. Nell'animazione i vicini compaiono uno alla volta.
+e6a1573c	<a href="/k-nearest-neighbors/">Spiegazione</a><a href="https://app.ml-visualizer.at/knn-visualize" rel="noopener">App</a>
+eec5ae58	<a href="/neuronales-netz/">Rete feedforward (2-2-1)</a>
+fd7d2a6c	Una rete con uno strato nascosto impara l'AND con la retropropagazione. I pesi si possono impostare a mano, ogni stato dell'addestramento è salvato, con la curva dell'errore e la tavola di verità.
+bc3b7e80	<a href="/neuronales-netz/">Spiegazione</a><a href="https://app.ml-visualizer.at/neuronal-net" rel="noopener">App</a>
+c470438e	Com'è fatto
+dc51daeb	Gli algoritmi sono scritti direttamente con NumPy, senza framework di ML. Calcolo del gradiente, regola di apprendimento e retropropagazione sono codice leggibile, non nascosti dietro una chiamata a <code>fit()</code>. È proprio questo che conta se vuoi capirli. I grafici vengono da Altair e Plotly, l'interfaccia da Streamlit, il deployment da una pipeline GitLab.
+4cabe80b	ML Visualizer è nato come materiale per le lezioni di informatica e prosegue con <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>. Se noti un errore o manca un modulo, basta un'e-mail o una segnalazione nel repository.
+441dfa85	La regola di apprendimento completa del percettrone, da <code>src/views/perceptron.py</code>.
+d44cb286	Un progetto di
+c1b6fb8f	Phillip Kofler,
+620a1f73	Visualizzazione interattiva di discesa del gradiente, percettrone, k-nearest neighbors e una rete 2-2-1.
+9da410e8	Discesa del gradiente: il tasso di apprendimento | ML Visualizer
+3c53db67	Che cosa fa il tasso di apprendimento nella discesa del gradiente, calcolato su f(x) = 0,5 x²: convergere, oscillare, divergere.
+de2814d0	Discesa del gradiente: il tasso di apprendimento spiegato
+7ac0caed	k-nearest neighbors
+67c5764d	Rete feedforward
+3da7fce7	Percorso di navigazione
+8fe15418	Discesa del gradiente: passo dopo passo verso il minimo
+116b2473	Quasi ogni addestramento nel machine learning si riduce allo stesso movimento, la discesa del gradiente: un po' in discesa, poi si guarda di nuovo dove si scende. Qui vedi questo movimento sulla funzione più semplice, dove i conti si fanno ancora a mente.
+f74fb60e	Provalo dal vivo
+4a7cc9ee	Schermata del modulo di discesa del gradiente: la parabola f(x) = 0,5 x² con i punti delle iterazioni e i cursori per valore iniziale, tasso di apprendimento e iterazioni.
+0ea117a2	Il modulo nell'app.
+d31d1749	L'idea
+f4020f73	Si cerca un valore <code>x</code> in cui una funzione <code>f(x)</code> sia il più piccola possibile. Il gradiente, in una dimensione semplicemente la derivata <code>f′(x)</code>, indica in quale direzione la funzione sale. La discesa del gradiente va quindi nella direzione opposta, di un tratto formato dalla pendenza e da un fattore, il tasso di apprendimento.
+426eea42	I conti
+e6f7135b	La regola di aggiornamento è una sola riga:
+c7db1a03	x_nuovo = x − η · f′(x)
+8bd810d6	Il modulo usa <code>f(x) = 0,5 · x²</code>. La derivata è <code>f′(x) = x</code>, quindi la regola diventa <code>x_nuovo = (1 − η) · x</code>. A ogni passo <code>x</code> si riduce del fattore <code>(1 − η)</code>. Con le impostazioni predefinite, valore iniziale 8 e tasso 0,1, dopo 20 passi si ottiene <code>8 · 0,9²⁰ ≈ 0,97</code>: il minimo in 0 non è ancora raggiunto.
+a6aa0549	Che cos'è il tasso di apprendimento?
+f806d670	Il tasso di apprendimento <code>η</code>, detto anche ampiezza del passo, stabilisce quanto va lontano un passo contro il gradiente. Il metodo non lo impara: si sceglie prima dell'addestramento, è un iperparametro.
+218703b0	Fattore 1 − η
+1f671340	Comportamento su questa funzione
+22da7f3a	tra 0 e 1
+7dfa4da7	si avvicina da un solo lato, tanto più piano quanto più η è piccolo
+ad9f070c	arriva esattamente sul minimo in un passo
+300b542b	tra −1 e 0
+e3bcec2b	salta da una parte all'altra del minimo, con oscillazioni sempre più piccole
+f51415b7	oscilla per sempre tra +x e −x
+d37dc48d	minore di −1
+afba9bfc	le oscillazioni crescono, il metodo diverge
+5ba7ede5	Il limite di 2 vale proprio per questa parabola. Per altre funzioni dipende dalla curvatura, ma lo schema resta: un tasso troppo piccolo costa tempo, uno troppo grande distrugge la convergenza.
+e440b560	Prova nell'app
+67dc9d5c	Lascia il tasso a 0,1 e muovi a mano il cursore dei passi. Ogni passo è più corto del precedente, perché la pendenza si appiattisce verso il minimo.
+c4c5e358	Imposta il tasso a 1 e poi a 1,5. Il primo valore centra subito, il secondo scavalca il minimo a ogni passo.
+a2e80835	Porta il tasso sopra 2 e guarda i punti uscire dal grafico.
+d4f0ee4b	Cambia il valore iniziale: cambia solo quanti passi servono, non se arrivi.
+f6ff0541	Errori tipici
+1636d245	<strong>Un tasso fisso raramente va bene ovunque.</strong> Nei modelli reali la curvatura non è costante; per questo metodi come momentum o Adam adattano l'ampiezza del passo.
+1bdd00a5	<strong>Minimi locali.</strong> Questa parabola ha un solo minimo. Con funzioni più complicate è il punto di partenza a decidere in quale valle finisce il metodo.
+a5812353	<strong>Criterio di arresto.</strong> L'app esegue un numero fisso di iterazioni. In pratica ci si ferma quando il valore della funzione non cambia quasi più.
+72f99a69	Provaci tu
+c4ebe305	Tutto quello che hai letto si può rifare nell'app. Nessun account, niente da installare.
+5131b590	Apri la discesa del gradiente
+d5bc70fc	Gli altri moduli
+b660f83d	Home
+9be4534b	Discesa del gradiente: passo dopo passo verso il minimo
+03a0905c	Percettrone spiegato: la regola di apprendimento per l'AND | ML Visualizer
+bf8a1d25	Che cos'è un percettrone? Regola di apprendimento, confine di decisione e un esempio AND calcolato: come cambiano i pesi epoca per epoca.
+96787cb0	Percettrone spiegato: la regola di apprendimento per l'AND
+525d3a94	Percettrone: un neurone che impara dagli errori
+3e838635	Il percettrone è il più piccolo modello capace di imparare: due ingressi, un'uscita, una regola di correzione. Chi capisce perché il confine di decisione si sposta dopo un errore ha visto il principio di ogni rete neurale.
+64273b94	Schermata del modulo percettrone: il neurone con due ingressi, le connessioni pesate e l'uscita, con sotto il passo di addestramento e i valori attuali.
+fe615261	Che cos'è un percettrone?
+a25c59ec	Un percettrone è un singolo neurone artificiale che divide gli ingressi in due classi e corregge i pesi solo quando sbaglia.
+ae75f13f	Calcola una somma pesata degli ingressi, aggiunge un bias e confronta il risultato con zero. Se è maggiore o uguale a zero il neurone restituisce 1, altrimenti 0. Geometricamente è una retta nel piano degli ingressi: i punti da un lato hanno classe 1, quelli dall'altro classe 0.
+951c1108	ŷ = 1 se w₁·x₁ + w₂·x₂ + b ≥ 0, altrimenti 0
+w ← w + η · (y − ŷ) · x
+b ← b + η · (y − ŷ)
+0c4fd73c	Qui <code>y</code> è la risposta giusta, <code>ŷ</code> la previsione del neurone e <code>η</code> il tasso di apprendimento. La regola è sorprendentemente semplice: se la previsione è giusta, <code>y − ŷ</code> vale zero e nulla cambia. Se il neurone sbaglia, i pesi si spostano nella direzione del punto di ingresso: verso di esso dopo uno 0 sbagliato, lontano dopo un 1 sbagliato.
+3b293783	Percettrone per l'AND: l'esempio
+0f488444	I punti si possono separare con una retta: il punto (1, 1) da un lato, gli altri tre dall'altro. Per dati <em>linearmente separabili</em> come questi il teorema di convergenza del percettrone garantisce che la regola trova una retta adatta dopo un numero finito di correzioni.
+92c10931	Ecco che cosa succede con le impostazioni predefinite dell'app (tasso 0,3, seed 42). Inizio: w₁ = 0,548, w₂ = −0,122, b = 0,717. Ogni riga mostra lo stato alla fine di un'epoca, cioè dopo tutte e quattro le righe della tavola. <code>w₁</code> alla fine di ogni epoca vale sempre 0,548:
+081d4444	<abbr title="Epoca">Ep.</abbr>
+81975f9a	corretti
+8afde399	I pesi iniziali sono estratti a caso tra −1 e 1. Cambia il seed e il neurone segue una strada del tutto diversa verso la stessa soluzione.
+223ed054	Scorri i passi di addestramento uno alla volta e nota che i pesi cambiano solo dopo un errore.
+8eb79ef0	L'impostazione predefinita (tasso 0,3, seed 42, 6 epoche) basta a malapena. Dopo la quinta epoca la retta sbaglia ancora e l'accuratezza è al 50 %, solo la sesta centra il bersaglio. Metti 5 epoche e vedi quanto è al limite.
+ddff06b6	<strong>Non tutto è separabile.</strong> Lo XOR non si risolve con nessuna retta. Proprio lì entra in gioco lo strato nascosto, che vedi nella <a href="/neuronales-netz/">rete feedforward</a>.
+89522ee8	<strong>La soglia è netta.</strong> Il percettrone conosce solo sì o no, senza gradi di certezza. Il passo ai neuroni sigmoidi rende l'uscita continua e permette l'addestramento con il gradiente.
+78279d50	<strong>Il bias non è un dettaglio.</strong> Senza, il confine dovrebbe passare per l'origine e l'AND non sarebbe risolvibile.
+172e1a90	Apri il percettrone
+b911c5ff	k-nearest neighbors (kNN) spiegato semplice | ML Visualizer
+80d09833	kNN in modo visivo: distanza euclidea, voto di maggioranza, un esempio calcolato e la scelta di k.
+136ef2a6	k-nearest neighbors (kNN) spiegato semplice
+851fc687	k-nearest neighbors (kNN): decidono i vicini
+5ff2896e	Il metodo dei k vicini più prossimi non addestra nulla. Ricorda tutti gli esempi e, per un punto nuovo, chiede chi abita lì vicino. Per questo mostra bene quanto un solo numero, k, decida il risultato.
+d2fe8c9b	Schermata del modulo k-nearest neighbors: due nuvole di punti di due classi e un punto ancora aperto, accanto alla scelta di k e al modulo per nuovi punti.
+471c3cdd	Sono dati punti di classe nota. Per un punto nuovo, k-nearest neighbors cerca i <code>k</code> punti noti più vicini e adotta la classe più frequente tra loro. Non c'è una fase di addestramento: i dati sono il modello.
+bd6d71a6	Calcola la distanza euclidea del punto nuovo da ogni punto noto.
+46cccf66	Ordina i punti noti secondo questa distanza.
+b06af8ea	Prendi i primi <code>k</code> e conta le loro classi.
+c116a322	Vince la classe con più voti.
+c5d8f7c1	L'app parte con due nuvole, attorno a (0,3 | 0,3) e a (0,7 | 0,7), generate con un seed fisso perché ogni visita mostri la stessa immagine. Il valore predefinito è <code>k = 3</code>, il cursore va da 1 a 15.
+6f3b5b51	Esempio: i tre vicini più prossimi
+0923c532	Cerchiamo la classe del punto (0,55 | 0,50). Questi sono i suoi vicini più prossimi tra i punti iniziali dell'app (coordinate arrotondate, distanze <code>d</code> calcolate con i valori esatti):
+73b58567	Punto
+f495100d	Classe
+813c4ce2	Con <code>k = 1</code> il punto è di classe A, con <code>k = 3</code> finisce due a uno per B. I dati sono gli stessi, cambia solo <code>k</code>.
+fa157ad7	Perché k conta così tanto
+abbf8896	Effetto
+7dd20281	molto piccolo (1)
+47aaf438	segue ogni valore anomalo, il confine diventa frastagliato
+d34fe8d5	medio
+84412aa2	smussa le anomalie ma conserva la struttura locale
+8fed1d50	molto grande
+42ad54a6	media così tanto che alla fine la classe più numerosa vince quasi ovunque
+41c382c5	Posiziona i tuoi punti, meglio un'anomalia di una classe in mezzo all'altra nuvola, e confronta come la trattano <code>k = 1</code> e <code>k = 5</code>.
+ebf42f62	Metti un punto aperto proprio tra le nuvole e guarda la decisione cambiare con <code>k</code>.
+d09e4e68	Avvia l'animazione: i vicini compaiono uno alla volta e vedi quali voti fanno pendere la bilancia.
+36a726b1	<strong>Parità.</strong> Con <code>k</code> pari le due classi possono avere gli stessi voti. Questa implementazione sceglie allora la classe A, un buon motivo per usare un <code>k</code> dispari.
+ab4e873d	<strong>Scala delle variabili.</strong> La distanza tratta tutti gli assi allo stesso modo. Se una variabile ha un intervallo molto più ampio domina il vicinato, perciò in pratica i dati si normalizzano prima.
+977bfdcf	<strong>Costo.</strong> Ogni richiesta confronta con tutti i punti salvati. Con molti dati servono strutture come gli alberi k-d.
+c536f41f	Apri k-nearest neighbors
+328e01c4	Rete neurale spiegata: forward pass e retropropagazione (2-2-1) | ML Visualizer
+fe6313c9	Una rete 2-2-1 impara l'AND: sigmoide, forward pass, entropia incrociata binaria e retropropagazione, con pesi e stati per epoca.
+3ec9f013	Rete neurale: forward pass e retropropagazione (2-2-1)
+04342c0f	Rete feedforward: la retropropagazione da toccare
+753130c5	Una rete con due ingressi, due neuroni nascosti e un'uscita è abbastanza piccola da leggere ogni peso e abbastanza grande da contenere tutte le parti delle reti vere: attivazione, errore, passata all'indietro, aggiornamento dei pesi.
+06308c7e	Schermata del modulo rete neurale: una rete 2-2-1 con un peso su ogni arco e un'attivazione in ogni neurone, accanto ai cursori per ingressi e addestramento.
+335ee348	Una rete feedforward passa i valori in una sola direzione: ingresso, strato nascosto, uscita. Ogni neurone calcola una somma pesata, aggiunge un bias e passa il risultato in una funzione di attivazione. L'addestramento ridistribuisce l'errore d'uscita all'indietro e spinge ogni peso un po' nella direzione che riduce l'errore.
+26b4124f	σ(z)  = 1 / (1 + e^(−z))
+h     = σ(W₁·x + b₁)       // due neuroni nascosti
+ŷ     = σ(w₂·h + b₂)       // un neurone d'uscita
+L     = −media( y·log ŷ + (1 − y)·log(1 − ŷ) )
+w     ← w − η · ∂L/∂w
+113a3514	La funzione sigmoide <code>σ</code> comprime ogni somma in un valore tra 0 e 1. La rete prevede la classe 1 quando <code>ŷ ≥ 0,5</code>. L'errore è l'entropia incrociata binaria, che punisce soprattutto gli sbagli molto sicuri. I gradienti <code>∂L/∂w</code> nascono dalla regola della catena, dall'uscita verso gli ingressi: è la <em>retropropagazione</em>. A ogni epoca i gradienti sono mediati su tutti e quattro i casi di ingresso.
+0557a80b	Si impara la tavola di verità dell'AND, come nel <a href="/perceptron/">modulo percettrone</a>. Per l'AND lo strato nascosto non servirebbe; qui la rete serve a rendere visibile ogni passo del calcolo.
+313fb294	Il cursore <em>flusso del segnale</em> porta in cinque passi dall'ingresso all'uscita: ingressi, somme dei neuroni nascosti, attivazioni, contributo all'uscita, l'uscita stessa.
+2ef5490e	L'impostazione predefinita è tasso 0,3, 300 epoche e seed 1. Cambia il seed: cambiano i pesi iniziali e quindi la curva dell'errore.
+8957e233	Ogni stato dell'addestramento è salvato. Salta tra le epoche e osserva il legame tra pesi, errore e tavola di verità.
+baf0d3b4	Imposta pesi e bias a mano e guarda quanto presto la rete sbaglia senza addestramento.
+302cf399	<strong>Tasso di apprendimento.</strong> Come nella <a href="/gradient-descent/">discesa del gradiente</a>: troppo piccolo e l'errore cala appena, troppo grande e salta.
+af7f32f1	<strong>Pesi iniziali.</strong> Se tutti i pesi fossero uguali, i due neuroni nascosti imparerebbero sempre la stessa cosa. La partenza casuale rompe la simmetria.
+8ed73445	<strong>Accuratezza non è errore.</strong> L'accuratezza può essere già al 100 % mentre l'errore scende ancora, perché l'uscita diventa più sicura.
+bdf0a3b9	Apri la rete feedforward
