@@ -18,4 +18,4 @@ $$
 b \leftarrow b + \eta \cdot (y - \hat{y})
 $$
 
-Géométriquement, $z = 0$ est une droite, et chaque mise à jour la fait pivoter ou la décale. Pour le ET, une droite sépare le seul un des trois zéros, c'est pourquoi cela fonctionne. Pour le XOR, aucune droite de ce genre n'existe, et le perceptron s'agiterait sans jamais finir.
+Géométriquement, $z = 0$ est une droite, et chaque mise à jour la fait pivoter ou la décale. Pour le ET, une droite sépare l'unique 1 des trois 0, c'est pourquoi cela fonctionne. Pour le XOR, aucune droite de ce genre n'existe, et le perceptron s'agiterait sans jamais finir.
