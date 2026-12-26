@@ -35,3 +35,4 @@ build/
 
 # browser automation scratch output
 .playwright-mcp/
+.caos/
