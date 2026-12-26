@@ -4,6 +4,9 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.2 - 2026-12-26
+
+- Brought the repository's copy of the app proxy block in line with the live security headers
 - Fixed training animations jumping back to step 0 on a busy server
 - Added a content security policy to the landing pages
 - Used American spelling in the English texts and added missing commas in the French and Spanish ones
