@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1420">
-<title>Gradient Descent erklärt: Lernrate, Schrittweite und Konvergenz | ML Visualizer</title>
-<meta name="description" content="Gradient Descent an f(x) = 0,5 x² Schritt für Schritt nachrechnen: Update-Regel, Einfluss der Lernrate, wann es konvergiert, pendelt oder divergiert.">
+<title>Gradient Descent (Gradientenabstieg) erklärt: Lernrate | ML Visualizer</title>
+<meta name="description" content="Gradient Descent auf Deutsch: Was beim Gradientenabstieg die Lernrate bewirkt, mit Rechnung an f(x) = 0,5 x²: konvergieren, pendeln, divergieren.">
 <meta name="author" content="Phillip Kofler">
 <link rel="canonical" href="https://ml-visualizer.at/gradient-descent/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ML Visualizer">
-<meta property="og:title" content="Gradient Descent erklärt: Lernrate, Schrittweite und Konvergenz">
-<meta property="og:description" content="Gradient Descent an f(x) = 0,5 x² Schritt für Schritt nachrechnen: Update-Regel, Einfluss der Lernrate, wann es konvergiert, pendelt oder divergiert.">
+<meta property="og:title" content="Gradient Descent (Gradientenabstieg) erklärt: Lernrate">
+<meta property="og:description" content="Gradient Descent auf Deutsch: Was beim Gradientenabstieg die Lernrate bewirkt, mit Rechnung an f(x) = 0,5 x²: konvergieren, pendeln, divergieren.">
 <meta property="og:url" content="https://ml-visualizer.at/gradient-descent/">
 <meta property="og:image" content="https://ml-visualizer.at/assets/gradient-descent.webp">
 <meta property="og:locale" content="de_AT">
@@ -25,11 +25,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Gradient Descent: der Weg ins Minimum, Schritt für Schritt",
-  "description": "Gradient Descent an f(x) = 0,5 x² Schritt für Schritt nachrechnen: Update-Regel, Einfluss der Lernrate, wann es konvergiert, pendelt oder divergiert.",
+  "headline": "Gradient Descent (Gradientenabstieg): Schritt für Schritt ins Minimum",
+  "description": "Gradient Descent auf Deutsch: Was beim Gradientenabstieg die Lernrate bewirkt, mit Rechnung an f(x) = 0,5 x²: konvergieren, pendeln, divergieren.",
   "inLanguage": "de-AT",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-15",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": "https://ml-visualizer.at/gradient-descent/",
   "image": "https://ml-visualizer.at/assets/gradient-descent.webp",
   "author": {
@@ -101,8 +101,8 @@
         <a href="/">ML Visualizer</a><span aria-hidden="true">/</span><span aria-current="page">Gradient Descent</span>
       </nav>
       <header class="article-head">
-        <h1>Gradient Descent: der Weg ins Minimum, Schritt für Schritt</h1>
-        <p class="lede">Fast jedes Training in der Machine-Learning-Praxis läuft auf dieselbe Bewegung hinaus: ein Stück bergab, dann neu schauen, wo es bergab geht. Hier siehst du diese Bewegung an der einfachsten Funktion, bei der man sie noch im Kopf nachrechnen kann.</p>
+        <h1>Gradient Descent (Gradienten&shy;abstieg): Schritt für Schritt ins Minimum</h1>
+        <p class="lede">Fast jedes Training in der Machine-Learning-Praxis läuft auf dieselbe Bewegung hinaus, den Gradientenabstieg: ein Stück bergab, dann neu schauen, wo es bergab geht. Hier siehst du diese Bewegung an der einfachsten Funktion, bei der man sie noch im Kopf nachrechnen kann.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://app.ml-visualizer.at/gradient-descent" rel="noopener">Live ausprobieren</a>
         </div>
@@ -123,7 +123,8 @@
 <pre class="formula"><code>x_neu = x − η · f′(x)</code></pre>
 <p>Das Modul rechnet mit <code>f(x) = 0,5 · x²</code>. Die Ableitung ist <code>f′(x) = x</code>, die Regel wird also zu <code>x_neu = (1 − η) · x</code>. Bei jedem Schritt schrumpft <code>x</code> um den Faktor <code>(1 − η)</code>. Mit den Voreinstellungen, Startwert 8 und Lernrate 0,1, ergibt das nach 20 Schritten <code>8 · 0,9²⁰ ≈ 0,97</code>: das Minimum bei 0 ist dann noch nicht erreicht.</p>
 
-<h3>Was die Lernrate bewirkt</h3>
+<h3>Was ist die Lernrate?</h3>
+<p>Die Lernrate <code>η</code>, auch Schrittweite genannt, legt fest, wie weit ein Schritt entgegen dem Gradienten geht. Das Verfahren lernt sie nicht selbst: Man wählt sie vor dem Training, sie ist ein Hyperparameter.</p>
 <table class="params">
 <thead><tr><th scope="col">Lernrate η</th><th scope="col">Faktor 1 − η</th><th scope="col">Verhalten bei dieser Funktion</th></tr></thead>
 <tbody>

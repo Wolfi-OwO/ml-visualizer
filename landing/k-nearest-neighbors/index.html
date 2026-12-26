@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1420">
-<title>k-Nearest-Neighbors erklärt: Klassifikation über Nachbarn | ML Visualizer</title>
-<meta name="description" content="k-Nearest-Neighbors anschaulich: euklidischer Abstand, Mehrheitsentscheid, die Wahl von k und warum ein ungerades k Gleichstände vermeidet.">
+<title>k-Nearest Neighbors (kNN) einfach erklärt | ML Visualizer</title>
+<meta name="description" content="kNN anschaulich: k-nächste-Nachbarn mit euklidischem Abstand, Mehrheitsentscheid, durchgerechnetem Beispiel und der Wahl von k.">
 <meta name="author" content="Phillip Kofler">
 <link rel="canonical" href="https://ml-visualizer.at/k-nearest-neighbors/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ML Visualizer">
-<meta property="og:title" content="k-Nearest-Neighbors erklärt: Klassifikation über Nachbarn">
-<meta property="og:description" content="k-Nearest-Neighbors anschaulich: euklidischer Abstand, Mehrheitsentscheid, die Wahl von k und warum ein ungerades k Gleichstände vermeidet.">
+<meta property="og:title" content="k-Nearest Neighbors (kNN) einfach erklärt">
+<meta property="og:description" content="kNN anschaulich: k-nächste-Nachbarn mit euklidischem Abstand, Mehrheitsentscheid, durchgerechnetem Beispiel und der Wahl von k.">
 <meta property="og:url" content="https://ml-visualizer.at/k-nearest-neighbors/">
 <meta property="og:image" content="https://ml-visualizer.at/assets/k-nearest-neighbors.webp">
 <meta property="og:locale" content="de_AT">
@@ -25,11 +25,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "k-Nearest-Neighbors: die Nachbarn entscheiden",
-  "description": "k-Nearest-Neighbors anschaulich: euklidischer Abstand, Mehrheitsentscheid, die Wahl von k und warum ein ungerades k Gleichstände vermeidet.",
+  "headline": "k-Nearest Neighbors (kNN): die Nachbarn entscheiden",
+  "description": "kNN anschaulich: k-nächste-Nachbarn mit euklidischem Abstand, Mehrheitsentscheid, durchgerechnetem Beispiel und der Wahl von k.",
   "inLanguage": "de-AT",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-15",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": "https://ml-visualizer.at/k-nearest-neighbors/",
   "image": "https://ml-visualizer.at/assets/k-nearest-neighbors.webp",
   "author": {
@@ -101,8 +101,8 @@
         <a href="/">ML Visualizer</a><span aria-hidden="true">/</span><span aria-current="page">k-Nearest-Neighbors</span>
       </nav>
       <header class="article-head">
-        <h1>k-Nearest-Neighbors: die Nachbarn entscheiden</h1>
-        <p class="lede">Dieses Verfahren trainiert nichts. Es merkt sich einfach alle Beispiele und fragt bei einem neuen Punkt, wer in seiner Nähe wohnt. Genau deshalb eignet es sich gut, um zu sehen, wie sehr eine einzige Zahl, das k, das Ergebnis bestimmt.</p>
+        <h1>k-Nearest Neighbors (kNN): die Nachbarn entscheiden</h1>
+        <p class="lede">Das k-Nearest-Neighbors-Verfahren, auf Deutsch k-nächste-Nachbarn, trainiert nichts. Es merkt sich einfach alle Beispiele und fragt bei einem neuen Punkt, wer in seiner Nähe wohnt. Genau deshalb eignet es sich gut, um zu sehen, wie sehr eine einzige Zahl, das k, das Ergebnis bestimmt.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://app.ml-visualizer.at/knn-visualize" rel="noopener">Live ausprobieren</a>
         </div>
@@ -127,6 +127,18 @@
 <li>Die Klasse mit den meisten Stimmen gewinnt.</li>
 </ol>
 <p>Die App startet mit zwei Punktwolken, eine um (0,3 | 0,3) und eine um (0,7 | 0,7), erzeugt mit festem Seed, damit jeder Aufruf dasselbe Bild zeigt. Die Voreinstellung ist <code>k = 3</code>, der Regler reicht von 1 bis 15.</p>
+
+<h3>Beispiel: drei nächste Nachbarn</h3>
+<p>Gesucht ist die Klasse des Punkts (0,55 | 0,50). Das sind seine nächsten Nachbarn unter den Startpunkten der App (Koordinaten gerundet, Abstände <code>d</code> mit den genauen Werten berechnet):</p>
+<table class="params">
+<thead><tr><th scope="col">#</th><th scope="col">Punkt</th><th scope="col">d</th><th scope="col">Klasse</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>(0,38&nbsp;|&nbsp;0,39)</td><td>0,205</td><td>A</td></tr>
+<tr><td>2</td><td>(0,74&nbsp;|&nbsp;0,60)</td><td>0,214</td><td>B</td></tr>
+<tr><td>3</td><td>(0,75&nbsp;|&nbsp;0,61)</td><td>0,227</td><td>B</td></tr>
+</tbody>
+</table>
+<p>Mit <code>k = 1</code> wird der Punkt Klasse A, mit <code>k = 3</code> steht es zwei zu eins für B. Die Daten sind gleich, nur <code>k</code> ist anders.</p>
 
 <h3>Warum k so wichtig ist</h3>
 <table class="params">

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1420">
-<title>Perceptron erklärt: Lernregel und Trenngerade am AND-Beispiel | ML Visualizer</title>
-<meta name="description" content="Das Perceptron an der AND-Wahrheitstabelle nachvollziehen: gewichtete Summe, Schwelle, Lernregel und warum die Trenngerade nach jedem Fehler wandert.">
+<title>Perceptron (Perzeptron) erklärt: Lernregel für AND | ML Visualizer</title>
+<meta name="description" content="Was ist ein Perzeptron? Lernregel, Trenngerade und ein durchgerechnetes AND-Beispiel: wie sich die Gewichte Epoche für Epoche ändern.">
 <meta name="author" content="Phillip Kofler">
 <link rel="canonical" href="https://ml-visualizer.at/perceptron/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ML Visualizer">
-<meta property="og:title" content="Perceptron erklärt: Lernregel und Trenngerade am AND-Beispiel">
-<meta property="og:description" content="Das Perceptron an der AND-Wahrheitstabelle nachvollziehen: gewichtete Summe, Schwelle, Lernregel und warum die Trenngerade nach jedem Fehler wandert.">
+<meta property="og:title" content="Perceptron (Perzeptron) erklärt: Lernregel für AND">
+<meta property="og:description" content="Was ist ein Perzeptron? Lernregel, Trenngerade und ein durchgerechnetes AND-Beispiel: wie sich die Gewichte Epoche für Epoche ändern.">
 <meta property="og:url" content="https://ml-visualizer.at/perceptron/">
 <meta property="og:image" content="https://ml-visualizer.at/assets/perceptron.webp">
 <meta property="og:locale" content="de_AT">
@@ -25,11 +25,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Perceptron: ein Neuron, das aus Fehlern lernt",
-  "description": "Das Perceptron an der AND-Wahrheitstabelle nachvollziehen: gewichtete Summe, Schwelle, Lernregel und warum die Trenngerade nach jedem Fehler wandert.",
+  "headline": "Perceptron (Perzeptron): ein Neuron, das aus Fehlern lernt",
+  "description": "Was ist ein Perzeptron? Lernregel, Trenngerade und ein durchgerechnetes AND-Beispiel: wie sich die Gewichte Epoche für Epoche ändern.",
   "inLanguage": "de-AT",
   "datePublished": "2026-11-15",
-  "dateModified": "2026-11-15",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": "https://ml-visualizer.at/perceptron/",
   "image": "https://ml-visualizer.at/assets/perceptron.webp",
   "author": {
@@ -101,7 +101,7 @@
         <a href="/">ML Visualizer</a><span aria-hidden="true">/</span><span aria-current="page">Perceptron</span>
       </nav>
       <header class="article-head">
-        <h1>Perceptron: ein Neuron, das aus Fehlern lernt</h1>
+        <h1>Perceptron (Perzeptron): ein Neuron, das aus Fehlern lernt</h1>
         <p class="lede">Das Perceptron ist das kleinste lernende Modell, das es gibt: zwei Eingänge, ein Ausgang, eine Regel zum Korrigieren. Wer verstanden hat, warum die Trenngerade nach einem Fehler wandert, hat das Grundprinzip hinter jedem neuronalen Netz gesehen.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://app.ml-visualizer.at/perceptron" rel="noopener">Live ausprobieren</a>
@@ -115,8 +115,9 @@
       </figure>
 
       <div class="prose">
-<h2>Die Idee</h2>
-<p>Ein Perceptron bildet aus den Eingängen eine gewichtete Summe, addiert einen Bias und vergleicht das Ergebnis mit null. Liegt es darüber oder genau darauf, gibt das Neuron 1 aus, sonst 0. Geometrisch ist das eine Gerade in der Eingabeebene: Punkte auf der einen Seite bekommen die Klasse 1, Punkte auf der anderen die Klasse 0.</p>
+<h2>Was ist ein Perzeptron?</h2>
+<p>Ein Perzeptron (englisch <em>Perceptron</em>) ist ein einzelnes künstliches Neuron, das Eingaben in zwei Klassen einteilt und seine Gewichte nur dann korrigiert, wenn es falsch liegt.</p>
+<p>Es bildet aus den Eingängen eine gewichtete Summe, addiert einen Bias und vergleicht das Ergebnis mit null. Liegt es darüber oder genau darauf, gibt das Neuron 1 aus, sonst 0. Geometrisch ist das eine Gerade in der Eingabeebene: Punkte auf der einen Seite bekommen die Klasse 1, Punkte auf der anderen die Klasse 0.</p>
 
 <h2>Die Rechnung</h2>
 <pre class="formula"><code>ŷ = 1, falls w₁·x₁ + w₂·x₂ + b ≥ 0, sonst 0
@@ -124,7 +125,7 @@ w ← w + η · (y − ŷ) · x
 b ← b + η · (y − ŷ)</code></pre>
 <p>Dabei ist <code>y</code> die richtige Antwort, <code>ŷ</code> die Vorhersage des Neurons und <code>η</code> die Lernrate. Die Lernregel ist bemerkenswert einfach: Stimmt die Vorhersage, ist <code>y − ŷ</code> gleich null und nichts ändert sich. Liegt das Neuron daneben, werden die Gewichte in Richtung des Eingabepunkts verschoben, bei einer falschen 0 hinein, bei einer falschen 1 davon weg.</p>
 
-<h3>Das Beispiel: AND</h3>
+<h3>Perceptron für AND: das Beispiel</h3>
 <table class="params">
 <thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">AND</th></tr></thead>
 <tbody>
@@ -135,6 +136,18 @@ b ← b + η · (y − ŷ)</code></pre>
 </tbody>
 </table>
 <p>Die Punkte lassen sich mit einer Geraden trennen: der Punkt (1, 1) auf der einen Seite, die anderen drei auf der anderen. Für solche <em>linear trennbaren</em> Daten garantiert der Konvergenzsatz des Perceptrons, dass die Lernregel nach endlich vielen Korrekturen eine passende Gerade findet.</p>
+<p>So läuft das mit den Voreinstellungen der App (Lernrate 0,3, Seed 42). Start: w₁ = 0,548, w₂ = −0,122, b = 0,717. Jede Zeile zeigt den Stand am Ende einer Epoche, also nach allen vier Zeilen der Tabelle. <code>w₁</code> bleibt am Epochenende immer bei 0,548:</p>
+<table class="params">
+<thead><tr><th scope="col"><abbr title="Epoche">Ep.</abbr></th><th scope="col">w₂</th><th scope="col">b</th><th scope="col">richtig</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>−0,122</td><td>0,117</td><td>2/4</td></tr>
+<tr><td>2</td><td>0,178</td><td>−0,183</td><td>3/4</td></tr>
+<tr><td>3</td><td>0,478</td><td>−0,183</td><td>2/4</td></tr>
+<tr><td>4</td><td>0,478</td><td>−0,483</td><td>3/4</td></tr>
+<tr><td>5</td><td>0,778</td><td>−0,483</td><td>2/4</td></tr>
+<tr><td>6</td><td>0,478</td><td>−0,783</td><td>4/4</td></tr>
+</tbody>
+</table>
 
 <h2>In der App ausprobieren</h2>
 <ul>
