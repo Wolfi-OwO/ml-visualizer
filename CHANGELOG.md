@@ -4,6 +4,10 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+- Fixed training animations jumping back to step 0 on a busy server
+- Added a content security policy to the landing pages
+- Used American spelling in the English texts and added missing commas in the French and Spanish ones
+
 ## v4.4.1 - 2026-12-26
 
 - Let the app open /de, /en, /fr, /es and /it addresses in that language, also with a page name

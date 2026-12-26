@@ -16,7 +16,7 @@ dd9e31d4	<span class="plate-title">f(x) = 0.5 x², start value 8. With a learnin
 b0035faa	The four modules
 fd20c751	Each one computes live. What the chart shows comes from the parameters you have just set, nothing is precomputed.
 c3ecefe1	<a href="/gradient-descent/">Gradient Descent</a>
-060bbb8d	Minimises f(x) = 0.5 x² along the gradient. Start value, learning rate and iterations are adjustable. With a small learning rate the point crawls towards the minimum and does not get there in 20 steps, with a large one it is there at once.
+060bbb8d	Minimizes f(x) = 0.5 x² along the gradient. Start value, learning rate and iterations are adjustable. With a small learning rate the point crawls towards the minimum and does not get there in 20 steps, with a large one it is there at once.
 33708e1d	<a href="/gradient-descent/">Read the explanation</a><a href="https://app.ml-visualizer.at/gradient-descent" rel="noopener">Try it in the app</a>
 d6d2f438	<a href="/perceptron/">Perceptron</a>
 0826efd9	One neuron, two inputs, trained on the AND truth table. The learning rule corrects weights and bias whenever the neuron is wrong, and the diagram of the neuron shows the new weights after every update.
@@ -33,7 +33,7 @@ dc51daeb	The algorithms are written directly in NumPy, without an ML framework. 
 441dfa85	The complete perceptron learning rule, from <code>src/views/perceptron.py</code>.
 d44cb286	A project by
 c1b6fb8f	Phillip Kofler,
-620a1f73	Interactive visualisation of gradient descent, the perceptron, k-nearest neighbors and a 2-2-1 feedforward network.
+620a1f73	Interactive visualization of gradient descent, the perceptron, k-nearest neighbors and a 2-2-1 feedforward network.
 9da410e8	Gradient descent explained: the learning rate | ML Visualizer
 3c53db67	What the learning rate does in gradient descent, worked through on f(x) = 0.5 x²: converging, oscillating, diverging.
 de2814d0	Gradient descent explained: the learning rate
@@ -54,7 +54,7 @@ c7db1a03	x_new = x − η · f′(x)
 a6aa0549	What is the learning rate?
 f806d670	The learning rate <code>η</code>, also called step size, sets how far one step goes against the gradient. The method does not learn it: you choose it before training, it is a hyperparameter.
 218703b0	Factor 1 − η
-1f671340	Behaviour on this function
+1f671340	Behavior on this function
 22da7f3a	between 0 and 1
 7dfa4da7	approaches from one side, the smaller η the slower
 ad9f070c	lands exactly on the minimum after one step

@@ -11,6 +11,6 @@ iterations do not get far; the closer $\eta$ is to 1, the more directly it arriv
 slider goes up to 0.95, so the method always converges here. Overshooting would only start
 at $\eta > 1$, and divergence, flying further away with every step, only at $\eta > 2$.
 
-In the chart the grey curve is the function itself, the teal points are the steps already
+In the chart the gray curve is the function itself, the teal points are the steps already
 taken and the orange point is where it is now. The dashed line is the tangent, the slope
 the next step follows. The minimum is at $x = 0$.

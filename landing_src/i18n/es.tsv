@@ -126,7 +126,7 @@ abbf8896	Efecto
 7dd20281	muy pequeño (1)
 47aaf438	sigue cada valor atípico, la frontera se vuelve dentada
 d34fe8d5	medio
-84412aa2	suaviza los atípicos pero conserva la estructura local
+84412aa2	suaviza los atípicos, pero conserva la estructura local
 8fed1d50	muy grande
 42ad54a6	promedia tanto que al final la clase más numerosa gana casi en todas partes
 41c382c5	Coloca tus propios puntos, por ejemplo un atípico de una clase en medio de la otra nube, y compara cómo lo tratan <code>k = 1</code> y <code>k = 5</code>.
