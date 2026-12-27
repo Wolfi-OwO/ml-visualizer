@@ -69,7 +69,15 @@
       '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     dark: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   };
-  var LABELS = { system: "System", light: "Hell", dark: "Dunkel" };
+  // system, light, dark, menu, colour scheme
+  var WORDS = {
+    de: ["System", "Hell", "Dunkel", "Menü", "Farbschema"],
+    en: ["System", "Light", "Dark", "Menu", "Color scheme"],
+    fr: ["Système", "Clair", "Sombre", "Menu", "Thème"],
+    es: ["Sistema", "Claro", "Oscuro", "Menú", "Tema"],
+    it: ["Sistema", "Chiaro", "Scuro", "Menu", "Tema"],
+  }[document.documentElement.lang];
+  var LABELS = { system: WORDS[0], light: WORDS[1], dark: WORDS[2] };
 
   // Where the links do not fit beside the brand they fold behind one button, so
   // the bar stays a single row. Without script they simply wrap, still usable.
@@ -78,7 +86,7 @@
     var toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "menu-toggle";
-    toggle.setAttribute("aria-label", "Menü");
+    toggle.setAttribute("aria-label", WORDS[3]);
     toggle.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
@@ -127,7 +135,7 @@
     var group = document.createElement("div");
     group.className = "theme-switch";
     group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Farbschema");
+    group.setAttribute("aria-label", WORDS[4]);
 
     var buttons = {};
     ["system", "light", "dark"].forEach(function (mode) {

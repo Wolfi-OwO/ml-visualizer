@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from utils import viewport
+from utils.i18n import explanation, t
 from utils.neural_network import (
     create_network_params,
     evaluate_and_truth_table,
@@ -26,11 +27,8 @@ DEFAULT_TRAINING_CONFIG = {
     "seed": 1,
 }
 
-st.title("Neuronales Netz – Binäres AND")
-st.caption(
-    "Ein 2-2-1-Netz lernt die AND-Funktion. Trainieren, frühere Snapshots laden "
-    "oder einzelne Gewichte von Hand setzen."
-)
+st.title(t("network_title"))
+st.caption(t("network_intro"))
 
 
 def store_params(params) -> None:
@@ -70,39 +68,39 @@ if "nn_training_config" not in st.session_state:
 view_col, control_col = st.columns([3, 1], gap="large")
 
 with control_col, st.container(border=True, key="controls"):
-    st.subheader("Eingaben", anchor=False)
-    st.caption("Gelernt wird AND: Der Ausgang ist nur dann 1, wenn beide Eingänge 1 sind.")
-    input1 = st.slider("Input 1", 0, 1, 0, step=1)
-    input2 = st.slider("Input 2", 0, 1, 0, step=1)
-    sim_step = st.slider("Signalfluss", 0, 4, st.session_state.nn_sim_step)
+    st.subheader(t("inputs"), anchor=False)
+    st.caption(t("and_rule"))
+    input1 = st.slider(t("input_n", n=1), 0, 1, 0, step=1)
+    input2 = st.slider(t("input_n", n=2), 0, 1, 0, step=1)
+    sim_step = st.slider(t("signal_flow"), 0, 4, st.session_state.nn_sim_step)
     st.session_state.nn_sim_step = sim_step
 
-    st.subheader("Training", anchor=False)
+    st.subheader(t("training"), anchor=False)
     with st.form("nn_training_controls", border=False):
         learning_rate = st.slider(
-            "Lernrate",
+            t("learning_rate"),
             0.05,
             1.0,
             float(st.session_state.nn_training_config["learning_rate"]),
             0.05,
         )
         epochs = st.slider(
-            "Epochen",
+            t("epochs"),
             50,
             600,
             int(st.session_state.nn_training_config["epochs"]),
             25,
         )
         seed = st.number_input(
-            "Seed",
+            t("seed"),
             min_value=0,
             max_value=9999,
             value=int(st.session_state.nn_training_config["seed"]),
             step=1,
         )
-        train_button = st.form_submit_button("Netz trainieren", type="primary", width="stretch")
-        reset_button = st.form_submit_button("Neu initialisieren", width="stretch")
-    st.caption("Das Training startet immer mit den aktuellen Gewichten.")
+        train_button = st.form_submit_button(t("train_network"), type="primary", width="stretch")
+        reset_button = st.form_submit_button(t("reinitialise"), width="stretch")
+    st.caption(t("from_current"))
 
     if train_button or reset_button:
         st.session_state.nn_training_config = {
@@ -130,16 +128,14 @@ with control_col, st.container(border=True, key="controls"):
     max_snapshot = len(history) - 1
     snapshot_default = min(st.session_state.nn_snapshot_index, max_snapshot)
     if max_snapshot > 0:
-        snapshot_index = st.slider("Trainings-Snapshot", 0, max_snapshot, snapshot_default)
+        snapshot_index = st.slider(t("snapshot_slider"), 0, max_snapshot, snapshot_default)
     else:
         snapshot_index = 0
-        st.caption(
-            "Noch kein Trainingsverlauf vorhanden. Trainiere das Netz, um Snapshots zu sehen."
-        )
+        st.caption(t("no_snapshots"))
     st.session_state.nn_snapshot_index = snapshot_index
 
     manual_mode = st.checkbox(
-        "Gewichte manuell anpassen",
+        t("manual_weights"),
         value=st.session_state.nn_manual_mode,
     )
     st.session_state.nn_manual_mode = manual_mode
@@ -151,18 +147,18 @@ with control_col, st.container(border=True, key="controls"):
     params = load_params()
 
     if manual_mode:
-        st.subheader("Gewichte", anchor=False)
+        st.subheader(t("weights"), anchor=False)
         with st.form("nn_manual_weights", border=False):
             weight_h1_i1 = st.slider("W1->H1", -4.0, 4.0, float(params.weights_hidden[0, 0]), 0.1)
             weight_h1_i2 = st.slider("W2->H1", -4.0, 4.0, float(params.weights_hidden[0, 1]), 0.1)
             weight_h2_i1 = st.slider("W1->H2", -4.0, 4.0, float(params.weights_hidden[1, 0]), 0.1)
             weight_h2_i2 = st.slider("W2->H2", -4.0, 4.0, float(params.weights_hidden[1, 1]), 0.1)
-            bias_h1 = st.slider("Bias H1", -3.0, 3.0, float(params.bias_hidden[0]), 0.1)
-            bias_h2 = st.slider("Bias H2", -3.0, 3.0, float(params.bias_hidden[1]), 0.1)
+            bias_h1 = st.slider(f"{t('bias')} H1", -3.0, 3.0, float(params.bias_hidden[0]), 0.1)
+            bias_h2 = st.slider(f"{t('bias')} H2", -3.0, 3.0, float(params.bias_hidden[1]), 0.1)
             weight_out_h1 = st.slider("H1->Out", -4.0, 4.0, float(params.weights_output[0]), 0.1)
             weight_out_h2 = st.slider("H2->Out", -4.0, 4.0, float(params.weights_output[1]), 0.1)
-            bias_out = st.slider("Bias Out", -3.0, 3.0, float(params.bias_output), 0.1)
-            apply_manual_weights = st.form_submit_button("Gewichte anwenden", width="stretch")
+            bias_out = st.slider(f"{t('bias')} Out", -3.0, 3.0, float(params.bias_output), 0.1)
+            apply_manual_weights = st.form_submit_button(t("apply"), width="stretch")
 
         if apply_manual_weights:
             params.weights_hidden[0, 0] = weight_h1_i1
@@ -328,20 +324,20 @@ def build_network_figure() -> go.Figure:
         )
     )
 
-    fig.add_annotation(x=0.0, y=1.05, text="Input", showarrow=False, font={"size": 13})
-    fig.add_annotation(x=1.0, y=1.05, text="Hidden", showarrow=False, font={"size": 13})
-    fig.add_annotation(x=2.0, y=1.05, text="Output", showarrow=False, font={"size": 13})
+    fig.add_annotation(x=0.0, y=1.05, text=t("layer_input"), showarrow=False, font={"size": 13})
+    fig.add_annotation(x=1.0, y=1.05, text=t("layer_hidden"), showarrow=False, font={"size": 13})
+    fig.add_annotation(x=2.0, y=1.05, text=t("layer_output"), showarrow=False, font={"size": 13})
     fig.add_annotation(
         x=1.0,
         y=-0.06,
-        text=f"Bias H: {params.bias_hidden[0]:.2f}, {params.bias_hidden[1]:.2f}",
+        text=f"{t('bias')} H: {params.bias_hidden[0]:.2f}, {params.bias_hidden[1]:.2f}",
         showarrow=False,
         font={"size": 12},
     )
     fig.add_annotation(
         x=2.0,
         y=-0.06,
-        text=f"Bias Out: {params.bias_output:.2f}",
+        text=f"{t('bias')} Out: {params.bias_output:.2f}",
         showarrow=False,
         font={"size": 12},
     )
@@ -388,7 +384,7 @@ def build_training_figure(history_rows: list[dict[str, object]]) -> go.Figure:
             x=history_df["epoch"],
             y=history_df["loss"],
             mode="lines",
-            name="Loss",
+            name=t("loss"),
             line={"color": SIGNAL, "width": 3},
         )
     )
@@ -397,7 +393,7 @@ def build_training_figure(history_rows: list[dict[str, object]]) -> go.Figure:
             x=history_df["epoch"],
             y=history_df["accuracy"],
             mode="lines",
-            name="Accuracy",
+            name=t("accuracy"),
             line={"color": CONTRAST, "width": 3},
             yaxis="y2",
         )
@@ -416,10 +412,10 @@ def build_training_figure(history_rows: list[dict[str, object]]) -> go.Figure:
         plot_bgcolor="rgba(0,0,0,0)",
         font={"color": INK},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0.0},
-        xaxis={"title": "Epoche", "gridcolor": RULE, "fixedrange": True},
-        yaxis={"title": "Loss", "gridcolor": RULE, "fixedrange": True},
+        xaxis={"title": t("epoch"), "gridcolor": RULE, "fixedrange": True},
+        yaxis={"title": t("loss"), "gridcolor": RULE, "fixedrange": True},
         yaxis2={
-            "title": "Accuracy",
+            "title": t("accuracy"),
             "overlaying": "y",
             "side": "right",
             "range": [0, 1.05],
@@ -430,59 +426,56 @@ def build_training_figure(history_rows: list[dict[str, object]]) -> go.Figure:
 
 
 step_texts = {
-    0: "Inputs setzen",
-    1: "Input → Hidden: Gewichte und Beiträge",
-    2: "Hidden Layer aktiviert sich",
-    3: "Hidden → Output: Beiträge werden aufsummiert",
-    4: "Output und finale Vorhersage",
+    0: t("set_inputs"),
+    1: t("flow_weights"),
+    2: t("flow_hidden"),
+    3: t("flow_sum"),
+    4: t("flow_output"),
 }
 
 current_snapshot_label = (
-    f"Epoche {history[snapshot_index]['epoch']}"
+    t("epoch_n", n=history[snapshot_index]["epoch"])
     if st.session_state.nn_loaded_snapshot >= 0
-    else "Manuelle Gewichte"
+    else t("manual")
 )
 
 with view_col:
-    st.subheader("Das Netz", anchor=False)
+    st.subheader(t("the_network"), anchor=False)
     st.plotly_chart(
         viewport.plotly(build_network_figure()), width="stretch", config={"displayModeBar": False}
     )
     st.info(step_texts[sim_step])
-    st.caption(
-        "Türkise Kanten sind positive Gewichte, rote negative, und je dicker die Kante, "
-        "desto größer der Betrag. Die Farbe eines Knotens zeigt, wie stark er feuert."
-    )
+    st.caption(t("network_legend"))
 
-    st.subheader("Aktueller Durchlauf", anchor=False)
-    st.write(f"**Snapshot:** {current_snapshot_label}")
+    st.subheader(t("current_run"), anchor=False)
+    st.write(f"**{t('snapshot_slider')}:** {current_snapshot_label}")
     with st.container(horizontal=True, key="metrics"):
-        st.metric("Vorhergesagt", predicted_output, border=True)
-        st.metric("Erwartet", expected_output, border=True)
-        st.metric("Loss", f"{truth_table['loss']:.4f}", border=True)
-        st.metric("Accuracy", f"{truth_table['accuracy'] * 100:.0f}%", border=True)
+        st.metric(t("predicted"), predicted_output, border=True)
+        st.metric(t("expected"), expected_output, border=True)
+        st.metric(t("loss"), f"{truth_table['loss']:.4f}", border=True)
+        st.metric(t("accuracy"), f"{truth_table['accuracy'] * 100:.0f}%", border=True)
 
     # Tabs keep the page short enough that the settings stay reachable on phones.
-    layer_tab, curve_tab = st.tabs(["Schichten", "Trainingsverlauf"])
+    layer_tab, curve_tab = st.tabs([t("layers"), t("training_history")])
     with layer_tab:
         hidden_df = pd.DataFrame(
             {
-                "Neuron": ["H1", "H2"],
+                t("neuron"): ["H1", "H2"],
                 "z": hidden_raw.round(4),
-                "Aktivierung": hidden_activation.round(4),
+                t("activation"): hidden_activation.round(4),
             }
         )
-        st.write("**Hidden Layer**")
+        st.write(f"**{t('hidden_layer')}**")
         st.table(hidden_df)
 
-        st.write("**Output Layer**")
+        st.write(f"**{t('output_layer')}**")
         st.latex(
             rf"\begin{{aligned}} z_{{out}} = {params.weights_output[0]:.2f} &\cdot {hidden_activation[0]:.3f} \\ "
             rf"{params.weights_output[1]:+.2f} &\cdot {hidden_activation[1]:.3f} \\ "
             rf"{params.bias_output:+.2f} & \end{{aligned}}"
         )
         st.latex(rf"\sigma(z_{{out}}) = {output_activation:.4f}")
-        st.write(f"AND({input1}, {input2}) = {expected_output} | Modell = {predicted_output}")
+        st.write(f"AND({input1}, {input2}) = {expected_output} | {t('model')} = {predicted_output}")
     with curve_tab:
         if len(history) > 1:
             st.plotly_chart(
@@ -491,25 +484,25 @@ with view_col:
                 config={"displayModeBar": False},
             )
         else:
-            st.caption("Noch kein Verlauf. Trainiere das Netz, um Loss und Accuracy zu sehen.")
+            st.caption(t("no_curve"))
 
 # Short headings so all five columns fit a 320px phone.
 TRUTH_HEADINGS = {
     "Input 1": "x₁",
     "Input 2": "x₂",
     "Probability": "p",
-    "Prediction": "Netz",
-    "Expected": "Soll",
+    "Prediction": t("network_short"),
+    "Expected": t("expected_short"),
 }
 
 st.divider()
-st.subheader("Wahrheitstabelle", anchor=False)
+st.subheader(t("truth_table"), anchor=False)
 truth_col, expected_col = st.columns(2, gap="large")
 with truth_col:
-    st.write("**Was das Netz ausgibt**")
+    st.write(f"**{t('network_says')}**")
     st.table(pd.DataFrame(truth_table["rows"]).rename(columns=TRUTH_HEADINGS))
 with expected_col:
-    st.write("**Was herauskommen sollte**")
+    st.write(f"**{t('should_be')}**")
     expected_rows = [
         {"Input 1": 0, "Input 2": 0, "Expected": 0},
         {"Input 1": 0, "Input 2": 1, "Expected": 0},
@@ -518,27 +511,5 @@ with expected_col:
     ]
     st.table(pd.DataFrame(expected_rows).rename(columns=TRUTH_HEADINGS))
 
-with st.expander("Wie das Training funktioniert", expanded=False):
-    st.markdown(
-        """
-Das Netz hat zwei Eingänge, zwei versteckte Neuronen und einen Ausgang, alle mit
-Sigmoid-Aktivierung. Trainiert wird auf der kompletten AND-Wahrheitstabelle, also
-auf ganzen vier Beispielen; ein Datensatz, der in eine Zeile passt.
-
-Ein Durchgang läuft immer gleich: Die vier Beispiele werden vorwärts durchs Netz
-geschickt, Binary Cross Entropy misst, wie weit die Ausgaben danebenliegen, und
-Backpropagation schiebt jedes Gewicht ein Stück in die Richtung, die den Fehler
-verkleinert. Das Ganze mal Epochen, und die Fehlerkurve fällt.
-
-Interessant ist, dass die Accuracy dabei viel früher auf 100 % springt als der Loss
-gegen null geht. Sobald alle vier Ausgaben auf der richtigen Seite von 0,5 liegen,
-ist die Wahrheitstabelle korrekt – ob das Netz dabei 0,51 oder 0,99 ausgibt, merkt
-nur noch der Loss. Genau deshalb trainiert man weiter, obwohl scheinbar schon alles
-stimmt.
-
-Ein Snapshot wird pro Epoche mitgeschrieben, du kannst also im Verlauf zurückspringen,
-und der Signalfluss-Regler blendet einzeln ein, was gerade wohin fließt. Wer sehen will,
-was das Training eigentlich gefunden hat, setzt die Gewichte im manuellen Modus selbst
-und vergleicht.
-        """
-    )
+with st.expander(t("explain_training"), expanded=False):
+    st.markdown(explanation("network"))

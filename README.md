@@ -75,10 +75,10 @@ A Streamlit app where every plot is live: drag a slider and the gradient descent
 ## Getting started
 
 ```bash
-python3 -m venv .venv
+uv venv --python 3.13 --seed .venv   # same Python as the Docker image
 source .venv/bin/activate
 pip install -r requirements.txt
-streamlit run src/app.py
+streamlit run src/server.py
 ```
 
 Visit <http://localhost:8501>.
@@ -102,13 +102,15 @@ pytest src/tests/ -v --cov=src
 .
 ├── src/                          # Application source
 │   ├── app.py                    # Entry point — registers the pages, renders the footer
+│   ├── server.py                 # Start file — sends /de/... addresses to the right page and language
 │   ├── views/                    # One file per algorithm (homepage, gradient-descent, perceptron, knn-visualize, neuronal-net)
 │   ├── utils/                    # Config, versioning, theme colors, neural-network math
 │   ├── styles/                   # Page CSS
 │   └── tests/                    # pytest suite (pages, algorithms, utils, integration)
 ├── docker/                       # Per-environment Compose files and the dev Dockerfile
 ├── infrastructure/vps/            # VPS side of the deploy: compose file, deploy.sh, Caddy block, preview config
-├── landing/                       # Static marketing page served separately from the Streamlit app
+├── landing/                       # Assets and scripts of the static marketing page
+├── landing_src/                   # Page templates and translations; build.py renders every language
 ├── organizational/                # Project-management notes (test plans, GitLab API scratch requests)
 ├── Dockerfile                     # Production image
 ├── .gitlab-ci.yml                 # Pipeline: validate → lint → test → security → build → deploy → release
@@ -122,3 +124,10 @@ pytest src/tests/ -v --cov=src
 ## License
 
 MIT, see [LICENSE](./LICENSE).
+
+## Languages
+
+The app and the landing page come in English, German, French, Spanish and Italian.
+
+- App: the menu in the top bar, or `?lang=de` in the address. Strings are in `src/utils/i18n.py`, long explanations in `src/utils/explanations/`.
+- Landing page: English at `/`, the others under `/de/`, `/fr/`, `/es/`, `/it/`. Edit the German text in `landing_src/pages/` and the matching lines in `landing_src/i18n/*.tsv`, then run `python3 landing_src/build.py public`. The build stops when a translation is missing.

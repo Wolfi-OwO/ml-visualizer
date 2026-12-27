@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from utils import playback, viewport
+from utils.i18n import explanation, t
 from utils.theme import palette
 
 COLORS = palette()
@@ -18,10 +19,8 @@ DEFAULT_CONFIG = {
     "animate": True,
 }
 
-st.title("Perceptron")
-st.caption(
-    "Ein einzelnes Neuron: zwei Eingänge, ein Ausgang – trainiert auf die AND-Wahrheitstabelle."
-)
+st.title(t("nav_perceptron"))
+st.caption(t("perceptron_intro"))
 
 X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
 y = np.array([0, 0, 0, 1], dtype=int)
@@ -184,7 +183,7 @@ def build_training_figure(history: list[dict[str, object]], current: int) -> go.
             x=df["step"],
             y=df["accuracy"],
             mode="lines",
-            name="Accuracy",
+            name=t("accuracy"),
             line={"color": CONTRAST, "width": 3},
         )
     )
@@ -196,8 +195,8 @@ def build_training_figure(history: list[dict[str, object]], current: int) -> go.
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font={"color": INK},
-        yaxis={"title": "Accuracy", "range": [0, 1.05], "gridcolor": RULE, "fixedrange": True},
-        xaxis={"title": "Schritt", "gridcolor": RULE, "fixedrange": True},
+        yaxis={"title": t("accuracy"), "range": [0, 1.05], "gridcolor": RULE, "fixedrange": True},
+        xaxis={"title": t("step"), "gridcolor": RULE, "fixedrange": True},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0.0},
     )
     return fig
@@ -213,37 +212,37 @@ if "perceptron_step_widget" not in st.session_state:
 view_col, control_col = st.columns([3, 1], gap="large")
 
 step_texts = {
-    0: "Inputs setzen",
-    1: "Gewichte anwenden: z = w·x + b",
-    2: "Schwellwert: ŷ = 1 falls z ≥ 0",
+    0: t("set_inputs"),
+    1: t("apply_weights"),
+    2: t("threshold"),
 }
 
 with control_col, st.container(border=True, key="controls"):
-    st.subheader("Inputs", anchor=False)
-    input1 = st.slider("Input 1", 0, 1, 0, step=1)
-    input2 = st.slider("Input 2", 0, 1, 0, step=1)
-    sim_step = st.slider("Signalfluss", 0, 2, 0)
+    st.subheader(t("inputs"), anchor=False)
+    input1 = st.slider(t("input_n", n=1), 0, 1, 0, step=1)
+    input2 = st.slider(t("input_n", n=2), 0, 1, 0, step=1)
+    sim_step = st.slider(t("signal_flow"), 0, 2, 0)
 
-    st.subheader("Training", anchor=False)
+    st.subheader(t("training"), anchor=False)
     with st.form("perceptron_controls", border=False):
         lr_input = st.slider(
-            "Lernrate η", 0.01, 1.0, float(st.session_state.perceptron_config["lr"]), 0.01
+            t("learning_rate_eta"), 0.01, 1.0, float(st.session_state.perceptron_config["lr"]), 0.01
         )
         epochs_input = st.slider(
-            "Epochen", 1, 20, int(st.session_state.perceptron_config["epochs"])
+            t("epochs"), 1, 20, int(st.session_state.perceptron_config["epochs"])
         )
         seed_input = st.number_input(
-            "Seed",
+            t("seed"),
             min_value=0,
             max_value=9999,
             value=int(st.session_state.perceptron_config["seed"]),
             step=1,
         )
         animate_input = st.checkbox(
-            "Training animieren",
+            t("animate_training"),
             value=bool(st.session_state.perceptron_config["animate"]),
         )
-        start = st.form_submit_button("Training starten", type="primary", width="stretch")
+        start = st.form_submit_button(t("start_training"), type="primary", width="stretch")
 
 if start:
     st.session_state.perceptron_config = {
@@ -270,6 +269,10 @@ st.session_state.perceptron_current_step = min(
 
 
 def on_scrub():
+    # The slider about to be replaced by the progress bar can still send its old
+    # value when a frame takes longer than the timer; that is not the user dragging.
+    if playback.is_running("perceptron"):
+        return
     st.session_state.perceptron_current_step = st.session_state.perceptron_step_widget
     playback.stop("perceptron")
 
@@ -289,7 +292,7 @@ def view():
     inputs = np.array([input1, input2], dtype=float)
     z = float(np.dot(inputs, weights) + bias)
 
-    st.subheader("Das Neuron", anchor=False)
+    st.subheader(t("the_neuron"), anchor=False)
     st.plotly_chart(
         viewport.plotly(build_perceptron_figure(weights, bias, inputs, sim_step)),
         width="stretch",
@@ -300,27 +303,27 @@ def view():
     # A slider cannot run alongside the playback: it keeps sending its old value
     # back, so a progress bar takes its place until the run ends.
     if playback.is_running("perceptron"):
-        st.progress(current / max_step, text=f"Trainingsschritt {current} / {max_step}")
+        st.progress(current / max_step, text=t("training_step_of", step=current, total=max_step))
     else:
         st.session_state.perceptron_step_widget = current
-        st.slider("Trainingsschritt", 0, max_step, key="perceptron_step_widget", on_change=on_scrub)
-    if playback.is_running("perceptron") and st.button("Animation stoppen", icon=":material/stop:"):
+        st.slider(t("training_step"), 0, max_step, key="perceptron_step_widget", on_change=on_scrub)
+    if playback.is_running("perceptron") and st.button(t("stop_animation"), icon=":material/stop:"):
         playback.stop("perceptron")
         st.rerun()
 
     with st.container(horizontal=True, key="metrics"):
-        st.metric("Schritt", int(snapshot["step"]), border=True)
-        st.metric("Epoche", int(snapshot["epoch"]), border=True)
+        st.metric(t("step"), int(snapshot["step"]), border=True)
+        st.metric(t("epoch"), int(snapshot["epoch"]), border=True)
         st.metric("w₁", f"{weights[0]:+.3f}", border=True)
         st.metric("w₂", f"{weights[1]:+.3f}", border=True)
-        st.metric("Bias", f"{bias:+.3f}", border=True)
-        st.metric("Accuracy", f"{float(snapshot['accuracy']) * 100:.0f}%", border=True)
-        st.metric("Erwartet (AND)", int(input1 & input2), border=True)
-        st.metric("Vorhergesagt", int(z >= 0), border=True)
+        st.metric(t("bias"), f"{bias:+.3f}", border=True)
+        st.metric(t("accuracy"), f"{float(snapshot['accuracy']) * 100:.0f}%", border=True)
+        st.metric(t("expected_and"), int(input1 & input2), border=True)
+        st.metric(t("predicted"), int(z >= 0), border=True)
     st.write(f"`z = {z:+.3f}`")
 
     # Tabs keep the page short enough that the settings stay reachable on phones.
-    curve_tab, table_tab = st.tabs(["Trainingsverlauf", "Wahrheitstabelle"])
+    curve_tab, table_tab = st.tabs([t("training_history"), t("truth_table")])
     with curve_tab:
         st.plotly_chart(
             viewport.plotly(build_training_figure(history, current)),
@@ -331,10 +334,10 @@ def view():
         st.table(
             pd.DataFrame(
                 {
-                    "Input 1": X[:, 0].astype(int),
-                    "Input 2": X[:, 1].astype(int),
-                    "Expected": y,
-                    "Predicted": np.asarray(snapshot["predictions"], dtype=int),
+                    t("input_n", n=1): X[:, 0].astype(int),
+                    t("input_n", n=2): X[:, 1].astype(int),
+                    t("expected"): y,
+                    t("predicted"): np.asarray(snapshot["predictions"], dtype=int),
                 }
             )
         )
@@ -343,37 +346,5 @@ def view():
 with view_col:
     playback.render(view, "perceptron", 0.25)
 
-with st.expander("Erklärung", expanded=False):
-    st.markdown(
-        r"""
-Ein Perceptron ist ein einzelnes Neuron, ohne Hidden Layer, ohne alles. Es gewichtet
-seine Eingänge, addiert einen Bias dazu und schaut nur noch nach, ob das Ergebnis
-über null liegt:
-
-$$
-z = w_1 x_1 + w_2 x_2 + b
-$$
-
-$$
-\hat{y} = \begin{cases}1 & \text{wenn } z \ge 0\\0 & \text{sonst}\end{cases}
-$$
-
-Gelernt wird stur nach Fehler. Das Neuron rät ein Beispiel, vergleicht mit der
-richtigen Antwort und rechnet die Differenz aus. Stimmt die Vorhersage, bleibt alles,
-wie es ist. Liegt sie daneben, wandern die Gewichte um einen Lernraten-Anteil in die
-Richtung, die den Fehler kleiner gemacht hätte:
-
-$$
-w \leftarrow w + \eta \cdot (y - \hat{y}) \cdot x
-$$
-
-$$
-b \leftarrow b + \eta \cdot (y - \hat{y})
-$$
-
-Geometrisch ist $z = 0$ eine Gerade, und jedes Update kippt oder verschiebt sie.
-Bei AND lässt sich eine Gerade finden, die die einzige Eins von den drei Nullen
-trennt, deshalb funktioniert das hier. Bei XOR gäbe es keine solche Gerade, und
-das Perceptron würde ewig weiterruckeln, ohne je fertig zu werden.
-        """
-    )
+with st.expander(t("explanation"), expanded=False):
+    st.markdown(explanation("perceptron"))

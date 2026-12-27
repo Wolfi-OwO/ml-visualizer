@@ -147,6 +147,7 @@ syntax-check:
     - |
       echo "✓ Running Python syntax checks..."
       python -m py_compile ./src/app.py
+      python -m py_compile ./src/server.py
       for file in ./src/views/*.py; do
         python -m py_compile "$file"
       done
@@ -410,12 +411,11 @@ deploy-production:
 
 pages:
   stage: pages
-  image: alpine:latest
+  image: python:3.13-alpine
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   script:
-    - mkdir -p public
-    - cp -r landing/. public/
+    - python3 landing_src/build.py public
   artifacts:
     paths:
       - public

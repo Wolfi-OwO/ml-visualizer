@@ -1,0 +1,160 @@
+0e46d330	ML Visualizer: perceptron, gradient descent and kNN, interactive
+36928bef	Gradient descent, perceptron, k-nearest neighbors and a 2-2-1 network in the browser: set the hyperparameters and follow training step by step.
+631c7f98	Skip to content
+1970d9e8	Main navigation
+b8ff0289	Modules
+3ffabf40	How it works
+50686cf5	Open app
+72673208	What a model actually does while it learns.
+4ed7afe6	Four classic methods you can follow in the browser: you set the hyperparameters and see every training step, not just the final number.
+2ce21519	Source code on GitLab
+970f3c2a	Gradient descent on the function f(x) = 0.5 x²: the iterations approach the minimum at x = 0 step by step.
+b2eaf9fd	Play
+cc71ba9d	Step
+dc3061e1	Learning rate η
+dd9e31d4	<span class="plate-title">f(x) = 0.5 x², start value 8. With a learning rate above 1 the point shoots past the minimum.</span> <span class="plate-readout"><span id="hero-caption-x">x = 8.000</span> <span id="hero-caption-step">Step 0/20</span></span>
+b0035faa	The four modules
+fd20c751	Each one computes live. What the chart shows comes from the parameters you have just set, nothing is precomputed.
+c3ecefe1	<a href="/gradient-descent/">Gradient Descent</a>
+060bbb8d	Minimizes f(x) = 0.5 x² along the gradient. Start value, learning rate and iterations are adjustable. With a small learning rate the point crawls towards the minimum and does not get there in 20 steps, with a large one it is there at once.
+33708e1d	<a href="/gradient-descent/">Read the explanation</a><a href="https://app.ml-visualizer.at/gradient-descent" rel="noopener">Try it in the app</a>
+d6d2f438	<a href="/perceptron/">Perceptron</a>
+0826efd9	One neuron, two inputs, trained on the AND truth table. The learning rule corrects weights and bias whenever the neuron is wrong, and the diagram of the neuron shows the new weights after every update.
+b4efeb50	<a href="/perceptron/">Explanation</a><a href="https://app.ml-visualizer.at/perceptron" rel="noopener">App</a>
+9e515cf6	<a href="/k-nearest-neighbors/">k-Nearest Neighbors (kNN)</a>
+f68d21fc	Classification by the k nearest neighbors using Euclidean distance. You place the points of both classes yourself, as well as the ones to be classified. In the animation the neighbors appear one by one.
+e6a1573c	<a href="/k-nearest-neighbors/">Explanation</a><a href="https://app.ml-visualizer.at/knn-visualize" rel="noopener">App</a>
+eec5ae58	<a href="/neuronales-netz/">Feedforward network (2-2-1)</a>
+fd7d2a6c	A network with one hidden layer learns AND by backpropagation. Weights can be set by hand, every training state is kept as a snapshot, and the loss curve and truth table come with it.
+bc3b7e80	<a href="/neuronales-netz/">Explanation</a><a href="https://app.ml-visualizer.at/neuronal-net" rel="noopener">App</a>
+c470438e	How it is built
+dc51daeb	The algorithms are written directly in NumPy, without an ML framework. Gradient computation, learning rule and backpropagation are there as readable code instead of behind a <code>fit()</code> call. That is the point if you want to understand them. The charts come from Altair and Plotly, the interface from Streamlit, the deployment from a GitLab pipeline.
+4cabe80b	ML Visualizer started as material for computer science classes and is continued under <a href="https://www.woofi-developments.at" rel="noopener">woofi-developments</a>. If you spot a mistake or miss a module, an email or an issue in the repository is enough.
+441dfa85	The complete perceptron learning rule, from <code>src/views/perceptron.py</code>.
+d44cb286	A project by
+c1b6fb8f	Phillip Kofler,
+620a1f73	Interactive visualization of gradient descent, the perceptron, k-nearest neighbors and a 2-2-1 feedforward network.
+9da410e8	Gradient descent explained: the learning rate | ML Visualizer
+3c53db67	What the learning rate does in gradient descent, worked through on f(x) = 0.5 x²: converging, oscillating, diverging.
+de2814d0	Gradient descent explained: the learning rate
+7ac0caed	k-Nearest Neighbors
+67c5764d	Feedforward network
+3da7fce7	Breadcrumb
+8fe15418	Gradient descent: step by step to the minimum
+116b2473	Almost all training in machine learning comes down to the same movement, gradient descent: a little way downhill, then look again where downhill is. Here you see that movement on the simplest function, where you can still do the arithmetic in your head.
+f74fb60e	Try it live
+4a7cc9ee	Screenshot of the gradient descent module: the parabola f(x) = 0.5 x² with the iteration points so far, and sliders for start value, learning rate and iterations.
+0ea117a2	The module in the app.
+d31d1749	The idea
+f4020f73	We are looking for a value <code>x</code> at which a function <code>f(x)</code> is as small as possible. The gradient, in one dimension simply the derivative <code>f′(x)</code>, shows in which direction the function rises. Gradient descent therefore goes the opposite way, by an amount made from the slope and a factor, the learning rate.
+426eea42	The arithmetic
+e6f7135b	The update rule is a single line:
+c7db1a03	x_new = x − η · f′(x)
+8bd810d6	The module works with <code>f(x) = 0.5 · x²</code>. The derivative is <code>f′(x) = x</code>, so the rule becomes <code>x_new = (1 − η) · x</code>. At every step <code>x</code> shrinks by the factor <code>(1 − η)</code>. With the defaults, start value 8 and learning rate 0.1, this gives <code>8 · 0.9²⁰ ≈ 0.97</code> after 20 steps: the minimum at 0 has not been reached yet.
+a6aa0549	What is the learning rate?
+f806d670	The learning rate <code>η</code>, also called step size, sets how far one step goes against the gradient. The method does not learn it: you choose it before training, it is a hyperparameter.
+218703b0	Factor 1 − η
+1f671340	Behavior on this function
+22da7f3a	between 0 and 1
+7dfa4da7	approaches from one side, the smaller η the slower
+ad9f070c	lands exactly on the minimum after one step
+300b542b	between −1 and 0
+e3bcec2b	jumps back and forth across the minimum, the swings get smaller
+f51415b7	oscillates between +x and −x forever
+d37dc48d	less than −1
+afba9bfc	the swings grow, the method diverges
+5ba7ede5	The limit of 2 holds for exactly this parabola. For other functions it depends on the curvature, but the pattern stays: learning rates that are too small cost time, ones that are too large destroy convergence.
+e440b560	Try it in the app
+67dc9d5c	Leave the learning rate at 0.1 and drag the step slider back and forth by hand. You see that each step is shorter than the one before, because the slope flattens towards the minimum.
+c4c5e358	Set the learning rate to 1 and then to 1.5. The first value hits at once, the second overshoots the minimum at every step.
+a2e80835	Raise the learning rate above 2 and watch the points leave the chart.
+d4f0ee4b	Change the start value: it only changes how many steps you need, not whether you arrive.
+f6ff0541	Common pitfalls
+1636d245	<strong>One fixed learning rate rarely fits everywhere.</strong> In real models the curvature is not constant, which is why methods such as momentum or Adam adapt the step size.
+1bdd00a5	<strong>Local minima.</strong> This parabola has exactly one minimum. With more complicated functions the starting point decides which valley the method ends up in.
+a5812353	<strong>Stopping criterion.</strong> The app runs a fixed number of iterations. In practice you stop when the function value hardly changes any more.
+72f99a69	Try it yourself
+c4ebe305	Everything above can be reproduced in the app. No account, nothing to install.
+5131b590	Open gradient descent
+d5bc70fc	The other modules
+b660f83d	Home
+9be4534b	Gradient descent: step by step to the minimum
+03a0905c	Perceptron explained: the learning rule for AND | ML Visualizer
+bf8a1d25	What is a perceptron? Learning rule, decision boundary and a worked AND example: how the weights change epoch by epoch.
+96787cb0	Perceptron explained: the learning rule for AND
+525d3a94	Perceptron: a neuron that learns from mistakes
+3e838635	The perceptron is the smallest learning model there is: two inputs, one output, one rule for correcting. If you understand why the decision boundary moves after a mistake, you have seen the basic principle behind every neural network.
+64273b94	Screenshot of the perceptron module: the neuron with two inputs, its weighted connections and the output, with the training step and current values below.
+fe615261	What is a perceptron?
+a25c59ec	A perceptron is a single artificial neuron that sorts inputs into two classes and corrects its weights only when it is wrong.
+ae75f13f	It forms a weighted sum of the inputs, adds a bias and compares the result with zero. If it is above or exactly zero the neuron outputs 1, otherwise 0. Geometrically this is a straight line in the input plane: points on one side get class 1, points on the other class 0.
+951c1108	ŷ = 1 if w₁·x₁ + w₂·x₂ + b ≥ 0, else 0
+w ← w + η · (y − ŷ) · x
+b ← b + η · (y − ŷ)
+0c4fd73c	Here <code>y</code> is the correct answer, <code>ŷ</code> the neuron's prediction and <code>η</code> the learning rate. The learning rule is remarkably simple: if the prediction is right, <code>y − ŷ</code> is zero and nothing changes. If the neuron is wrong, the weights move in the direction of the input point, towards it after a wrong 0, away from it after a wrong 1.
+3b293783	Perceptron for AND: the example
+0f488444	The points can be separated by a straight line: the point (1, 1) on one side, the other three on the other. For such <em>linearly separable</em> data the perceptron convergence theorem guarantees that the learning rule finds a suitable line after finitely many corrections.
+92c10931	This is how it goes with the app's defaults (learning rate 0.3, seed 42). Start: w₁ = 0.548, w₂ = −0.122, b = 0.717. Each row shows the state at the end of an epoch, that is after all four rows of the table. <code>w₁</code> is always 0.548 at the end of an epoch:
+081d4444	<abbr title="Epoch">Ep.</abbr>
+81975f9a	correct
+8afde399	The start weights are drawn at random between −1 and 1. Change the seed and the neuron takes a completely different path to the same solution.
+223ed054	Go through the training steps one at a time and notice that the weights only change after a mistake.
+8eb79ef0	The default (learning rate 0.3, seed 42, 6 epochs) is only just enough. After the fifth epoch the line is still wrong and accuracy is 50 %, only the sixth epoch gets it. Set the epochs to 5 and you see how close it is.
+ddff06b6	<strong>Not everything is separable.</strong> XOR cannot be solved with any single line. That is exactly where the hidden layer comes in, which you see in the <a href="/neuronales-netz/">feedforward network</a>.
+89522ee8	<strong>The threshold is hard.</strong> The perceptron only knows yes or no, no confidence in between. The step to sigmoid neurons makes the output continuous and training by gradient possible.
+78279d50	<strong>The bias is not a detail.</strong> Without it the decision boundary would have to pass through the origin, and AND could not be solved.
+172e1a90	Open the perceptron
+b911c5ff	k-Nearest Neighbors (kNN) explained simply | ML Visualizer
+80d09833	kNN made visual: Euclidean distance, majority vote, a worked example and how to choose k.
+136ef2a6	k-Nearest Neighbors (kNN) explained simply
+851fc687	k-Nearest Neighbors (kNN): the neighbors decide
+5ff2896e	The k-nearest neighbors method trains nothing. It simply remembers all examples and, for a new point, asks who lives nearby. That makes it a good way to see how much a single number, k, decides the result.
+d2fe8c9b	Screenshot of the k-nearest neighbors module: two point clouds in two classes and one still open point, next to the choice of k and the form for new points.
+471c3cdd	You are given points with a known class. For a new point, k-nearest neighbors looks for the <code>k</code> closest known points and takes the class that occurs most often among them. There is no training phase: the data itself is the model.
+bd6d71a6	Compute the Euclidean distance from the new point to every known point.
+46cccf66	Sort the known points by that distance.
+b06af8ea	Take the first <code>k</code> and count their classes.
+c116a322	The class with the most votes wins.
+c5d8f7c1	The app starts with two point clouds, one around (0.3 | 0.3) and one around (0.7 | 0.7), generated with a fixed seed so that every visit shows the same picture. The default is <code>k = 3</code>, the slider goes from 1 to 15.
+6f3b5b51	Example: three nearest neighbors
+0923c532	We want the class of the point (0.55 | 0.50). These are its nearest neighbors among the app's start points (coordinates rounded, distances <code>d</code> computed from the exact values):
+73b58567	Point
+f495100d	Class
+813c4ce2	With <code>k = 1</code> the point becomes class A, with <code>k = 3</code> it is two to one for B. The data is the same, only <code>k</code> differs.
+fa157ad7	Why k matters so much
+abbf8896	Effect
+7dd20281	very small (1)
+47aaf438	follows every single outlier, the decision boundary turns jagged
+d34fe8d5	medium
+84412aa2	smooths outliers but keeps local structure
+8fed1d50	very large
+42ad54a6	averages so widely that in the end the largest class wins almost everywhere
+41c382c5	Place your own points, ideally an outlier of one class in the middle of the other cloud, and compare how <code>k = 1</code> and <code>k = 5</code> treat it.
+ebf42f62	Place an open point exactly between the clouds and watch the decision change with <code>k</code>.
+d09e4e68	Start the animation: the neighbors appear one by one and you see which votes tip the balance.
+36a726b1	<strong>Ties.</strong> With an even <code>k</code> both classes can get the same number of votes. This implementation then decides for class A, a good reason to choose an odd <code>k</code>.
+ab4e873d	<strong>Feature scaling.</strong> The distance treats all axes alike. If one feature has a much larger range it dominates the neighborhood, so in practice data is normalised first.
+977bfdcf	<strong>Cost.</strong> Every query compares with all stored points. Large data sets need helper structures such as k-d trees.
+c536f41f	Open k-nearest neighbors
+328e01c4	Neural network explained: forward pass and backpropagation (2-2-1) | ML Visualizer
+fe6313c9	A 2-2-1 network learns AND: sigmoid, forward pass, binary cross-entropy and backpropagation, with weights and snapshots per epoch to inspect.
+3ec9f013	Neural network explained: forward pass and backpropagation (2-2-1)
+04342c0f	Feedforward network: backpropagation you can touch
+753130c5	A network with two inputs, two hidden neurons and one output is small enough to read every weight and large enough to contain every part of real networks: activation, loss, backward pass, weight update.
+06308c7e	Screenshot of the neural network module: a 2-2-1 network with a weight on every edge and an activation in every neuron, next to the sliders for inputs and training.
+335ee348	A feedforward network passes values in one direction only: input, hidden layer, output. Each neuron forms a weighted sum, adds a bias and sends the result through an activation function. Training distributes the output error backwards through the network and pushes each weight a little in the direction that reduces the error.
+26b4124f	σ(z)  = 1 / (1 + e^(−z))
+h     = σ(W₁·x + b₁)       // two hidden neurons
+ŷ     = σ(w₂·h + b₂)       // one output neuron
+L     = −mean( y·log ŷ + (1 − y)·log(1 − ŷ) )
+w     ← w − η · ∂L/∂w
+113a3514	The sigmoid function <code>σ</code> squeezes every sum to a value between 0 and 1. The network predicts class 1 when <code>ŷ ≥ 0.5</code>. The loss is binary cross-entropy, which punishes confident wrong decisions especially hard. The gradients <code>∂L/∂w</code> come from the chain rule, from the output back to the inputs: this is <em>backpropagation</em>. Each epoch the gradients are averaged over all four input patterns.
+0557a80b	It learns the AND truth table, as in the <a href="/perceptron/">perceptron module</a>. AND does not really need a hidden layer; the network is here to make every calculation step visible.
+313fb294	The <em>signal flow</em> slider leads from input to output in five steps: inputs, sums of the hidden neurons, their activations, contribution to the output, the output itself.
+2ef5490e	The default is learning rate 0.3, 300 epochs and seed 1. Change the seed and the initial weights, and with them the path of the loss curve, change.
+8957e233	Every training state is kept as a snapshot. Jump through the epochs and watch how weights, loss and truth table hang together.
+baf0d3b4	Set weights and biases by hand and see how quickly the network goes wrong without training.
+302cf399	<strong>Learning rate.</strong> As with <a href="/gradient-descent/">gradient descent</a>: too small and the loss curve barely falls, too large and it jumps.
+af7f32f1	<strong>Start weights.</strong> If all weights were equal, both hidden neurons would always learn the same thing. The random start breaks that symmetry.
+8ed73445	<strong>Accuracy is not loss.</strong> Accuracy can already be 100 % while the loss keeps falling, because the output grows more certain.
+bdf0a3b9	Open the feedforward network

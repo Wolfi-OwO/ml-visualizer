@@ -4,6 +4,44 @@ All notable changes to this project, taken from the commit history.
 
 ## Unreleased
 
+## v4.4.4 - 2026-12-26
+
+- Gave every app page its own title, description and canonical link in all five languages
+
+- Removed the noindex header from the repository's copy of the app proxy block
+
+## v4.4.3 - 2026-12-26
+
+- Fixed a garbled French sentence about the perceptron and two German spellings
+
+## v4.4.2 - 2026-12-26
+
+- Brought the repository's copy of the app proxy block in line with the live security headers
+- Fixed training animations jumping back to step 0 on a busy server
+- Added a content security policy to the landing pages
+- Used American spelling in the English texts and added missing commas in the French and Spanish ones
+
+## v4.4.1 - 2026-12-26
+
+- Let the app open /de, /en, /fr, /es and /it addresses in that language, also with a page name
+
+## v4.4.0 - 2026-12-26
+
+- Offered the landing site in English, German, French, Spanish and Italian with one address per language
+- Offered the app in the same five languages with a language menu
+- Showed English screenshots on the non-German pages
+- Stopped the app from accepting connections from other websites
+- Set up the local environment with the same Python as production
+- Added the German terms and worked examples that people search for
+
+## v4.3.0 - 2026-12-25
+
+- Reworked the look of the app and landing page
+- Ignored the browser automation scratch folder
+- Versioned the stylesheet and script links so a deploy is picked up without waiting for the browser cache
+- Added a system, light and dark theme switch to every page and made the hero chart follow it
+- Redesigned the landing and article pages as a light figure-plate layout with real app screenshots, self-hosted Source fonts and a dark variant
+- Updated the VPS readme with the new project id
 - Made the merge request preview optional so it no longer blocks merging
 - Darkened the captions so they pass contrast on the light theme
 - Made the narrow top bar one row with an overlay menu, added 8K sizes and switched the contact address
@@ -24,11 +62,6 @@ All notable changes to this project, taken from the commit history.
 - Added an anonymous views counter badge to the README (#3)
 - Authenticated the gitleaks release lookup so the install no longer fails on rate limits (#2)
 - Added a gitleaks secret scan workflow (#1)
-- Ignored the browser automation scratch folder
-- Versioned the stylesheet and script links so a deploy is picked up without waiting for the browser cache
-- Added a system, light and dark theme switch to every page and made the hero chart follow it
-- Redesigned the landing and article pages as a light figure-plate layout with real app screenshots, self-hosted Source fonts and a dark variant
-- Updated the VPS readme with the new project id
 
 ## v4.2.2 - 2026-11-21
 

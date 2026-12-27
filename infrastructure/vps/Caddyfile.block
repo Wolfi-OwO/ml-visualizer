@@ -3,24 +3,26 @@
 # deploy.sh rewrites the dsai-blue/green name on the reverse_proxy line below,
 # so keep that line's shape exactly.
 #
-# No strict script-src CSP: Streamlit serves inline bootstrap scripts and talks
-# to itself over a websocket, so a 'self'-only policy would break the app.
+# CSP: Streamlit injects inline scripts and styles, so both need
+# 'unsafe-inline'. 'wasm-unsafe-eval' and blob: scripts are what the browser
+# reported without them (WebAssembly, the viewport component). Everything it
+# loads, the websocket included, is same-origin.
+# Framing is 'self', not 'none': Streamlit custom components are same-origin
+# iframes.
 app.ml-visualizer.at {
     encode zstd gzip
 
-    # Streamlit renders in the browser, so Google only ever fetches an empty
-    # shell ("crawled, currently not indexed" in Search Console). The static
-    # landing page at ml-visualizer.at is the indexable surface; keep the app
-    # out of the index on purpose instead of leaving it as a permanent error.
     header {
-        X-Robots-Tag "noindex"
         Strict-Transport-Security "max-age=31536000; includeSubDomains"
         X-Content-Type-Options "nosniff"
         Referrer-Policy "strict-origin-when-cross-origin"
         Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        X-Frame-Options "SAMEORIGIN"
     }
 
     import access_log
+    import no_dotfiles
     import error_pages
 
     reverse_proxy dsai-blue:8080 {
