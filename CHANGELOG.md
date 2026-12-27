@@ -42,6 +42,26 @@ All notable changes to this project, taken from the commit history.
 - Added a system, light and dark theme switch to every page and made the hero chart follow it
 - Redesigned the landing and article pages as a light figure-plate layout with real app screenshots, self-hosted Source fonts and a dark variant
 - Updated the VPS readme with the new project id
+- Made the merge request preview optional so it no longer blocks merging
+- Darkened the captions so they pass contrast on the light theme
+- Made the narrow top bar one row with an overlay menu, added 8K sizes and switched the contact address
+- Tidied the top bar on narrow windows
+- Replaced the cut-off thumbnails on the landing page with complete diagrams and retook the perceptron screenshot
+- Made charts follow theme changes and grow on large screens, stopped direct links from opening unstyled pages and moved the CI to Python 3.13
+- Stopped formulas and tables from being cut off on phones and reframed the screenshots
+- Fixed the broken formulas and low contrast labels, retook the screenshots and tidied the article pages
+- Made the footer link finger sized on touch screens and shortened article lines
+- Fixed layout faults found across all screen sizes: large screens scale up, values no longer truncate, the header fits small and mid widths and touch targets follow the pointer
+- Made the phone menu entries finger sized and hid the heading link icons on touch screens
+- Gave phones full-size tap targets, limited line length, scaled text up on TVs and brought the README up to date
+- Turned the hero figure into a gradient descent instrument, gave phones the page links back, added light and dark screenshots and corrected claims the app never met
+- Moved the app settings next to the charts, added light and dark themes matching the website, redrew only the chart during playback and shipped the theme config in the Docker image
+- Bump python from 3.12-slim to 3.13-slim in the docker group (#7)
+- Added the shared Security workflow (#6)
+- Switched the views badge to the visitor count that leaves me out (#5)
+- Added an anonymous views counter badge to the README (#3)
+- Authenticated the gitleaks release lookup so the install no longer fails on rate limits (#2)
+- Added a gitleaks secret scan workflow (#1)
 
 ## v4.2.2 - 2026-11-21
 
