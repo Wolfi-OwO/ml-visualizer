@@ -1,6 +1,8 @@
+<p align="center"><img src=".github/brand/cover.png" alt="ml-visualizer" width="100%"></p>
+
 <div align="center">
 
-# ML Visualizer
+# <img src=".github/brand/icon.svg" width="32" height="32" alt=""> ML Visualizer
 
 **Four classical machine learning algorithms, explained by watching them run.**
 A Streamlit app where every plot is live: drag a slider and the gradient descent step, the perceptron weight or the KNN classification recomputes in front of you.
