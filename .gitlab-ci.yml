@@ -236,10 +236,10 @@ dependency-audit:
   script:
     - |
       echo "Checking for vulnerable dependencies..."
-      pip-audit -r requirements.txt --format json > pip-audit.json 2>&1 || true
+      pip-audit -r requirements.txt --format json > pip-audit.json || true
       pip-audit -r requirements.txt > dependency-report.txt 2>&1 || true
 
-      VULN_COUNT=$(python -c "import json; d=json.load(open('pip-audit.json')); print(len(d.get('dependencies', [])))" 2>/dev/null || echo "0")
+      VULN_COUNT=$(python -c "import json; d=json.load(open('pip-audit.json')); print(len([p for p in d.get('dependencies', []) if p.get('vulns')]))" 2>/dev/null || echo "0")
 
       if [ "$VULN_COUNT" != "0" ]; then
         echo "⚠ Found $VULN_COUNT vulnerable dependencies"

@@ -23,7 +23,8 @@ COPY requirements.txt .
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    pip uninstall -y pip
 
 # ============================================================================
 # Stage 2: Runtime - Minimal production image
@@ -46,8 +47,11 @@ ENV PYTHONUNBUFFERED=1 \
 # Metadata
 LABEL app.version=${APP_VERSION}
 
+# Nothing installs packages at run time, and pip ships its own unpatched copies of urllib3 and msgpack.
+RUN /usr/local/bin/python -m pip uninstall -y pip
+
 # Install runtime dependencies only
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

@@ -3,6 +3,8 @@ headless = true
 port = 8501
 
 [client]
+# A traceback tells a visitor file paths and code; the log still has it.
+showErrorDetails = "none"
 # Hides the developer "Deploy" button; the settings menu (theme choice) stays.
 toolbarMode = "minimal"
 
