@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# One deploy at a time on this VPS. Two stacks pulling images at once collide in containerd
+# ("rename ... ingest ... no such file or directory"), so a second deploy waits here, up to 20 minutes, instead of failing.
+exec 7>/run/lock/vps-deploy.lock
+flock -w 1200 7 || { echo "another deploy held the VPS lock for 20 minutes" >&2; exit 1; }
+
 # Installed at /opt/dsai/deploy.sh and bound to the CI deploy key as an SSH
 # forced command (authorized_keys: command="/opt/dsai/deploy.sh",restrict ...).
 # The key can run only this script. The image tag arrives as the "ssh command"

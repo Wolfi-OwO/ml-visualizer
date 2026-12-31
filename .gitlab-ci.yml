@@ -4,12 +4,11 @@
 # Builds the image into the project's own GitLab registry and deploys it to
 # the Contabo VPS over SSH. Nothing here talks to Azure.
 #
-#   merge request  -> build image (tag = short SHA), manual "deploy-review"
-#                     starts a throwaway preview container on the VPS
+#   merge request  -> build image (tag = short SHA)
 #   v* tag         -> build image (tag = git tag), manual "deploy-production"
 #                     does a blue/green rollout on the VPS
 #
-# The VPS side (compose file, deploy.sh, Caddy block, preview app config) is
+# The VPS side (compose file, deploy.sh, Caddy block) is
 # versioned in infrastructure/vps/ and described in its README.
 # =====================================================
 
@@ -24,7 +23,6 @@ stages:
   - test
   - security
   - build
-  - deploy:review
   - deploy:production
   - release
   - pages
@@ -64,7 +62,7 @@ check-variables:
 
       # The deploy key is protected, so it only exists on protected refs/tags.
       missing=0
-      for var in VPS_HOST VPS_KNOWN_HOSTS VPS_PREVIEW_KEY PRODUCTION_URL; do
+      for var in VPS_HOST VPS_KNOWN_HOSTS PRODUCTION_URL; do
         if eval "[ -z \"\$$var\" ]"; then
           echo "✗ Missing variable: $var"
           missing=1
@@ -299,65 +297,15 @@ docker-build:
     expire_in: 1 day
 
 # =====================================================
-# DEPLOY - REVIEW (merge request previews on the VPS)
+# DEPLOY - SSH SETUP
 # =====================================================
-# /opt/previews/run.sh on the VPS is the only thing the preview key can run.
-# One container per merge request, replaced on every push; it is removed
-# when the MR is merged or closed (environment on_stop) or by stop-review.
-# URL: https://pr-<MR>.dsai.preview.woofi-developments.at (basic auth, see
-# infrastructure/vps/README.md).
 
 .ssh_setup: &ssh_setup
   - apk add --no-cache openssh-client curl
   - mkdir -p ~/.ssh && chmod 700 ~/.ssh
   - printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
   # GitLab writes file variables as 0666 and ssh refuses such a key, so copy it.
-  - |
-    for v in VPS_DEPLOY_KEY VPS_PREVIEW_KEY; do
-      eval "src=\${$v:-}"
-      [ -n "$src" ] && install -m 600 "$src" ~/.ssh/$v
-    done
-
-deploy-review:
-  stage: deploy:review
-  needs:
-    - job: docker-build
-      artifacts: true
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: manual
-      # The preview is optional. Without this the merge request can never merge
-      # unless someone deploys one, because the pipeline stays blocked.
-      allow_failure: true
-  environment:
-    name: review/$CI_MERGE_REQUEST_IID
-    url: https://pr-$CI_MERGE_REQUEST_IID.dsai.preview.woofi-developments.at
-    on_stop: stop-review
-    auto_stop_in: 3 days
-  before_script:
-    - *ssh_setup
-  script:
-    - |
-      IMAGE_TAG=$(cat image_tag.txt)
-      ssh -i ~/.ssh/VPS_PREVIEW_KEY "${DEPLOY_USER}@${VPS_HOST}" \
-        "create dsai ${CI_MERGE_REQUEST_IID} ${CI_COMMIT_SHORT_SHA} ${IMAGE_TAG}"
-
-stop-review:
-  stage: deploy:review
-  needs: []
-  variables:
-    GIT_STRATEGY: none
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      when: manual
-      allow_failure: true
-  environment:
-    name: review/$CI_MERGE_REQUEST_IID
-    action: stop
-  before_script:
-    - *ssh_setup
-  script:
-    - ssh -i ~/.ssh/VPS_PREVIEW_KEY "${DEPLOY_USER}@${VPS_HOST}" "destroy dsai ${CI_MERGE_REQUEST_IID}"
+  - install -m 600 "$VPS_DEPLOY_KEY" ~/.ssh/VPS_DEPLOY_KEY
 
 # =====================================================
 # DEPLOY - PRODUCTION (blue/green on the VPS)

@@ -108,7 +108,7 @@ pytest src/tests/ -v --cov=src
 │   ├── styles/                   # Page CSS
 │   └── tests/                    # pytest suite (pages, algorithms, utils, integration)
 ├── docker/                       # Per-environment Compose files and the dev Dockerfile
-├── infrastructure/vps/            # VPS side of the deploy: compose file, deploy.sh, Caddy block, preview config
+├── infrastructure/vps/            # VPS side of the deploy: compose file, deploy.sh, Caddy block
 ├── landing/                       # Assets and scripts of the static marketing page
 ├── landing_src/                   # Page templates and translations; build.py renders every language
 ├── organizational/                # Project-management notes (test plans, GitLab API scratch requests)
@@ -119,7 +119,7 @@ pytest src/tests/ -v --cov=src
 
 ## CI/CD
 
-`.gitlab-ci.yml` runs `validate → lint → test → security → build → deploy:review → deploy:production → release → pages`. Every merge request builds an image into the GitLab registry and can start a throwaway preview container on the VPS (manual `deploy-review` job, removed when the MR is merged or closed). A `v*` tag builds the release image; the manual `deploy-production` job then SSHes into the VPS, starts the idle slot, waits for Streamlit's health endpoint, flips Caddy to it and removes the old slot. A failed health check leaves the live slot untouched. GitLab's SAST and dependency-scanning templates run in the security stage. Setup and operations are in [`infrastructure/vps/README.md`](infrastructure/vps/README.md).
+`.gitlab-ci.yml` runs `validate → lint → test → security → build → deploy:production → release → pages`. Every merge request builds an image into the GitLab registry. A `v*` tag builds the release image; the manual `deploy-production` job then SSHes into the VPS, starts the idle slot, waits for Streamlit's health endpoint, flips Caddy to it and removes the old slot. A failed health check leaves the live slot untouched. GitLab's SAST and dependency-scanning templates run in the security stage. Setup and operations are in [`infrastructure/vps/README.md`](infrastructure/vps/README.md).
 
 ## License
 
