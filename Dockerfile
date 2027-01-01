@@ -4,7 +4,7 @@
 # ============================================================================
 # Stage 1: Builder - Install dependencies
 # ============================================================================
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 ARG APP_VERSION=1.0.0
 
 # Set working directory
@@ -29,7 +29,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # ============================================================================
 # Stage 2: Runtime - Minimal production image
 # ============================================================================
-FROM python:3.13-slim
+FROM python:3.15-slim
 ARG APP_VERSION=1.0.0
 
 # Set environment variables
