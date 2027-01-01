@@ -136,7 +136,7 @@ d09e4e68	Start the animation: the neighbors appear one by one and you see which 
 ab4e873d	<strong>Feature scaling.</strong> The distance treats all axes alike. If one feature has a much larger range it dominates the neighborhood, so in practice data is normalised first.
 977bfdcf	<strong>Cost.</strong> Every query compares with all stored points. Large data sets need helper structures such as k-d trees.
 c536f41f	Open k-nearest neighbors
-328e01c4	Neural network explained: forward pass and backpropagation (2-2-1) | ML Visualizer
+f5d841bd	Neural network: forward pass and backpropagation | ML Visualizer
 fe6313c9	A 2-2-1 network learns AND: sigmoid, forward pass, binary cross-entropy and backpropagation, with weights and snapshots per epoch to inspect.
 3ec9f013	Neural network explained: forward pass and backpropagation (2-2-1)
 04342c0f	Feedforward network: backpropagation you can touch

@@ -136,7 +136,7 @@ d09e4e68	Lancez l'animation : les voisins apparaissent un à un et vous voyez qu
 ab4e873d	<strong>Mise à l'échelle.</strong> La distance traite tous les axes de la même façon. Si une variable a une plage bien plus grande, elle domine le voisinage ; en pratique, on normalise donc les données.
 977bfdcf	<strong>Coût.</strong> Chaque requête compare avec tous les points enregistrés. Les gros volumes demandent des structures comme les arbres k-d.
 c536f41f	Ouvrir les k plus proches voisins
-328e01c4	Réseau de neurones expliqué : propagation avant et rétropropagation (2-2-1) | ML Visualizer
+f5d841bd	Réseau de neurones et rétropropagation | ML Visualizer
 fe6313c9	Un réseau 2-2-1 apprend le ET : sigmoïde, propagation avant, entropie croisée binaire et rétropropagation, avec poids et états par époque.
 3ec9f013	Réseau de neurones : propagation avant et rétropropagation (2-2-1)
 04342c0f	Réseau à propagation avant : la rétropropagation à portée de main

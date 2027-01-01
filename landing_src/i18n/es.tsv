@@ -136,7 +136,7 @@ d09e4e68	Inicia la animación: los vecinos aparecen uno a uno y ves qué votos i
 ab4e873d	<strong>Escala de las variables.</strong> La distancia trata igual todos los ejes. Si una variable tiene un rango mucho mayor, domina la vecindad; por eso en la práctica se normalizan los datos.
 977bfdcf	<strong>Coste.</strong> Cada consulta compara con todos los puntos guardados. Con muchos datos hacen falta estructuras como los árboles k-d.
 c536f41f	Abrir k vecinos más cercanos
-328e01c4	Red neuronal explicada: paso hacia delante y retropropagación (2-2-1) | ML Visualizer
+f5d841bd	Red neuronal: propagación y retropropagación | ML Visualizer
 fe6313c9	Una red 2-2-1 aprende AND: sigmoide, paso hacia delante, entropía cruzada binaria y retropropagación, con pesos y estados por época.
 3ec9f013	Red neuronal: paso hacia delante y retropropagación (2-2-1)
 04342c0f	Red prealimentada: retropropagación para tocar
