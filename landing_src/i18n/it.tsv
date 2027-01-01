@@ -136,7 +136,7 @@ d09e4e68	Avvia l'animazione: i vicini compaiono uno alla volta e vedi quali voti
 ab4e873d	<strong>Scala delle variabili.</strong> La distanza tratta tutti gli assi allo stesso modo. Se una variabile ha un intervallo molto più ampio domina il vicinato, perciò in pratica i dati si normalizzano prima.
 977bfdcf	<strong>Costo.</strong> Ogni richiesta confronta con tutti i punti salvati. Con molti dati servono strutture come gli alberi k-d.
 c536f41f	Apri k-nearest neighbors
-328e01c4	Rete neurale spiegata: forward pass e retropropagazione (2-2-1) | ML Visualizer
+f5d841bd	Rete neurale: forward pass e retropropagazione | ML Visualizer
 fe6313c9	Una rete 2-2-1 impara l'AND: sigmoide, forward pass, entropia incrociata binaria e retropropagazione, con pesi e stati per epoca.
 3ec9f013	Rete neurale: forward pass e retropropagazione (2-2-1)
 04342c0f	Rete feedforward: la retropropagazione da toccare
